@@ -7,7 +7,11 @@
     "node": ">=22.15"
   },
   "scripts": {
+    "gardener": "cadence-gardener",
     "check": "node scripts/verify.mjs",
     "test": "node scripts/verify.mjs && node scripts/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@cadence-garden/gardener": "0.2.0"
   }
 }
