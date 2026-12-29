@@ -151,13 +151,44 @@ export function makeClosed({ orderFile, folder, file, word = randomBytes(16).toS
   must(written, 'closed file is there already');
 }
 
+// The texts of a file as a reader sees them: of JSON every key and value, once more with line breaks for "\n".
+const inJson = v => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => [k, ...inJson(x)]) : [];
+function textsOf(raw) {
+  let all = [raw];
+  try { all = inJson(JSON.parse(raw)); } catch { /* no JSON: the file is one text */ }
+  return all.flatMap(t => [t, t.replace(/(?<!\\)\\[nrt]/g, '\n')]);
+}
+// Does an absolute path in this text lead to the folder, by whatever way? The name alone is an ordinary word, so the disk decides.
+// A path may hold blanks: every beginning on the same line is tried, a drive also right after a letter, as in "\\nC:". What cannot be looked up is not the folder, which is there.
+function leadsTo(folder, raw) {
+  const name = path.basename(folder).replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&'), tried = new Set();
+  const same = way => {
+    if (tried.has(way)) return false;
+    tried.add(way);
+    try { return fs.realpathSync.native(way) === folder; } catch { return false; }
+  };
+  return textsOf(raw).some(t => t.split(/[\r\n]+/).some(line => {
+    const flat = line.replace(/[\\/]+/g, '/');
+    return [...flat.matchAll(new RegExp(`/${name}(?![\\p{L}\\p{N}]|[_-]+[\\p{L}\\p{N}])`, 'giu'))].some(hit => {
+      const before = flat.slice(0, hit.index), end = hit.index + hit[0].length;
+      return [...flat.slice(0, hit.index + 1).matchAll(/(?=[a-z]:\/)|(?<!(?<![a-z])[a-z]:)(?=\/)/gi)].some(({ index }) => {
+        // In "open/closed" or "./closed" the slash begins no path.
+        if (index === hit.index && !/(^|[\s"'`(<[=:,;|])$/.test(before)) return false;
+        const way = flat.slice(index, end);
+        // Shells on Windows also write /c/folder for C:\folder.
+        return same(way) || (process.platform === 'win32' && /^\/[a-z]\//i.test(way) && same(`${way[1]}:${way.slice(2)}`));
+      });
+    });
+  }));
+}
+
 // The search for held-out parts, and before it the place in every other spelling.
 function search(copy, folder, open, held, card) {
   const spell = t => t.replace(/[\\/]+/g, '/').toLowerCase(), place = spell(folder);
   const named = new RegExp(`(^|[^\\w-])${path.basename(place).replace(/[^\w-]/g, '\\$&')}/`);
   for (const name of list(copy)) {
-    const shown = spell(fs.readFileSync(path.join(copy, name), 'utf8'));
-    must(!shown.includes(place) && !named.test(shown), `the copy shows a held-out case: ${name}, place`);
+    const raw = fs.readFileSync(path.join(copy, name), 'utf8'), shown = spell(raw);
+    must(!shown.includes(place) && !named.test(shown) && !leadsTo(folder, raw), `the copy shows a held-out case: ${name}, place`);
   }
   if (!held.length) return;
   const full = c => ({ ...c, order: c.order ?? { ...c.like, ...c.change } });

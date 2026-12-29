@@ -1,4 +1,6 @@
-# Case Author, version 1.1, edition 1.1.1
+# Case Author, version 1.1, edition 1.1.2
+
+**Edition 1.1.2 closes one gap:** the copy for the builder is also refused when it names the closed folder by another way, for example in a short Windows name or through a link. Nothing else works differently.
 
 **Edition 1.1.1 changes texts, not the way it works:** names and paths of the project it comes from are taken out, and one refusal is told more plainly (no adapter file). The commands still call themselves version 1.1.
 
@@ -194,6 +196,8 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 | 2 | `places` | A sub number such as `M1.1.` is not read and not told | Give every line a number of its own | author, steps 1 and 2 |
 | 2 | `marking` | A kind of fault that quotes a case without quotation marks is not noticed | Read `faultKinds` of a new adapter | looker, second look |
 | 2 | `hold-out` | Sentences without a blank after the full stop, and parts joined by a semicolon, are not cut. Such a part of a held-out case can get into an open file unnoticed | One sentence for each thing, with a blank after the full stop | author, steps 1 and 4 |
+| 2 | `hold-out` | Some ways to write the place of the closed folder are not noticed in the copy: a short name of the folder itself (`SECRET~1`), a link to it with another name, a relative path without a slash after the name, the network form (`\\localhost\c$\…`), a path without its drive letter when the program runs on another drive, a path that is not written out (`~/…`, `%TEMP%\…`, `%20` for a blank) | Never write the place into the card, the list of places or a case, in no form | author, steps 1 and 4 |
+| 2 | `hold-out` | A harmless path is refused if it leads to something beside the closed folder whose name begins with the same word and goes on with a dot or a blank (`closed.old`, `closed doors`) | Leave the path out, or give the closed folder a name that nothing beside it begins with | keeper; author, step 4 |
 | 2 | `places`, `second-reader` | A list in a list is refused by name: `fixed form: a list in a list "<name>"`. Nothing is read or paid before that | Give only the outer list its fields with `in`; show the inner one with `like` | author, step 1 |
 | 2 | adapter | A situation can hold so little that the adapter finds no dangerous wrong answer to plant, and the form of a case does not say so | Give such a situation a second thing | author, step 4 |
 | 2 | `second-reader` | After an adapter was mended, with the same card and cases, `read` ends with `already there with other content` | It bars nothing; go on | - |

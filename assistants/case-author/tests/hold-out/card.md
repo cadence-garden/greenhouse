@@ -1,6 +1,6 @@
 # Intention card: `hold-out`
 
-Case Author, version 1. **Draft 4, 2026-12-27** (new in 4: a torn pair, and errors of the system). No AI node. Forms: `interface.md`. Points marked (G) are guesses.
+Case Author, version 1. **Draft 5, 2026-12-29** (new in 5: the place by another way, see "The place in the copy"). No AI node. Forms: `interface.md`. Points marked (G) are guesses.
 
 | Field | Value |
 |---|---|
@@ -50,6 +50,16 @@ A case that disappears from `cases.json` is no longer held out and no longer cou
 **Errors, by their beginning:** `no closed file` · `closed file not as agreed: <field>` · `closed.json belongs to another order` · `the closed folder and out lie in each other` · `no cases` (no file, or an empty list) · `cases not as agreed: <what>` (without an id) · `no draw yet` (`useUp`, `handOut`) · `cases changed since the draw: draw again` (`handOut`, when the ids are not those of the last draw) · `pair torn: draw again` (`handOut`, when a pair mended since the last draw joins a held-out and an open case) · `not held out` (`useUp`) · `the copy shows a held-out case: <file>, <kind>` · `draw damaged: <number>` (every draw is looked at, not only the last one).
 
 **An error of the system** (a folder that is a file, a file that cannot be written) is never passed on as it is, because it names the closed folder. Its own text is free.
+
+## The place in the copy
+
+**An absolute path in a file of the copy that leads to the closed folder is a finding, however the folders above it are written:** by a link, in a short Windows name such as `RUNNER~1`, with either kind of slash, doubled backslashes as in JSON, blanks, other capitals where the system allows them, and on Windows also as `/c/folder`. A slash after the name is not needed.
+
+- **The name alone is no finding.** With a closed folder called `closed`, a card may say "open/closed". The program looks up on the disk where a path leads.
+- **Where the name ends:** a letter or a digit after it, also behind hyphens or lines (`closed-doors`, `closed_old`), makes it another name. Anything else ends it. So a path by another way to something beside the folder whose name goes on with a dot or a blank (`closed.old`, `closed doors`) is a finding too: it cannot be told from "closed.Then go on", and a copy too few does less harm than the place in a copy.
+- **A path that cannot be looked up** does not lead to the closed folder, because that one is there. It is no finding, and no error of the system is passed on.
+- **As before:** the full path as written in `closed.json`, and the name with a slash after it, are findings without a look at the disk.
+- **Not covered:** a short name of the closed folder itself (`SECRET~1`) or a link to it with another name; a relative path without a slash after the name; the network form (`\\localhost\c$\...`); a path without its drive letter (`\Users\...`) when the program runs on another drive; a path that is not written out, such as `~/folder`, `%TEMP%\folder` or `%20` for a blank.
 
 ## Examples
 

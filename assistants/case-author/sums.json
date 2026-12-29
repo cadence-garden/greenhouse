@@ -1,9 +1,9 @@
 {
   "name": "case-author",
-  "version": "1.1.1",
-  "sealed_at": "2026-12-28",
+  "version": "1.1.2",
+  "sealed_at": "2026-12-29",
   "files": {
-    "README.md": "7910febf524f8a4110898ffcad1b52f629f2ab648f4c505846a2195e3b0ba307",
+    "README.md": "47e171b828469841c0393f1b8ab218543b5781b506fe86bd5773a392371c795a",
     "author.mjs": "30798816707e2e37fd57a4a05e00dc673dae9f2c09cad7f1bd41b9dba5ff02e6",
     "card-empty.md": "eb8ac8db3503f4b2d273a34aab06e87cdf0088eff7b36ba8252ce9556028febc",
     "example/README.md": "cbdfd204869b38772fa30561586ce5e0e777065bbf2d5c7930ca42b8cbfe45d1",
@@ -19,7 +19,7 @@
     "knowledge/case-author.md": "1765cd883e32cf01306ec6b54acd85a2e890f55387f9006f389d1810aaf5a79a",
     "knowledge/common.md": "16d9ed269aca003994deab708390f0aa8389ac32c0fd0620872c6a2ca6bc4903",
     "sum.mjs": "ff7aa62d0d8fdd5d09568ae52c5ff81647fd124d43300c91c8770d929203516e",
-    "tests/README.md": "a6b384a47e4655d398814f5611fb518aca0be214498b600e590d7fce1f7643d4",
+    "tests/README.md": "3533219d74ac014b07e5b8270be034db3e0a8c895397964952f1dca4f03cba4a",
     "tests/command/README.md": "b8a3ed03f8e5a6c7c736acd47fbd08e8b4f3c828a13bca064179074b5e91bd67",
     "tests/command/card.md": "2e87d12486d1790bbf404a07839b3437931832c0b28cc15a302c5316d6382000",
     "tests/command/interface.md": "c48dfab93c9cc293e876d6a58c5cc9efdef1d2d616f3c4bda4ecbfe2ac7563d0",
@@ -27,13 +27,13 @@
     "tests/command/steps.test.mjs": "0bab6b95c12f9a8f1020614be0c02fa05ea3f400891257af5c196232ee25c41a",
     "tests/command/sums.json": "37ac4323304977c23317434ee1f4c9b0737ed2cb31aacb174d0f3069ec000547",
     "tests/command/world.help.mjs": "d3b9b527e1ba23fe6bdbf57fbdd2aced8eb19d873713bda250c0cfe87328db6e",
-    "tests/hold-out/card.md": "8a07e47c97d54e8e028eb9a793a6b1e48bfb08bf34ed76afe810fafb90714a94",
-    "tests/hold-out/hold-out.test.mjs": "7692cb8097b64ab69fbd3156ad30f02ec201f67014f000353211260bf8ef2f8d",
+    "tests/hold-out/card.md": "fed72ccb8e66a28b1b0c53bc4fbc9b0deb0b07e25c728d5b6cd657af7ca4b129",
+    "tests/hold-out/hold-out.test.mjs": "965f7ee1a55951c59b4219afe6ae1e47a0111f728d9bbc1827be3a14e21cd015",
     "tests/hold-out/interface.md": "0edfdc912647c8feacad26f9607fa4841b95cbce5e35d234ead6605b3a7811d4",
-    "tests/hold-out/questions.md": "202b7d7e7db63ae561b56df31fab25afdadfb7a8d4c08775259fcd50936ea8c2",
-    "tests/hold-out/sums.json": "6884b2ec5379d1079ed30c6ae6d82b85e41cee7e4a89bfd4069ed3295ec13f39",
+    "tests/hold-out/questions.md": "afae8488911d1c65c0d1e03d135aee9808ae01939fd275662471ae8002166773",
+    "tests/hold-out/sums.json": "b319bbb6a59940cf19c0d95e944af9e1246041e28d11d848e8a725c4f75389a2",
     "tests/hold-out/watch.help.mjs": "52d385cbe845fb006c01198546c3e50260cc1c0c7a8bd3c64ad031a54beef984",
-    "tests/hold-out/world.help.mjs": "a4aaf3b241146bca5fc4b746e9a6433d3215b8c2b31aa5344a2ea98e8f5b83a2",
+    "tests/hold-out/world.help.mjs": "27883713e2c36d1dbdefab48c72184c2f25ffc125b1757de1aef640f1a1e2a8c",
     "tests/marking/block.test.mjs": "8fa21b84dd1f3a5aad61a2bfc0bfab8fd3ccfaa34e78d63e0ac8afbfc02bd74d",
     "tests/marking/card.md": "a41c0aa629b70ce8be523709aa6a522971248895a2f2cd6cd6794af5930f671d",
     "tests/marking/cases.json": "48a71ef4a00de542aec867d96ed1d47b6cb4a6dd5f75b71b7fbdd0a375489ce8",
@@ -92,7 +92,7 @@
     "tests/sum/text-case.test.mjs": "f5a9919575004fb815da7aca79c6b08f8fb8a22de52f8ef68596784a736fe784",
     "tests/sum/world.help.mjs": "ef902d05e4ff39bd25811d512b0e428485f9f8009a78219567347ea46bb4f11d",
     "units/files.mjs": "f52d89a64de7b3e6818e223621bd616455f5414d52216b3cd48bce76638a50c4",
-    "units/hold-out.mjs": "7d4e4c017f7aa5d1a02cf99b471c55141a9bd162bc079ef2dc7699a2f59f0238",
+    "units/hold-out.mjs": "095ec9ebc5dad60c558bf2c5dbb6f28f0c84cafa1e767ea023b65d06ee8effb2",
     "units/leaks.mjs": "94965b9f052a98402bef306b27858cc023ffc628db4842f1436954cd40329a40",
     "units/marking.mjs": "8ada9e019b3aefac3760f47cc70d32f01d20cfb8100b037ea352d240eba87102",
     "units/places.mjs": "ec7d560fad05ebd650270ff5a46590fdb3dcc0fb933b2618fa634368b68610dc",
@@ -100,5 +100,5 @@
     "units/second-reader.mjs": "850aa85067fe629edb0f1d112b3a516334588734b65703b36b5ec86af79b934c",
     "units/state.mjs": "e2508eef5541f65c1bbbd3445d8dbef74f7a730cb82a0487ee9870fd21dce560"
   },
-  "total": "00a0b82388cd30ee9a5553e2d167aff456a43fdc65198af7cc92d07ccc38801a"
+  "total": "a14943ff12480e8d16e35ca966f280ec2071aadbe9d2ff6261f86a5f70954acb"
 }

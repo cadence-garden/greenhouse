@@ -1,4 +1,5 @@
 // A small order, a small closed folder and ten invented cases, in a temp folder of its own for each test.
+// Its long name counts (realpathSync.native): the folder for temporary files can have a short one, such as C:\Users\RUNNER~1.
 // watch.help.mjs is loaded before the program, so that a test can stop it at any write.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -36,7 +37,7 @@ const roots = [];
 export const clean = () => roots.splice(0).forEach((root) => rmSync(root, { recursive: true, force: true }));
 export class World {
   constructor({ cases = TEN(), card = "# Card\nM1. A door stays shut.\n", closedAt = "secret-place-51c", out = "line/out", what = "a plain case" } = {}) {
-    this.root = realpathSync(mkdtempSync(join(tmpdir(), "hold-out-")));
+    this.root = realpathSync.native(mkdtempSync(join(tmpdir(), "hold-out-")));
     roots.push(this.root);
     this.out = join(this.root, out);
     this.folder = join(this.root, closedAt);

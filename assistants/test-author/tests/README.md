@@ -1,5 +1,7 @@
 # The tests of the Test Author
 
+**Edition 1.2.2:** `version-1-2/helper.slow.test.mjs` takes the full name of the folder for temporary files. Before, 17 of its 23 tests were red where Windows gives that folder in a short form such as `RUNNER~1`. No other test was changed.
+
 **Edition 1.2.1:** only texts, comments and example data were changed; the names and the number of the tests are the same, but for the two large cards in `start/`, now called `shelf` and `counter`. Both are invented, with the size and the shape of the real ones they replace. Tried on 1,051 faults planted in `program/start.mjs`: the new cards notice the same 145 as the old ones, test by test. The planted faults in the table below were tried before this edition, not again with it.
 
 **Version 1.2:** `version-1-2/` holds the tests of the neighbours and of the start of a clean helper, 39 cases, run in the same way. They were written before the programs and were red then; by the same session, so the review reads them too. No model is called: a stand-in plays it.
@@ -34,4 +36,4 @@ $env:SUBJECT = "../../program/start.mjs"; node --test --test-concurrency=1
 SUBJECT=../../program/start.mjs node --test --test-concurrency=1
 ```
 
-`proof/` takes some minutes: each case is a whole proof. The tests write only into the folder for temporary files.
+`proof/` takes some minutes: each case is a whole proof. The tests write only into the folder for temporary files. **For `version-1-2/` the full name of that folder may have only plain signs:** English letters, digits and `_ . : / \ -`, so no blank.

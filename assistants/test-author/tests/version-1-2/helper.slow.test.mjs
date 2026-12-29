@@ -2,12 +2,13 @@
 import { after, test } from "node:test";
 import { deepStrictEqual, match, ok } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const VERSION = join(import.meta.dirname, "../..");
-const top = mkdtempSync(join(tmpdir(), "helper-1-2-"));
+// The full name: Windows can give the folder in a short form such as RUNNER~1, and the helper takes only plain signs in a path.
+const top = realpathSync.native(mkdtempSync(join(tmpdir(), "helper-1-2-")));
 after(() => rmSync(top, { recursive: true, force: true, maxRetries: 10 }));
 const plainPath = (...parts) => join(top, ...parts).replaceAll("\\", "/");
 for (const name of ["author.mjs", "program", "helper"]) if (existsSync(join(VERSION, name))) cpSync(join(VERSION, name), join(top, "version", name), { recursive: true });

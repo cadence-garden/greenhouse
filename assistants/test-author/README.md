@@ -1,8 +1,8 @@
-# Test Author, version 1.2, edition 1.2.1
+# Test Author, version 1.2, edition 1.2.2
 
-**What changed in this edition:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
+**What changed in this edition:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
 
-**For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The programs are those that a second session accepted; since then only texts, comments and example data were changed. Harder levels are not tried on a real order.
+**For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The programs are those that a second session accepted; since then only texts, comments, example data and that one test were changed. Harder levels are not tried on a real order.
 
 It turns an intention card into exact tests for one program block. Whoever builds the block gets the tests and never sees the simple program they were checked with.
 

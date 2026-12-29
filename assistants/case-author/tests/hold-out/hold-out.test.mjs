@@ -2,7 +2,7 @@
 // "(reading 3)" in a name: the card does not settle it; see questions.md, number 3.
 import { deepStrictEqual } from "node:assert";
 import { after, test } from "node:test";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HELD, NOW, OPEN, TEN, WORD, World, added, broken, change, clean, faultsOfDraw, last, one, program, refusal, sets, sha } from "./world.help.mjs";
 
@@ -240,6 +240,72 @@ test("N1-5 the two sentences stand there with a blank instead of the line break:
 });
 test("N1-6 an open case names the closed folder, with either kind of slash: no copy", () => {
   deepStrictEqual([search((w) => ({ reason: `see ${w.folder}` })), search((w) => ({ reason: `see ${w.folder.replaceAll("\\", "/")}/cases.json` }))], [found("cases.json, place"), found("cases.json, place")]);
+});
+// The same closed folder by a second way: a link beside it that leads to the folder above it. Its name has a blank, and with a backslash before it looks like a line break.
+const secondWay = (w) => { symlinkSync(w.root, join(w.root, "next way"), "junction"); return join(w.root, "next way", w.closedAt); };
+const slashes = (path, sign) => path.replace(/[\\/]/g, () => sign);
+// Each text stands alone in the card, in the list of places or in the reason of an open case. Says what became of the copy.
+const showing = (closedAt, textOf, where = "cases.json") => {
+  const w = new World({ closedAt });
+  w.closedAt = closedAt;
+  const text = textOf(w);
+  if (where === "card.md") {
+    w.cardText += text;
+    writeFileSync(join(w.root, "card.md"), w.cardText);
+    w.order({});
+    w.close({});
+  }
+  if (where === "places.json") writeFileSync(join(w.out, "places.json"), JSON.stringify({ places: [{ what: text }] }));
+  w.draw();
+  if (where === "cases.json") w.cases(change("c-000f01", { reason: text }));
+  const seen = refusal(() => w.handOut());
+  return [seen.text, w.copies(), seen.all.includes(closedAt)];
+};
+const NAME = "secret-place-51c", refused = (file) => ["the copy shows a held-out case: " + file + ", place", [], false], made = [null, ["001"], false];
+test("N1-16 the closed folder by a second way to it, without a slash at the end: no copy, whatever the slashes", () => {
+  const ways = [(p) => p, (p) => slashes(p, "/"), (p) => p + "/", (p) => join(p, "cases.json")];
+  if (process.platform === "win32") ways.push((p) => slashes(p, "\\\\"), (p) => p.toUpperCase(), (p) => "\\\\?\\" + p);
+  const seen = ["card.md", "places.json", "cases.json"].map((file) => ways.map((way) => showing(NAME, (w) => "see " + way(secondWay(w)), file)));
+  deepStrictEqual(seen, ["card.md", "places.json", "cases.json"].map((file) => ways.map(() => refused(file))));
+});
+test("N1-17 the same with something right after the name, or right before the path: no copy", () => {
+  const around = [["see ", "."], ["see ", ", then go on"], ['the folder "', '"'], ["(", ")"], ["`", "`"], ["file:///", " is the place"], ["first line\n", "\nlast line"], ["at D:/other/place or ", " as before"]];
+  deepStrictEqual(around.map(([before, after]) => showing(NAME, (w) => before + secondWay(w) + after)), around.map(() => refused("cases.json")));
+});
+test("N1-18 the same inside a text that is JSON itself, after a line break: no copy", () => {
+  const seen = ["card.md", "cases.json"].map((file) => showing(NAME, (w) => JSON.stringify({ note: "look here:\n" + secondWay(w) }), file));
+  deepStrictEqual(seen, [refused("card.md"), refused("cases.json")]);
+});
+test("N1-20 the closed folder as Git Bash on Windows writes it, /c/Users/..., with and without a slash at the end: no copy", () => {
+  const gitBash = (path) => slashes(path, "/").replace(/^([a-z]):|^/i, (_, drive) => "/" + (drive ?? "c").toLowerCase());
+  const ways = [(w) => w.folder, (w) => w.folder + "/", (w) => secondWay(w), (w) => secondWay(w) + "/"], files = ["card.md", "places.json", "cases.json"];
+  deepStrictEqual(files.map((file) => ways.map((way) => showing(NAME, (w) => "see " + gitBash(way(w)) + " there", file))), files.map((file) => ways.map(() => refused(file))));
+});
+test("N1-21 JSON inside JSON, with a line break before the path and words after it: no copy", () => {
+  const seen = ["card.md", "cases.json"].map((file) => showing(NAME, (w) => JSON.stringify({ a: JSON.stringify({ b: "look here:\n" + secondWay(w) + " is it" }) }), file));
+  deepStrictEqual(seen, [refused("card.md"), refused("cases.json")]);
+});
+test("N1-22 a line or a hyphen right after the name, as in italics, or a full stop without a blank: no copy", () => {
+  const around = [["_", "_ there"], ["__", "__"], ["see ", "- the place"], ["see ", "--"], ["see ", ".Then go on"]];
+  deepStrictEqual(around.map(([before, after]) => showing(NAME, (w) => before + secondWay(w) + after)), around.map(() => refused("cases.json")));
+});
+test("M7-3 near miss: the name of the closed folder is an ordinary word of the card: the copy is made", () => {
+  const texts = ["The door is open/closed.", "open / closed", "closed", "either ./closed or ../closed", "~/closed", "opened/closed-doors", "Is it open/closed?"];
+  deepStrictEqual(texts.flatMap((text) => ["card.md", "cases.json"].map((file) => showing("closed", () => text, file))), texts.flatMap(() => [made, made]));
+});
+test("M7-4 near miss: a path to another folder of the same name, or to a name that goes on with a letter, a hyphen or a line: the copy is made", () => {
+  const paths = [
+    (w) => { mkdirSync(join(w.root, "elsewhere/closed"), { recursive: true }); return join(w.root, "elsewhere/closed"); },
+    (w) => join(w.root, "never-made/closed"), (w) => secondWay(w) + "-doors", (w) => secondWay(w) + "ness", (w) => secondWay(w) + "_old",
+  ];
+  deepStrictEqual(paths.map((path) => showing("closed", (w) => "see " + path(w))), paths.map(() => made));
+});
+test("N1-19 a path with the name that cannot be looked up: no error of the system, the copy is made", () => {
+  const paths = [
+    (w) => join(w.root, "card.md", "closed"), (w) => join(w.root, "x".repeat(40000), "closed"), (w) => w.root + "/a\u0000b/closed", () => "https://closed.example/closed",
+    (w) => { symlinkSync(join(w.root, "round"), join(w.root, "round"), "junction"); return join(w.root, "round", "closed"); },
+  ];
+  deepStrictEqual(paths.map((path) => showing("closed", (w) => "see " + path(w))), paths.map(() => made));
 });
 test("D3-1 shared by right: in the card, in the situation of an open case, or as its whole reason: the copy is made", () => {
   const copies = [search(null, { card: `# Card\nM1. A door stays shut.\nExample: ${SENTENCE}\n` }), search(() => ({ order: TEN()[7].order })), search(() => ({ reason: SENTENCE }))].map((seen) => seen.copies);
