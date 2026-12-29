@@ -1,0 +1,7 @@
+[
+{"id":"A1 load:  the good example","situation":"load","expect":"accepted"},
+{"id":"M1 judge:  the good example","situation":"judge","expect":"accepted"},
+{"id":"I1 show:  the good example","situation":"show","expect":"accepted"},
+{"id":"M4 prove:  the good example","situation":"prove","expect":"accepted"},
+{"id":"M7 set:  the good example","situation":"set","expect":"accepted"}
+]

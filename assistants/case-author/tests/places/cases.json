@@ -1,0 +1,9 @@
+[
+{"id":"E1 read:  the good example","situation":"read","expect":"accepted"},
+{"id":"E1 places:  the good example","situation":"places","expect":"accepted"},
+{"id":"M4 places:  the input stays as it was","situation":"places","expect":"keeps"},
+{"id":"M6 status:  the good example","situation":"status","expect":"accepted"},
+{"id":"M4 status:  the input stays as it was","situation":"status","expect":"keeps"},
+{"id":"N3 confirmed:  the good example","situation":"confirmed","expect":"accepted"},
+{"id":"C1 start:  the good example","situation":"start","expect":"accepted"}
+]

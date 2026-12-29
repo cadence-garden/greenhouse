@@ -1,0 +1,119 @@
+# Test Author, version 1.2, edition 1.2.1
+
+**What changed in this edition:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
+
+**For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The programs are those that a second session accepted; since then only texts, comments and example data were changed. Harder levels are not tried on a real order.
+
+It turns an intention card into exact tests for one program block. Whoever builds the block gets the tests and never sees the simple program they were checked with.
+
+**New in 1.2,** two things only
+- **A real answer of the neighbour.** If the block gets an answer of another block, the order names that block, and one case takes a real answer of it. Seen once: 89 tests were green, and the first real answer had another form.
+- **The start of a clean helper,** `helper/`. Tokens never stop it: at twice the estimate, and at each doubling, it writes one line into a file named in the order and works on.
+
+**New in 1.1**
+- **A normal order goes through without a halt.** Without `reader` in `order.json` it is the short way, the usual one: one helper, one text to read, `prove --short`, `hand-out`.
+- **Level 1 first:** the good example, one thing missing for each required part, each "must never" line, the four lines that always hold. Stops, races and damaged records only when the card asks for them.
+- **Line numbers such as `HN1.`, `PRN2.` and `C2.1` are read.** At `M123.` or `C2.1.3.` `start` and `make` stop and name it. 1.0 passed over both without a word. **Still passed over:** a number in bold or in a heading, see the known issues.
+- **The proof of a large set counts every call.** In 1.0 a fault could look "not noticed", and an own case that proves nothing could stay hidden.
+- **Nobody has to read the programs.** On the short way that was about 50,000 tokens.
+
+## Which way
+
+| | Short way, the usual one | Full way |
+|---|---|---|
+| **For** | normal work, level 1 | states with stops, money, private data, or when the card asks for a later level |
+| **Order** | `order.json` without `reader` | `order.json` with `reader` |
+| **Who** | one helper with [short-way.md](short-way.md) | three sessions, [full-way.md](full-way.md) |
+| **Done when `state` says** | `READY, SHORT WAY` | `READY` or `READY WITH EXCUSES <n>` |
+| **Not done** | **nobody has read the right answers a second time;** only the dangerous faults are tried; stops in the middle of writing are not tested. `state` and `report.json` say so | see [known-issues.md](known-issues.md) |
+
+## How to order
+
+1. A new folder with `card.md` and `order.json`: `{ "sha256": "<of card.md>", "orderedBy": "the planner", "answerTo": "the planner" }`. For the full way also `"reader": "<who reads the list as second>"`.
+   **Does the block get an answer of another block?** Name it in the order: `"neighbours": { "effect": { "answer": "effect.real.json" } }`, and put one real answer into that file, copied from a run of that block, not written by hand. If there is none yet: `{ "none": "not built yet" }`; `state` and `report.json` say so then. No program notices a neighbour that the order leaves out.
+2. Give the helper the folder, `short-way.md` and the path of `author.mjs`. **Nothing else of this version.**
+3. You get back `handed-out/` for the builder, and `report.json` for yourself: it can quote the reference.
+
+**The card** needs numbered lines (`M1. …`, `N1. …`, `HN1. …`, `C2.1 …`) and a section "Interface". Number and text stand in the same line. **For whoever writes a card:** [card-writing.md](card-writing.md), one page with a check; for a new card copy [card-empty.md](card-empty.md). States and errors become places to fill only with its fixed form.
+
+## The commands
+
+`node author.mjs <command> <folder>`, Node 22.15 or newer, no packages. None of them calls a model or costs tokens.
+
+| Command | What it does |
+|---|---|
+| `start` | checks the order and the card, writes one empty place for each thing that needs a case |
+| `make` | the common cases, `list.md`, `questions.md`, and what is still missing |
+| `prove --short` | only the dangerous faults; its good end is `GREEN`. On the short way this is enough |
+| `prove` | all planted faults; its last line begins with `PROVED` or `NOT PROVED` |
+| `prove --all` | as `prove`, and in a large set also the faults that have a reason or a question |
+| `prove --program <file>` | the usual faults in the real program of the builder; `--blind` hides its code |
+| `state` | where the work stands and what comes next; changes nothing |
+| `hand-out` | `handed-out/` and `report.json`, only when `state` begins with `READY` |
+| `check` | are the tests still those of the last `make`? |
+
+**Do not read the programs.** `author.mjs` and `program/` are run, not read: together they are longer than everything else here, and what has been read is carried along at every later step. If a message does not say what to do, tell whoever leads the order, and write it into the field notes.
+
+**Which text belongs to which step**
+
+| Step | Text |
+|---|---|
+| Short way, all steps | [short-way.md](short-way.md), nothing else |
+| Leading an order | this README; for the full way also [full-way.md](full-way.md) |
+| Full way, one step | the text in `nodes/` that `full-way.md` names for it |
+| Own tests that stop a write in the middle | also `watch.help.mjs` in the folder of the order |
+
+**Exit codes**
+
+| Command | 0 | 1 | 2 |
+|---|---|---|---|
+| `make`, `prove` | good | something was found, see `PROBLEMS` | no verdict: a file of the set has a mistake, which the message names, or the run broke; then run it again |
+| `check` | unchanged | changed | no verdict |
+| `start` | started, **also with gaps** | - | refused: the message says what is wrong with the order or the card. Running it again does not help |
+| `state` | **always, whatever it says:** its first line counts | - | the folder could not be looked at |
+| `hand-out` | handed out | every refusal and every error | - |
+
+## Known issues, with the level at which they matter
+
+| Level | Issue | What to do |
+|---|---|---|
+| 1 | **Dangerous: a list that is empty in the good example.** The wrong entries that the program makes stand after nothing instead of after a good one, so a program that looks only at the first entry stays green, and nothing says so | Put one good entry into the good example, or write an own case with a good entry first and a wrong one second |
+| 1 | `.txt` and other files are not handed out; the tests are then red at the builder or `hand-out` refuses | Put long texts into a `*.help.mjs` as an `export` |
+| 1 | A block that flushes (`fsync`) is red on the reference in the proof, and `red on reference` gives no reason | The lines for `fsync` at the end of [known-issues.md](known-issues.md), imported first. Give them to the helper: `short-way.md` does not say it |
+| 1 | `hand-out` refuses with `would show the reference: <file>` also for a fixed text of the card, and does not name the line | Look for a line of more than 40 signs that stands in `reference.mjs` too; release it under `harmless` in `describe.mjs`, best before the proof, because it costs a new one |
+| 1 | A full computer looks like an endless test: `never ends in one of the tests` after 10 s without a sign of life | Make the slowest test lighter, or `TEST_AUTHOR_LONGEST=20000` for this run |
+| 1 | `prove --short` breaks off inside the limits of the clean helper when the set is large (over 1.5 s): `ERR_ACCESS_DENIED`, `Inspector` | Whoever leads the order runs the proof outside of the helper. Change no permission |
+| 1 | On the short way the same helper writes the reference and the right answers | The card decides. Whoever ordered looks through `list.md`, "must never" first |
+| 1 | `report.json` and the output of `state` can quote the reference | Never pass them to the builder |
+| 1 | A point of the card without a number is only reported: `points without a number: <n>` | Give it a number on the card, or see that it demands nothing |
+| 2 | `HN1 text`, without the full stop, is no line; only `C2.1 text` may stand without it. At most a gap tells it | End the number with a full stop |
+| 2 | **Dangerous:** a rule written as `**HN1.** Text` or `### HN1. Text` is no line. If `describe.mjs` has no entry for it, the order goes through to `READY, SHORT WAY` without a case. In bold, `state` only counts it under `points without a number`; as a heading nothing says it | Write `HN1. Text`, no bold sign behind the number and no heading. After `start` compare the `lines` in `card.json` with the card |
+| 2 | After a change of the card an old case can stay green and no longer show its rule | Look at the cases beside the new rule; `prove` finds such a case, `prove --short` does not |
+| 4 | Slow tests: any error counts as "noticed" | The second reader looks for a check of its own |
+
+All others, each with its level: [known-issues.md](known-issues.md).
+
+## A clean helper
+
+**On trial, and only for Windows:** a helper that starts without rules, memory and connections of the project. On another system nothing can stop it, see the known issues. `node helper/start.mjs <order file>`; the order is `{ work, task, record, commands, model, effort, estimateTokens, signals, step, object, limitMinutes }`, all paths in full.
+
+- **Copy this version first** to a folder whose path has only letters, digits, `. _ - /`; `commands` is `helper/commands` in that copy. The work folder lies outside of every project.
+- **It costs tokens,** unlike all other commands.
+- **Refusals:** a refused reading is noted, the third ends the helper; a refused writing or command ends it at once. Nobody changes a setting to go round a refusal.
+- **Signal:** `- <UTC> UTC: SIGNAL <step> <object>: <used> of <estimated> tokens, 0 of 1 parts`. Then somebody looks: does each step bring something new, or is it a loop? Only `limitMinutes` ends a run by itself.
+
+**Not measured yet:** what a helper needs since 1.1. With 1.0 and the short way: about 98,000 tokens before the first line, half of it program text.
+
+## What stands in this folder
+
+| Place | Content |
+|---|---|
+| `author.mjs`, `program/` | the commands |
+| `helper/` | the start of a clean helper and its three commands |
+| `short-way.md` | the one text for a helper on the short way |
+| `full-way.md`, `nodes/` | the full way, and one text for each of its steps |
+| `knowledge/` | the rules for good tests, as of 2026-12-27 |
+| `tests/` | the tests of these programs; `tests/README.md` says how to run them |
+| `known-issues.md` | what is known to go wrong, at which level, and what to do |
+
+`sums.json` names the sum of every file. A copy without it, or with other sums, is not this version. Version 1.2 and older ones are not part of this edition; keep the edition you use now before you take a newer one. A released folder never changes; a change makes a new one.

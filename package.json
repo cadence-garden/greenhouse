@@ -1,0 +1,13 @@
+{
+  "name": "@cadence-garden/greenhouse-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "check": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs && node scripts/run-tests.mjs"
+  }
+}

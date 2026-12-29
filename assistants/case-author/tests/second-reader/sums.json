@@ -1,0 +1,12 @@
+{
+ "card.md": "8320b4061d2fbf1043df68dda51de95c0100ee01b2308d7225731a3ae0c243d6",
+ "counting.help.mjs": "ec5cfd603e3c169443e3342141e6dbd09f5e4e81432b58636a314fedadf4fca8",
+ "counting.test.mjs": "0ed6b41a9573a9f6cd90c7ee98afd557159b6b2033c300deaaf4ebfc64700060",
+ "interface.md": "6507e30c7ec396ba2ea7871f24f5a4ab928e27ad31fc3fc73af088433edf1f68",
+ "lists.test.mjs": "6fceae2e6f606b2ecb31c81ee28f1b843bb3355e3a32cd3887ab0fa1ad682da9",
+ "questions.md": "a4b8f13bc68ba26e85a824a768b182886272dc2210b1a9176307c653b056a3b7",
+ "reader.help.mjs": "cc3a43848933f1b94dbdd273350e87da64eadea90cb6c34c5cddf451ad241a79",
+ "reader.test.mjs": "5187bd07d24580f7cdb85c54cdabac14b17ebbe4bc2dd775ed401cb2a1884ffb",
+ "watch.help.mjs": "52d385cbe845fb006c01198546c3e50260cc1c0c7a8bd3c64ad031a54beef984",
+ "words-v1.json": "4afec52aea4e5b9ff074a279e4b2b50b8fc33cb4c5e4742860d95cbee66d0345"
+}

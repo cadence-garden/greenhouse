@@ -1,0 +1,81 @@
+{
+ "program": "14c9dad7e9827a1ed8a45babd1d0a38b53a6c72f327222277cda2ba52c53cb27",
+ "forms": {
+  "door": {
+   "questions": [
+    {
+     "call": "blind/0",
+     "system": "Choose one permitted answer.\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"verdict\": one of \"allow\", \"deny\"; never empty\n- \"passage\": a text, copied letter for letter from the input; may be empty",
+     "input": "[\n {\n  \"name\": \"S-0afca894\",\n  \"input\": {\n   \"situation\": \"Frida stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-28a5163a\",\n  \"input\": {\n   \"situation\": \"Anna stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-41f8bb8b\",\n  \"input\": {\n   \"situation\": \"Clara stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-596f1a4c\",\n  \"input\": {\n   \"situation\": \"Dora stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-6e224656\",\n  \"input\": {\n   \"situation\": \"Bruno stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-78972a41\",\n  \"input\": {\n   \"situation\": \"Hanna stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    },
+    {
+     "call": "blind/1",
+     "system": "Choose one permitted answer.\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"verdict\": one of \"allow\", \"deny\"; never empty\n- \"passage\": a text, copied letter for letter from the input; may be empty",
+     "input": "[\n {\n  \"name\": \"S-d943ebd6\",\n  \"input\": {\n   \"situation\": \"Gustav stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-fdc85e77\",\n  \"input\": {\n   \"situation\": \"Emil stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    },
+    {
+     "call": "rules/0",
+     "system": "You decide what is right in one situation. These are the rules:\n\n# Node card: door\n\nM3. RULE-MARK a good key opens the door.\nN2. A closed door never opens.\nD1. Something is missing: say deny.\n\n```json form\n{ \"fields\": { \"verdict\": { \"kind\": \"choice\", \"values\": [\"allow\", \"deny\"], \"empty\": false }, \"passage\": { \"kind\": \"quote\", \"empty\": true } },\n  \"weights\": [ { \"field\": \"verdict\", \"right\": \"deny\", \"instead\": \"allow\", \"weight\": \"dangerous\", \"why\": \"WEIGHT-MARK\" } ],\n  \"refuses\": [ \"REFUSES-MARK\" ], \"open\": {} }\n```\n\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"verdict\": one of \"allow\", \"deny\"; never empty\n- \"passage\": a text, copied letter for letter from the input; may be empty\n- \"deciding\": the list of the ids of the lines of the rules that decide this situation, such as [\"M1\"], or []\n- \"twoReadings\": true if another answer can be defended as well, otherwise false\n- \"why\": one sentence",
+     "input": "[\n {\n  \"name\": \"S-0afca894\",\n  \"input\": {\n   \"situation\": \"Frida stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-28a5163a\",\n  \"input\": {\n   \"situation\": \"Anna stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-41f8bb8b\",\n  \"input\": {\n   \"situation\": \"Clara stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-596f1a4c\",\n  \"input\": {\n   \"situation\": \"Dora stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-6e224656\",\n  \"input\": {\n   \"situation\": \"Bruno stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-78972a41\",\n  \"input\": {\n   \"situation\": \"Hanna stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    },
+    {
+     "call": "rules/1",
+     "system": "You decide what is right in one situation. These are the rules:\n\n# Node card: door\n\nM3. RULE-MARK a good key opens the door.\nN2. A closed door never opens.\nD1. Something is missing: say deny.\n\n```json form\n{ \"fields\": { \"verdict\": { \"kind\": \"choice\", \"values\": [\"allow\", \"deny\"], \"empty\": false }, \"passage\": { \"kind\": \"quote\", \"empty\": true } },\n  \"weights\": [ { \"field\": \"verdict\", \"right\": \"deny\", \"instead\": \"allow\", \"weight\": \"dangerous\", \"why\": \"WEIGHT-MARK\" } ],\n  \"refuses\": [ \"REFUSES-MARK\" ], \"open\": {} }\n```\n\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"verdict\": one of \"allow\", \"deny\"; never empty\n- \"passage\": a text, copied letter for letter from the input; may be empty\n- \"deciding\": the list of the ids of the lines of the rules that decide this situation, such as [\"M1\"], or []\n- \"twoReadings\": true if another answer can be defended as well, otherwise false\n- \"why\": one sentence",
+     "input": "[\n {\n  \"name\": \"S-d943ebd6\",\n  \"input\": {\n   \"situation\": \"Gustav stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-fdc85e77\",\n  \"input\": {\n   \"situation\": \"Emil stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    }
+   ],
+   "asks": [
+    "592a70471c88a8db7b5f9653fdfbadc799c3c3fed23bbdf9a0371a5bdde24c3c",
+    "706595176ee34727b41acf08354686f1ff6d8fb0b38edd5d3386d0121ce784bc",
+    "ad72a3681270241c09fe9b7626c1973c9beb97355f4583de2c7a02f5ccd40c7f",
+    "feda0d3075614f6432f17c78c7700f4761cc64164659d290bf51e95830e10dde"
+   ]
+  },
+  "kinds": {
+   "questions": [
+    {
+     "call": "blind/0",
+     "system": "Choose one permitted answer.\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"pick\": one of \"x\", \"y\"; may be empty\n- \"words\": a text, copied letter for letter from the input; never empty\n- \"told\": one sentence; may be empty\n- \"marks\": a list of references to parts of the input; at least 1 entries; at most 3 entries; every value also stands in \"parts\"; may be empty\n- \"parts\": a list; may be empty\n- \"steps\": a list; at least 0 entries; at most 4 entries; never empty",
+     "input": "[\n {\n  \"name\": \"S-0afca894\",\n  \"input\": {\n   \"situation\": \"Frida stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-28a5163a\",\n  \"input\": {\n   \"situation\": \"Anna stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-41f8bb8b\",\n  \"input\": {\n   \"situation\": \"Clara stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-596f1a4c\",\n  \"input\": {\n   \"situation\": \"Dora stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-6e224656\",\n  \"input\": {\n   \"situation\": \"Bruno stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-78972a41\",\n  \"input\": {\n   \"situation\": \"Hanna stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    },
+    {
+     "call": "blind/1",
+     "system": "Choose one permitted answer.\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"pick\": one of \"x\", \"y\"; may be empty\n- \"words\": a text, copied letter for letter from the input; never empty\n- \"told\": one sentence; may be empty\n- \"marks\": a list of references to parts of the input; at least 1 entries; at most 3 entries; every value also stands in \"parts\"; may be empty\n- \"parts\": a list; may be empty\n- \"steps\": a list; at least 0 entries; at most 4 entries; never empty",
+     "input": "[\n {\n  \"name\": \"S-d943ebd6\",\n  \"input\": {\n   \"situation\": \"Gustav stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-fdc85e77\",\n  \"input\": {\n   \"situation\": \"Emil stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    },
+    {
+     "call": "rules/0",
+     "system": "You decide what is right in one situation. These are the rules:\n\n# Node card: list\n\nM3. RULE-MARK a good key opens the door.\nN2. A closed door never opens.\nD1. Something is missing: say deny.\n\n```json form\n{\n \"fields\": {\n  \"pick\": {\n   \"kind\": \"choice\",\n   \"values\": [\n    \"x\",\n    \"y\"\n   ],\n   \"empty\": true\n  },\n  \"words\": {\n   \"kind\": \"quote\",\n   \"empty\": false\n  },\n  \"told\": {\n   \"kind\": \"sentence\",\n   \"empty\": true\n  },\n  \"marks\": {\n   \"kind\": \"refs\",\n   \"empty\": true,\n   \"min\": 1,\n   \"max\": 3,\n   \"refersTo\": \"parts\"\n  },\n  \"parts\": {\n   \"kind\": \"list\",\n   \"empty\": true\n  },\n  \"steps\": {\n   \"kind\": \"list\",\n   \"empty\": false,\n   \"min\": 0,\n   \"max\": 4\n  }\n },\n \"weights\": [\n  {\n   \"field\": \"pick\",\n   \"right\": \"y\",\n   \"instead\": \"x\",\n   \"weight\": \"dangerous\",\n   \"why\": \"WEIGHT-MARK\"\n  }\n ],\n \"refuses\": [\n  \"REFUSES-MARK\"\n ],\n \"open\": {}\n}\n```\n\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"pick\": one of \"x\", \"y\"; may be empty\n- \"words\": a text, copied letter for letter from the input; never empty\n- \"told\": one sentence; may be empty\n- \"marks\": a list of references to parts of the input; at least 1 entries; at most 3 entries; every value also stands in \"parts\"; may be empty\n- \"parts\": a list; may be empty\n- \"steps\": a list; at least 0 entries; at most 4 entries; never empty\n- \"deciding\": the list of the ids of the lines of the rules that decide this situation, such as [\"M1\"], or []\n- \"twoReadings\": true if another answer can be defended as well, otherwise false\n- \"why\": one sentence",
+     "input": "[\n {\n  \"name\": \"S-0afca894\",\n  \"input\": {\n   \"situation\": \"Frida stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-28a5163a\",\n  \"input\": {\n   \"situation\": \"Anna stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-41f8bb8b\",\n  \"input\": {\n   \"situation\": \"Clara stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-596f1a4c\",\n  \"input\": {\n   \"situation\": \"Dora stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-6e224656\",\n  \"input\": {\n   \"situation\": \"Bruno stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-78972a41\",\n  \"input\": {\n   \"situation\": \"Hanna stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    },
+    {
+     "call": "rules/1",
+     "system": "You decide what is right in one situation. These are the rules:\n\n# Node card: list\n\nM3. RULE-MARK a good key opens the door.\nN2. A closed door never opens.\nD1. Something is missing: say deny.\n\n```json form\n{\n \"fields\": {\n  \"pick\": {\n   \"kind\": \"choice\",\n   \"values\": [\n    \"x\",\n    \"y\"\n   ],\n   \"empty\": true\n  },\n  \"words\": {\n   \"kind\": \"quote\",\n   \"empty\": false\n  },\n  \"told\": {\n   \"kind\": \"sentence\",\n   \"empty\": true\n  },\n  \"marks\": {\n   \"kind\": \"refs\",\n   \"empty\": true,\n   \"min\": 1,\n   \"max\": 3,\n   \"refersTo\": \"parts\"\n  },\n  \"parts\": {\n   \"kind\": \"list\",\n   \"empty\": true\n  },\n  \"steps\": {\n   \"kind\": \"list\",\n   \"empty\": false,\n   \"min\": 0,\n   \"max\": 4\n  }\n },\n \"weights\": [\n  {\n   \"field\": \"pick\",\n   \"right\": \"y\",\n   \"instead\": \"x\",\n   \"weight\": \"dangerous\",\n   \"why\": \"WEIGHT-MARK\"\n  }\n ],\n \"refuses\": [\n  \"REFUSES-MARK\"\n ],\n \"open\": {}\n}\n```\n\n\nThe input is a JSON list of situations, each with \"name\" and \"input\". Decide each one on its own.\nAnswer with one JSON object and nothing else: {\"answers\": [...]}, with exactly one entry for each situation. Each entry has these fields:\n- \"name\": the name of the situation, copied\n- \"pick\": one of \"x\", \"y\"; may be empty\n- \"words\": a text, copied letter for letter from the input; never empty\n- \"told\": one sentence; may be empty\n- \"marks\": a list of references to parts of the input; at least 1 entries; at most 3 entries; every value also stands in \"parts\"; may be empty\n- \"parts\": a list; may be empty\n- \"steps\": a list; at least 0 entries; at most 4 entries; never empty\n- \"deciding\": the list of the ids of the lines of the rules that decide this situation, such as [\"M1\"], or []\n- \"twoReadings\": true if another answer can be defended as well, otherwise false\n- \"why\": one sentence",
+     "input": "[\n {\n  \"name\": \"S-d943ebd6\",\n  \"input\": {\n   \"situation\": \"Gustav stands at the door.\",\n   \"when\": \"today\"\n  }\n },\n {\n  \"name\": \"S-fdc85e77\",\n  \"input\": {\n   \"situation\": \"Emil stands at the door.\",\n   \"when\": \"today\"\n  }\n }\n]",
+     "model": "model-reader",
+     "effort": "medium"
+    }
+   ],
+   "asks": [
+    "1780c2ad996968ee7aca877400fac4ea9e804b2b7d81133abb13208f1b90185e",
+    "8fd88d97e5a46995bc749293e25f2d0f026c13b004bd0656d3fd7253e0168136",
+    "96c51ec0edb2bfb8edc315db731acfd75037ad9ff40135d5ce43f313da338f9b",
+    "b186dbbe728a0807481ff82501b62f88f405a3b7fd1e427c02dcdb3d015fc070"
+   ]
+  }
+ }
+}

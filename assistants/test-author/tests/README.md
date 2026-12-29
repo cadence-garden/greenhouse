@@ -1,0 +1,37 @@
+# The tests of the Test Author
+
+**Edition 1.2.1:** only texts, comments and example data were changed; the names and the number of the tests are the same, but for the two large cards in `start/`, now called `shelf` and `counter`. Both are invented, with the size and the shape of the real ones they replace. Tried on 1,051 faults planted in `program/start.mjs`: the new cards notice the same 145 as the old ones, test by test. The planted faults in the table below were tried before this edition, not again with it.
+
+**Version 1.2:** `version-1-2/` holds the tests of the neighbours and of the start of a clean helper, 39 cases, run in the same way. They were written before the programs and were red then; by the same session, so the review reads them too. No model is called: a stand-in plays it.
+
+**Version 1.1:** `version-1-1/` holds the tests of what is new: line numbers, the short way, the proof of large sets. Run them there with `node --test`, without `SUBJECT`. **They were written by the same session as the change,** so the review reads them too.
+
+**Two older tests were changed, because 1.1 answers otherwise on purpose:** `start/` M1-8 no longer demands that `AM2.`, `M6.1` and `| U123 |` are passed over; `start-files/` I3-2 no longer demands that an order without `reader` is refused. All other files are those of 1.0. The planted faults in the table below were tried with 1.0, not again with 1.1.
+
+One folder for each program. They were written by other sessions than the program, from the card in the same folder. The folders are copies, unchanged but for the two tests above and the texts of this edition; `sums.json` names the sums of their files. No model is called.
+
+**The cards and texts call each other by their first names:** `card-places.md` is `start/card.md`, `card-proof.md` is `proof/card.md`, `card-hand-out-state.md` is `hand-out/card.md`. `card-next-give.md` belongs to the commands `next` and `give`, which this version does not have.
+
+**The cards in these folders differ from each other, and that is no mistake:** each one is the card as it stood when its tests were written, and later additions to the cards are not in the older folders.
+
+| Folder | `SUBJECT` | Cases | Planted faults | Sum of its `sums.json` |
+|---|---|---|---|---|
+| `start/` | `../../program/start.mjs` | 136 | The 135 cases before the last addition: every planted fault was noticed; the added case N2-30 was tried with its own three faults, all noticed. | `34726795b2391fcfce9d24ad9f705134c8e4e5ad715281810e4872b6ae84e63f` |
+| `start-files/` | `../../program/start.mjs` | 19 | PROVED: every planted fault was noticed. | `1c61ed0e00d6e5f60886400ee4182f00554f9cce7d29fcc2455c62b075a789d6` |
+| `hand-out/` | `../../program/hand-out.mjs` | 114 | Short proof: all 78 dangerous planted faults noticed; automatic faults: not tried. The one slow fault turns its test red by a crash of the helper, not by the test's own check; the quick test M1-1 catches the same fault by its check. | `5971d6d7395ffbf9eec412a5d209c752a10d74c7fd555133422fba3f8f652a8c` |
+| `proof/` | `../../author.mjs` | 50 | 50 of 50 green on this version; the runner before its last mend is red in N1-5, N1-6 and N1-7, as it must be. Its own planted faults on the final files: 22 of 23 noticed; the 23rd changes nothing for any input (it takes out a line of the reference that no folder of tests can reach). The harmless change stays green. 713 automatic faults not tried. | `25ceb350b0e9d233fe45e48c3a7ecf165deed42e5235a0e8224ea980fdeee4a3` |
+| `make-blank/` | `../../program/make.mjs` | 11 | Short proof: all 12 dangerous planted faults noticed; automatic faults: not tried. | `7291aebc428fa2321a2173fd6ac131cfb8958948c3a9bdb45dd85d886f9eb895` |
+| `prove-blank/` | `../../program/prove.mjs` | 5 | Short proof: all 5 slow planted faults noticed; it has no dangerous ones; automatic faults: not tried. | `1a0a5ea251613dff1322214045980ddb7f66b25adc782ea5eb2f28b730e9a424` |
+
+**The short proofs ran once more on the final `program/one-run.mjs` of version 1.0, `db257945…`,** and every fault was noticed: `start` 113 of 113, `start-files` 15 of 15, `hand-out` 78 of 78, `make-blank` 12 of 12, `prove-blank` 5 of 5 slow ones.
+
+`proof/questions.md` was written before the last mend of the runner: N1-5 to N1-7 are green on this version, and a test's own `timeout` is not applied in the proof.
+
+**Run one folder from inside it,** for example `tests/start/` in PowerShell, then in sh:
+
+```
+$env:SUBJECT = "../../program/start.mjs"; node --test --test-concurrency=1
+SUBJECT=../../program/start.mjs node --test --test-concurrency=1
+```
+
+`proof/` takes some minutes: each case is a whole proof. The tests write only into the folder for temporary files.
