@@ -23,6 +23,11 @@ One set of tests alone: `node scripts/run-tests.mjs <assistant>/<set>`, for exam
 `npm run test:pack` packs each assistant, installs it in an empty project and starts
 its commands there. It calls no model.
 
+On GitHub the sets run in parts side by side, on Linux and on Windows. A pull request runs
+the tests of what it changes, and the summary of its job `plan` names what is left out;
+`main` and a release run everything. A new set belongs into `scripts/sets.mjs`; the plan
+stops when one is missing there.
+
 ## Release
 
 Each assistant is an npm package of its own, packed from its folder without `tests/`.

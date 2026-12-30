@@ -1,4 +1,5 @@
 name: CI
+# A pull request runs the tests of what it changes; main runs all of them.
 on:
   push:
     branches: [main]
@@ -29,32 +30,21 @@ jobs:
           node scripts/verify.mjs
           node scripts/package-check.mjs
 
-  # Packs each assistant, installs it in an empty project and starts its commands there.
-  pack:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-      - run: npm run test:pack
+  tests:
+    uses: ./.github/workflows/tests.yml
+    with:
+      ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      base: ${{ github.event.pull_request.base.sha }}
 
-  # The programs have been tried on Windows only so far.
+  # The rule of main asks for a job with this name. It is green only when every planned part is.
   test:
-    runs-on: windows-latest
+    needs: tests
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-      - run: npm test
+      - name: Every planned part is green
+        env:
+          RESULT: ${{ needs.tests.result }}
+        run: |
+          echo "tests: $RESULT"
+          test "$RESULT" = success

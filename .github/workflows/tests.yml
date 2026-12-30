@@ -1,0 +1,100 @@
+name: Tests
+# The tests, for ci.yml and publish.yml. scripts/ci-plan.mjs says what runs, and its summary names what is left out.
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to test
+        type: string
+        required: true
+      base:
+        description: Test only what the changes since this commit touch; empty for everything
+        type: string
+        default: ''
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+      package: ${{ steps.plan.outputs.package }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Choose the tests of this run
+        id: plan
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          if [ -n "$BASE" ]; then node scripts/ci-plan.mjs since "$BASE"; else node scripts/ci-plan.mjs all; fi
+
+  sets:
+    name: ${{ matrix.part }} (${{ matrix.os }})
+    needs: plan
+    if: ${{ needs.plan.outputs.parts != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.parts) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Run the sets of this part
+        shell: bash
+        env:
+          SETS: ${{ matrix.sets }}
+        run: node scripts/run-tests.mjs $SETS
+
+  # Packs each assistant, installs it in an empty project and starts its commands there.
+  pack:
+    needs: plan
+    if: ${{ needs.plan.outputs.package == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm run test:pack
+
+  # Goes the way of a release up to the last step. It has no right to publish.
+  rehearsal:
+    needs: plan
+    if: ${{ needs.plan.outputs.package == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11.21.3
+      - run: node scripts/release.mjs --rehearse
