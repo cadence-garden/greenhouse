@@ -9,7 +9,7 @@
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "26f8b1ce2a35fa53d68787bfc9b02403b8d5219823e659b51fe1786a8103a936",
-    "README.md": "8dd3270682ed87ffba24317e962ee0ddaddee5330ac0a3596cb7fc2f98a0decb",
+    "README.md": "e0fbda869a03550dabb8cb332553f4d4abb4fb277e8213f98b9d9a70e60e1f9e",
     "assistant-blocks/ORIGIN.md": "83be155ebaa72201e5b65beea0dc953ab05fd8da71672d336552f1ca9e7e4252",
     "assistant-blocks/attachments/card.md": "10856eda5d91805e4705283d83cd4fedac7ba8e3c0d814f062ec8230424f44e9",
     "assistant-blocks/attachments/index.mjs": "9d6c382b30afaa17ad1b9fc8b6e64e931fe6bbcb9e2e2adf2642a0aa076bfa00",
@@ -90,5 +90,5 @@
     "program/usual.mjs": "cab1d718502193bd7caa322923fb50431829eb2f52094f3aa2fc4273d9e83ed8",
     "program/words.mjs": "ab69a7dc994670f5d8107117a4d5eea6a2a3d167f3d7afcd26480344eaac5ebc"
   },
-  "total": "8f5d3b25249ce18f635c4552f59359a7c6e5f89845cf59916fe83244a1510b3f"
+  "total": "4b9e8c171479d18e7da9893fa6f440047a6ad3564d3ab49b30127eedef093f12"
 }

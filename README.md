@@ -8,11 +8,13 @@ Each one is an npm package of its own, for Node.js 22.15 or newer:
 
 | Assistant | Package | Command |
 |---|---|---|
-| Botanist | `@cadence-garden/botanist` | `npx cadence-botanist` |
-| Test Author | `@cadence-garden/test-author` | `npx cadence-test-author` |
-| Case Author | `@cadence-garden/case-author` | `npx cadence-case-author`, `npx cadence-case-author-sum` |
+| Botanist | `@cadence-garden/botanist` | `npx --package @cadence-garden/botanist cadence-botanist` |
+| Test Author | `@cadence-garden/test-author` | `npx --package @cadence-garden/test-author cadence-test-author` |
+| Case Author | `@cadence-garden/case-author` | `npx --package @cadence-garden/case-author cadence-case-author`, `npx --package @cadence-garden/case-author cadence-case-author-sum` |
 
-For example `npm install --save-dev @cadence-garden/botanist`. What each one needs and does stands in its README.
+Install it first, for example `npm install --save-dev @cadence-garden/botanist`. **Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
+
+What each one needs and does stands in its README.
 
 ## Licence
 

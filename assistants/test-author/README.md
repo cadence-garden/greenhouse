@@ -10,7 +10,9 @@
 npm install --save-dev @cadence-garden/test-author
 ```
 
-Node.js 22.15 or newer; no other packages. Then run the command: `npx cadence-test-author <command> <folder>`. It is the same as `node author.mjs` on these pages; the file itself is `node_modules/@cadence-garden/test-author/author.mjs`.
+Node.js 22.15 or newer; no other packages. Install it first, then run the command: `npx --package @cadence-garden/test-author cadence-test-author <command> <folder>`. It is the same as `node author.mjs` on these pages; the file itself is `node_modules/@cadence-garden/test-author/author.mjs`.
+
+**Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
 
 ## What it does
 
@@ -48,7 +50,7 @@ It turns an intention card into exact tests for one program block. Whoever build
 
 ## The commands
 
-`node author.mjs <command> <folder>`, or `npx cadence-test-author <command> <folder>` when it is installed from npm. Node 22.15 or newer, no other packages. None of them calls a model or costs tokens.
+`node author.mjs <command> <folder>`, or `npx --package @cadence-garden/test-author cadence-test-author <command> <folder>` when it is installed from npm. Node 22.15 or newer, no other packages. None of them calls a model or costs tokens.
 
 | Command | What it does |
 |---|---|

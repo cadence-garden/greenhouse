@@ -8,7 +8,9 @@
 npm install --save-dev @cadence-garden/botanist
 ```
 
-Node.js 22.15 or newer; no other packages. Then run the command in the folder of your project: `npx cadence-botanist start <order.json>`. It is the same as `node botanist.mjs` on this page.
+Node.js 22.15 or newer; no other packages. Install it first, then run the command in the folder of your project: `npx --package @cadence-garden/botanist cadence-botanist start <order.json>`. It is the same as `node botanist.mjs start <order.json>` on this page.
+
+**Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
 
 **`start`, `continue` and `review` need the command `claude`, signed in.** They pay for their questions through it.
 
@@ -225,7 +227,7 @@ And the order `order-2.json`:
 
 ## The commands
 
-Run them in the folder of the project, with Node 22.15 or newer; no other packages. Installed from npm, write `npx cadence-botanist` in place of `node botanist.mjs`. In a copied folder `botanist.mjs` lies in `program/`; write its whole path. `--json` prints the whole answer for a program.
+Run them in the folder of the project, with Node 22.15 or newer; no other packages. Installed from npm, write `npx --package @cadence-garden/botanist cadence-botanist` in place of `node botanist.mjs`. In a copied folder `botanist.mjs` lies in `program/`; write its whole path. `--json` prints the whole answer for a program.
 
 | Command | What it does | Costs tokens |
 |---|---|---|

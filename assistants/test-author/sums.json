@@ -1,11 +1,11 @@
 {
   "name": "test-author",
   "version": "1.2.3",
-  "sealed_at": "2026-12-30T19:12:00.731Z",
+  "sealed_at": "2026-12-30T19:24:52.779Z",
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "19ce2898bd886920efca54bd2de3a54035f98d7ad9297c686a1bd1465ad7dabf",
-    "README.md": "762420e9f8961316201a94749e50fbf1a1215866390cd9cd3a2bc47893d95744",
+    "README.md": "f4b26f3265303245595f99380f72b73542e28a6054e701e32440bce47a53dfdb",
     "author.mjs": "20207e2d6ce4c8f71af7ab4ce94a88fc5b84f999f4b8494f3a0b7c76f76f129e",
     "bin/test-author.mjs": "5799682ff6ff7097ca736a57f1acd828171ac72a0fd8aa5fbb971b164ea09ddf",
     "card-empty.md": "3e9a835a8b2cb515bb70705492db1266e23b6063283c50f823e6df171ea85cf1",

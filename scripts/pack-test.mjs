@@ -66,6 +66,15 @@ function linksHold({ folder }) {
   });
   assert.deepEqual(dead, []);
 }
+// The form that the pages show: npx with the name of the package. Offline, so that only the installed copy can answer
+function asThePagesSay({ name, project, folder, command }) {
+  for (const short of Object.keys(json(folder, "package.json").bin)) {
+    const viaNpx = run("npx", ["--offline", "--package", `@cadence-garden/${name}`, short], project), { status, stdout, stderr } = command(short);
+    assert.deepEqual([viaNpx.status, viaNpx.stdout, viaNpx.stderr], [status, stdout, stderr], short);
+  }
+  const pages = [path.join(source, "..", "README.md"), ...filesIn(folder).filter((file) => file.endsWith(".md")).map((file) => path.join(folder, file))];
+  assert.deepEqual(pages.filter((page) => /npx (?!--package @cadence-garden\/)[\w@-]/.test(fs.readFileSync(page, "utf8").replaceAll("`npx` ", ""))), [], "npx without the name of the package");
+}
 // The installed command answers as the program in the repository does, in a project of the same content
 function same(installed, direct, places) {
   const plain = ({ status, stdout, stderr }) => {
@@ -81,6 +90,7 @@ describe("botanist", () => {
   before(() => { one = install("botanist"); }); // in the body of the group an error would not turn the run red
   test("the installed copy is whole", () => isWhole(one));
   test("its pages lead nowhere outside", () => linksHold(one));
+  test("npx with the name of the package starts the installed copy", () => asThePagesSay(one));
   test("a call without a word shows the commands and ends with 2", () => {
     const answer = one.command("cadence-botanist");
     assert.equal(answer.status, 2);
@@ -110,6 +120,7 @@ describe("test-author", () => {
   };
   test("the installed copy is whole", () => isWhole(one));
   test("its pages lead nowhere outside", () => linksHold(one));
+  test("npx with the name of the package starts the installed copy", () => asThePagesSay(one));
   test("a call without a word shows the commands and ends with 2", () => {
     const answer = one.command("cadence-test-author");
     assert.equal(answer.status, 2);
@@ -133,6 +144,7 @@ describe("case-author", () => {
   before(() => { one = install("case-author"); }); // in the body of the group an error would not turn the run red
   test("the installed copy is whole", () => isWhole(one));
   test("its pages lead nowhere outside", () => linksHold(one));
+  test("npx with the name of the package starts the installed copy", () => asThePagesSay(one));
   test("a call without a word is refused as the program does it", () => {
     const answer = one.command("cadence-case-author");
     assert.notEqual(answer.status, 0);

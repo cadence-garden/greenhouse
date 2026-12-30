@@ -16,7 +16,9 @@
 npm install --save-dev @cadence-garden/case-author
 ```
 
-Node.js 22.15 or newer; no other packages. Then run the commands: `npx cadence-case-author <command> <order.json>` and `npx cadence-case-author-sum`. They are the same as `node author.mjs` and `node sum.mjs` on these pages; the files themselves lie in `node_modules/@cadence-garden/case-author/`.
+Node.js 22.15 or newer; no other packages. Install it first, then run the commands: `npx --package @cadence-garden/case-author cadence-case-author <command> <order.json>` and `npx --package @cadence-garden/case-author cadence-case-author-sum`. They are the same as `node author.mjs` and `node sum.mjs` on these pages; the files themselves lie in `node_modules/@cadence-garden/case-author/`.
+
+**Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
 
 **`read` and `run` need the command `claude`, signed in,** and cost tokens.
 
@@ -110,7 +112,7 @@ Say nothing about the held-out part in the order. Name the looker to the author,
 
 ## Call
 
-`node author.mjs <command> <order.json> [--closed <closed.json>]`, or `npx cadence-case-author …` when it is installed from npm. Each command names the next step: `next: …`.
+`node author.mjs <command> <order.json> [--closed <closed.json>]`, or `npx --package @cadence-garden/case-author cadence-case-author …` when it is installed from npm. Each command names the next step: `next: …`.
 
 | Command | Does | Costs tokens |
 |---|---|---|
@@ -127,7 +129,7 @@ Say nothing about the held-out part in the order. Name the looker to the author,
 
 **To see it once from `start` to GREEN:** [example/README.md](example/README.md). The rules for good cases: [knowledge/](knowledge/about.md).
 
-`node sum.mjs`, or `npx cadence-case-author-sum`, calculates the sums that a note needs; see "Notes" in `instruction.md`. What the programs were tested with: [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/case-author-v1.1.3/assistants/case-author/tests/README.md).
+`node sum.mjs`, or `npx --package @cadence-garden/case-author cadence-case-author-sum`, calculates the sums that a note needs; see "Notes" in `instruction.md`. What the programs were tested with: [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/case-author-v1.1.3/assistants/case-author/tests/README.md).
 
 ## What an adapter has to give
 

@@ -5,7 +5,7 @@
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "bd5a0de39ec170031ea91e9c2cce4d381f4fb16c36d536224080ed72bec939c9",
-    "README.md": "1b84fb2947c67b60e9fab427fec66ab659cd4d87602d37e6a816572bfb6260fe",
+    "README.md": "36f13dafc31f0a8aa0a14b4d577048e147349686dfe54811fa850340b36ab3fd",
     "author.mjs": "30798816707e2e37fd57a4a05e00dc673dae9f2c09cad7f1bd41b9dba5ff02e6",
     "bin/case-author.mjs": "6787a0d0be6a81bd7c590b6318cc113ca0506543ebcc5c01cefa8c161360c591",
     "bin/sum.mjs": "5c4d98b1c93e1df256354b8b9bb0126a8f159eae075f5a8983455c2decf117b4",
@@ -105,5 +105,5 @@
     "units/second-reader.mjs": "850aa85067fe629edb0f1d112b3a516334588734b65703b36b5ec86af79b934c",
     "units/state.mjs": "e2508eef5541f65c1bbbd3445d8dbef74f7a730cb82a0487ee9870fd21dce560"
   },
-  "total": "e35e6cc13e5731d15342c561aa01570c64c1fbf32a110cdc616bb41924654538"
+  "total": "7a2301e5aeda5d58428fd8b6063b10fee1746903ae6318bb7f2ccf52299935f3"
 }
