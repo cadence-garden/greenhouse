@@ -1,4 +1,4 @@
-# Known issues of the Test Author, version 1.2, edition 1.2.2
+# Known issues of the Test Author, version 1.2, edition 1.2.3
 
 Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a crooked order, 4 stress; "full way": only there. "Open" means: not mended in 1.2. "Dangerous" means: the word `PROVED` or `READY` can say more than is true.
 

@@ -1,20 +1,23 @@
 {
   "format": "assistant-source-v1",
   "name": "botanist",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "editionOf": {
     "version": "1.1.0",
     "total": "8f245b90e32c75f41ae610473e5eb8518b67a0a67c0149d7b498bfa90cdf3634"
   },
   "files": {
-    "README.md": "6ea205e20c4ebfe6863e8ded0bffb810f50ebd92d339e43eb1880d65074484a9",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "26f8b1ce2a35fa53d68787bfc9b02403b8d5219823e659b51fe1786a8103a936",
+    "README.md": "8dd3270682ed87ffba24317e962ee0ddaddee5330ac0a3596cb7fc2f98a0decb",
     "assistant-blocks/ORIGIN.md": "83be155ebaa72201e5b65beea0dc953ab05fd8da71672d336552f1ca9e7e4252",
     "assistant-blocks/attachments/card.md": "10856eda5d91805e4705283d83cd4fedac7ba8e3c0d814f062ec8230424f44e9",
     "assistant-blocks/attachments/index.mjs": "9d6c382b30afaa17ad1b9fc8b6e64e931fe6bbcb9e2e2adf2642a0aa076bfa00",
     "assistant-blocks/review-form/v1/README.md": "261c809bba1cb2af79532b64b2fb602af3d3ef7c8d1f4eb7f106240ad7bb569e",
     "assistant-blocks/review-form/v1/card.md": "1015f92449677c6339132a548d98d333b67c805b77d46925062baa93e114de09",
     "assistant-blocks/review-form/v1/index.mjs": "df255e23e7ecd15a1f7b79f34350f9139d64b055b0b504be61d0d925efc80b11",
-    "known-issues.md": "9808518cd8085348f778fc46ae9313f5b4b35782b0bbaade83655ad961ae06c0",
+    "known-issues.md": "8326ef95431553c29b53c0fc72147f5dfcbd614f6987a950dc35c3c4a20d3b38",
+    "package.json": "e5577526bd4e8967e83c92d1a77228b335581c852765707f1a98d15cc500f44d",
     "program/acts/ask.mjs": "9208359494a2ad29f513ff5a9ec697c70f412dae539428b1766d986f25df3e9d",
     "program/acts/check.mjs": "965afa1a81ceddd249565e633b5cdfea3cbf46e0dbc6cbb7c6a0c6f387f37de1",
     "program/acts/common.mjs": "0dec45572df3245f036a3b0b31d03a76f2a759274bdcffc2d36be0638389b793",
@@ -87,5 +90,5 @@
     "program/usual.mjs": "cab1d718502193bd7caa322923fb50431829eb2f52094f3aa2fc4273d9e83ed8",
     "program/words.mjs": "ab69a7dc994670f5d8107117a4d5eea6a2a3d167f3d7afcd26480344eaac5ebc"
   },
-  "total": "9127cd4c2638bede7312ef2cd1b4286ca1f3aaf6688dc975e989157cd863b50a"
+  "total": "8f5d3b25249ce18f635c4552f59359a7c6e5f89845cf59916fe83244a1510b3f"
 }

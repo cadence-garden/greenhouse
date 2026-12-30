@@ -1,8 +1,18 @@
-# Test Author, version 1.2, edition 1.2.2
+# Test Author, version 1.2, edition 1.2.3
 
-**What changed in this edition:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
+**What changed in this edition:** it can be installed from npm. The programs and the tests are byte for byte those of 1.2.2. **In edition 1.2.2:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/test-author-v1.2.3/assistants/test-author/tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
 
 **For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The programs are those that a second session accepted; since then only texts, comments, example data and that one test were changed. Harder levels are not tried on a real order.
+
+## Install
+
+```
+npm install --save-dev @cadence-garden/test-author
+```
+
+Node.js 22.15 or newer; no other packages. Then run the command: `npx cadence-test-author <command> <folder>`. It is the same as `node author.mjs` on these pages; the file itself is `node_modules/@cadence-garden/test-author/author.mjs`.
+
+## What it does
 
 It turns an intention card into exact tests for one program block. Whoever builds the block gets the tests and never sees the simple program they were checked with.
 
@@ -38,7 +48,7 @@ It turns an intention card into exact tests for one program block. Whoever build
 
 ## The commands
 
-`node author.mjs <command> <folder>`, Node 22.15 or newer, no packages. None of them calls a model or costs tokens.
+`node author.mjs <command> <folder>`, or `npx cadence-test-author <command> <folder>` when it is installed from npm. Node 22.15 or newer, no other packages. None of them calls a model or costs tokens.
 
 | Command | What it does |
 |---|---|
@@ -97,7 +107,7 @@ All others, each with its level: [known-issues.md](known-issues.md).
 
 **On trial, and only for Windows:** a helper that starts without rules, memory and connections of the project. On another system nothing can stop it, see the known issues. `node helper/start.mjs <order file>`; the order is `{ work, task, record, commands, model, effort, estimateTokens, signals, step, object, limitMinutes }`, all paths in full.
 
-- **Copy this version first** to a folder whose path has only letters, digits, `. _ - /`; `commands` is `helper/commands` in that copy. The work folder lies outside of every project.
+- **Copy this version first,** also when it is installed from npm, to a folder whose path has only letters, digits, `. _ - /`; `commands` is `helper/commands` in that copy. The work folder lies outside of every project.
 - **It costs tokens,** unlike all other commands.
 - **Refusals:** a refused reading is noted, the third ends the helper; a refused writing or command ends it at once. Nobody changes a setting to go round a refusal.
 - **Signal:** `- <UTC> UTC: SIGNAL <step> <object>: <used> of <estimated> tokens, 0 of 1 parts`. Then somebody looks: does each step bring something new, or is it a loop? Only `limitMinutes` ends a run by itself.
@@ -113,7 +123,12 @@ All others, each with its level: [known-issues.md](known-issues.md).
 | `short-way.md` | the one text for a helper on the short way |
 | `full-way.md`, `nodes/` | the full way, and one text for each of its steps |
 | `knowledge/` | the rules for good tests, as of 2026-12-27 |
-| `tests/` | the tests of these programs; `tests/README.md` says how to run them |
+| `bin/` | the start of the commands when the package is installed |
+| `tests/` | only in the repository: the tests of these programs; `tests/README.md` says how to run them |
 | `known-issues.md` | what is known to go wrong, at which level, and what to do |
 
-`sums.json` names the sum of every file. A copy without it, or with other sums, is not this version. Version 1.2 and older ones are not part of this edition; keep the edition you use now before you take a newer one. A released folder never changes; a change makes a new one.
+`sums.json` and `integrity.json` name the sum of every file. A copy without them, or with other sums, is not this version. The npm package leaves out the folder `tests/`; both lists still name its files. Version 1.2 and older ones are not part of this edition; keep the edition you use now before you take a newer one. A released folder never changes; a change makes a new one.
+
+## Licence
+
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE).

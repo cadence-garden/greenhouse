@@ -1,0 +1,34 @@
+{
+  "name": "@cadence-garden/case-author",
+  "version": "1.1.3",
+  "description": "Case Author: makes and runs sets of cases for a step in which a model judges.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "author": "Cadence",
+  "homepage": "https://github.com/cadence-garden/greenhouse/tree/main/assistants/case-author#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadence-garden/greenhouse.git",
+    "directory": "assistants/case-author"
+  },
+  "bin": {
+    "cadence-case-author": "bin/case-author.mjs",
+    "cadence-case-author-sum": "bin/sum.mjs"
+  },
+  "files": [
+    "bin/",
+    "author.mjs",
+    "sum.mjs",
+    "units/",
+    "example/",
+    "knowledge/",
+    "card-empty.md",
+    "instruction.md",
+    "sums.json",
+    "integrity.json",
+    "NOTICE"
+  ]
+}

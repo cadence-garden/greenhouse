@@ -1,0 +1,36 @@
+{
+  "name": "@cadence-garden/test-author",
+  "version": "1.2.3",
+  "description": "Test Author: turns the card of a program block into exact tests before the block is built.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "author": "Cadence",
+  "homepage": "https://github.com/cadence-garden/greenhouse/tree/main/assistants/test-author#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadence-garden/greenhouse.git",
+    "directory": "assistants/test-author"
+  },
+  "bin": {
+    "cadence-test-author": "bin/test-author.mjs"
+  },
+  "files": [
+    "bin/",
+    "author.mjs",
+    "program/",
+    "helper/",
+    "knowledge/",
+    "nodes/",
+    "card-empty.md",
+    "card-writing.md",
+    "full-way.md",
+    "short-way.md",
+    "known-issues.md",
+    "sums.json",
+    "integrity.json",
+    "NOTICE"
+  ]
+}

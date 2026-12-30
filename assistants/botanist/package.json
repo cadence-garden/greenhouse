@@ -1,0 +1,27 @@
+{
+  "name": "@cadence-garden/botanist",
+  "version": "1.1.2",
+  "description": "Botanist: turns the brief of an assistant into checked rules, open questions and the contradictions it found.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "author": "Cadence",
+  "homepage": "https://github.com/cadence-garden/greenhouse/tree/main/assistants/botanist#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadence-garden/greenhouse.git",
+    "directory": "assistants/botanist"
+  },
+  "bin": {
+    "cadence-botanist": "program/botanist.mjs"
+  },
+  "files": [
+    "program/",
+    "assistant-blocks/",
+    "known-issues.md",
+    "integrity.json",
+    "NOTICE"
+  ]
+}

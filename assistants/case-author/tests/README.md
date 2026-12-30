@@ -1,4 +1,4 @@
-# The tests of the Case Author, version 1.1, edition 1.1.2
+# The tests of the Case Author, version 1.1, edition 1.1.3
 
 One folder for each program, written by other sessions than the program, from the card in the same folder. No model is called. `sums.json` in each folder names the sum of every file.
 
@@ -15,6 +15,8 @@ One folder for each program, written by other sessions than the program, from th
 | `no-adapter/` | `author.mjs` with all units | 1 test, new in 1.1.1: red before the refusal was changed, green after it. No planted faults. | `94aef6d44785bcb7fd8ef70c18d28a3b9cca3e5bcf25dab4bc268d8a118c68a9` |
 
 "Proof": faults were planted in a program on purpose, and the tests had to notice each one. PROVED means they noticed all. The programs `places`, `marking`, `run` and `sum` are the same as in 1.0, and so are their sets.
+
+**Edition 1.1.3:** no program and no test was changed. The package for npm leaves this folder out; how it is packed, installed and started is tested by `scripts/pack-test.mjs` of the repository.
 
 **Edition 1.1.2:** `hold-out` finds the closed folder in the copy also by another way to it, see "The place in the copy" in `hold-out/card.md`. Six of the new tests (N1-16, N1-17, N1-18, N1-20, N1-21, N1-22) were red before the change and are green after it. The tests of `hold-out` now take the long name of the folder for temporary files; before, M6-1 and I2-1 were red where Windows gives a short one. Only this set ran again.
 

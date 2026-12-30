@@ -1,6 +1,16 @@
-# Botanist, version 1.1.1
+# Botanist, version 1.1.2
 
-This edition works exactly like 1.1.0. Only comments, pages and the wording of one message were cleaned for this repository.
+**This edition can be installed from npm.** It works exactly like 1.1.1; its programs are byte for byte the same. **1.1.1** works exactly like 1.1.0: only comments, pages and the wording of one message were cleaned for this repository.
+
+## Install
+
+```
+npm install --save-dev @cadence-garden/botanist
+```
+
+Node.js 22.15 or newer; no other packages. Then run the command in the folder of your project: `npx cadence-botanist start <order.json>`. It is the same as `node botanist.mjs` on this page.
+
+**`start`, `continue` and `review` need the command `claude`, signed in.** They pay for their questions through it.
 
 **What it does not do:**
 - **It builds nothing.** You get checked rules, not an assistant.
@@ -215,7 +225,7 @@ And the order `order-2.json`:
 
 ## The commands
 
-Run them in the folder of the project, with Node 22.15 or newer; no packages. `botanist.mjs` lies in `program/` of this folder; write its whole path. `--json` prints the whole answer for a program.
+Run them in the folder of the project, with Node 22.15 or newer; no other packages. Installed from npm, write `npx cadence-botanist` in place of `node botanist.mjs`. In a copied folder `botanist.mjs` lies in `program/`; write its whole path. `--json` prints the whole answer for a program.
 
 | Command | What it does | Costs tokens |
 |---|---|---|
@@ -303,3 +313,7 @@ Nothing has to be converted. Version 1.0 is not part of this repository. The old
 **The tests do not lie here yet.** Part of them compares this version with 1.0, which is not in this repository.
 
 A released version never changes. A change makes a new version.
+
+## Licence
+
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE).

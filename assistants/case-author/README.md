@@ -1,4 +1,6 @@
-# Case Author, version 1.1, edition 1.1.2
+# Case Author, version 1.1, edition 1.1.3
+
+**Edition 1.1.3 can be installed from npm.** The programs and the tests are byte for byte those of 1.1.2.
 
 **Edition 1.1.2 closes one gap:** the copy for the builder is also refused when it names the closed folder by another way, for example in a short Windows name or through a link. Nothing else works differently.
 
@@ -7,6 +9,16 @@
 **Accepted for level 1, first real order done: one node, 46 of 46.** The three changed programs of 1.1 were accepted by a second session on 2026-12-27. Harder levels are not tried.
 
 **There is no adapter for a real node in it.** Every node needs its own, see "What an adapter has to give"; the one in `example/` belongs to an invented node. Without the file, every command but `start` and `close` ends with `marking: adapter missing: file` and does nothing.
+
+## Install
+
+```
+npm install --save-dev @cadence-garden/case-author
+```
+
+Node.js 22.15 or newer; no other packages. Then run the commands: `npx cadence-case-author <command> <order.json>` and `npx cadence-case-author-sum`. They are the same as `node author.mjs` and `node sum.mjs` on these pages; the files themselves lie in `node_modules/@cadence-garden/case-author/`.
+
+**`read` and `run` need the command `claude`, signed in,** and cost tokens.
 
 ## Two words you meet everywhere
 
@@ -98,7 +110,7 @@ Say nothing about the held-out part in the order. Name the looker to the author,
 
 ## Call
 
-`node author.mjs <command> <order.json> [--closed <closed.json>]`. Each command names the next step: `next: …`.
+`node author.mjs <command> <order.json> [--closed <closed.json>]`, or `npx cadence-case-author …` when it is installed from npm. Each command names the next step: `next: …`.
 
 | Command | Does | Costs tokens |
 |---|---|---|
@@ -115,7 +127,7 @@ Say nothing about the held-out part in the order. Name the looker to the author,
 
 **To see it once from `start` to GREEN:** [example/README.md](example/README.md). The rules for good cases: [knowledge/](knowledge/about.md).
 
-`node sum.mjs` calculates the sums that a note needs; see "Notes" in `instruction.md`. What the programs were tested with: [tests/README.md](tests/README.md).
+`node sum.mjs`, or `npx cadence-case-author-sum`, calculates the sums that a note needs; see "Notes" in `instruction.md`. What the programs were tested with: [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/case-author-v1.1.3/assistants/case-author/tests/README.md).
 
 ## What an adapter has to give
 
@@ -222,4 +234,8 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 
 **There is no way back to version 1.0 with a set that 1.1 has read:** 1.0 takes the answer files of 1.1 for damaged, because their names are made in another way. Copy the closed folder before the first `read` if you may want to go back. Version 1.0 is not part of this edition.
 
-The cards of the units, with every form and every text of an error, stand beside their tests: `tests/<unit>/card.md` and `tests/<unit>/interface.md`.
+The cards of the units, with every form and every text of an error, stand beside their tests: `tests/<unit>/card.md` and `tests/<unit>/interface.md`. They are only in the repository. `sums.json` and `integrity.json` name the sum of every file. The npm package leaves out the folder `tests/`; both lists still name its files.
+
+## Licence
+
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE).

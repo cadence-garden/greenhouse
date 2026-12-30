@@ -1,4 +1,4 @@
-# Known issues of the Botanist, version 1.1.1
+# Known issues of the Botanist, version 1.1.2
 
 **Level:** where it can show. 1: a normal order. 2: something is missing in the order. 3: a crooked order, or a rare form of a sentence. 4: breaks, damaged files, several runs at once, very large briefs. `-`: only for whoever releases.
 

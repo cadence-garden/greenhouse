@@ -1,13 +1,17 @@
 {
   "format": "assistant-source-v1",
   "name": "case-author",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "editionOf": {
-    "sums": "cdd925f99ca2d3273c3deea37f395c05b71291fd6e9d73158bae7d986e8f3e58"
+    "sums": "02d460fd2dfbd8ff86a6fa55c9466d296304daa1cf348ad2297ee5db3459860f"
   },
   "files": {
-    "README.md": "47e171b828469841c0393f1b8ab218543b5781b506fe86bd5773a392371c795a",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "bd5a0de39ec170031ea91e9c2cce4d381f4fb16c36d536224080ed72bec939c9",
+    "README.md": "1b84fb2947c67b60e9fab427fec66ab659cd4d87602d37e6a816572bfb6260fe",
     "author.mjs": "30798816707e2e37fd57a4a05e00dc673dae9f2c09cad7f1bd41b9dba5ff02e6",
+    "bin/case-author.mjs": "6787a0d0be6a81bd7c590b6318cc113ca0506543ebcc5c01cefa8c161360c591",
+    "bin/sum.mjs": "5c4d98b1c93e1df256354b8b9bb0126a8f159eae075f5a8983455c2decf117b4",
     "card-empty.md": "eb8ac8db3503f4b2d273a34aab06e87cdf0088eff7b36ba8252ce9556028febc",
     "example/README.md": "cbdfd204869b38772fa30561586ce5e0e777065bbf2d5c7930ca42b8cbfe45d1",
     "example/adapter.mjs": "e5e8a9a853f587ded731eda436a77301507966776672b9a0290f887f4baaf187",
@@ -21,9 +25,10 @@
     "knowledge/about.md": "048ff8d8d718158a4722a6cbea1c464943a9bcbebeb09d45457af15b903e8fe2",
     "knowledge/case-author.md": "1765cd883e32cf01306ec6b54acd85a2e890f55387f9006f389d1810aaf5a79a",
     "knowledge/common.md": "16d9ed269aca003994deab708390f0aa8389ac32c0fd0620872c6a2ca6bc4903",
+    "package.json": "b5427dd106d4d5f2fb1df928bed898f6a014989ff789377522093b37bcbf8691",
     "sum.mjs": "ff7aa62d0d8fdd5d09568ae52c5ff81647fd124d43300c91c8770d929203516e",
-    "sums.json": "cdd925f99ca2d3273c3deea37f395c05b71291fd6e9d73158bae7d986e8f3e58",
-    "tests/README.md": "3533219d74ac014b07e5b8270be034db3e0a8c895397964952f1dca4f03cba4a",
+    "sums.json": "02d460fd2dfbd8ff86a6fa55c9466d296304daa1cf348ad2297ee5db3459860f",
+    "tests/README.md": "a1f1dab976b727dfd78ec9a24451b5e99b32bb415241b51992010d0cfee7b5c6",
     "tests/command/README.md": "b8a3ed03f8e5a6c7c736acd47fbd08e8b4f3c828a13bca064179074b5e91bd67",
     "tests/command/card.md": "2e87d12486d1790bbf404a07839b3437931832c0b28cc15a302c5316d6382000",
     "tests/command/interface.md": "c48dfab93c9cc293e876d6a58c5cc9efdef1d2d616f3c4bda4ecbfe2ac7563d0",
@@ -104,5 +109,5 @@
     "units/second-reader.mjs": "850aa85067fe629edb0f1d112b3a516334588734b65703b36b5ec86af79b934c",
     "units/state.mjs": "e2508eef5541f65c1bbbd3445d8dbef74f7a730cb82a0487ee9870fd21dce560"
   },
-  "total": "caa24aaf7d5d3b20bb55ef0ac951869256261aca369c32c64f6b2498c29eae66"
+  "total": "c7a4f7b637d0c7c47ca0edeb5abb707b694eba4183e4b7a7e8bb42a822eb7c03"
 }

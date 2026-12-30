@@ -20,6 +20,17 @@ npm test
 One set of tests alone: `node scripts/run-tests.mjs <assistant>/<set>`, for example
 `node scripts/run-tests.mjs test-author/start`.
 
+`npm run test:pack` packs each assistant, installs it in an empty project and starts
+its commands there. It calls no model.
+
+## Release
+
+Each assistant is an npm package of its own, packed from its folder without `tests/`.
+Its version stands in `package.json`, `integrity.json`, the first line of its README
+and, where there is one, `sums.json`; `npm run check` compares them. A release on GitHub
+with the tag `<assistant>-v<version>`, for example `botanist-v1.1.2`, publishes that one
+package from CI with npm trusted publishing and provenance.
+
 ## Conventions
 
 - English only. No machine-specific paths, credentials or tokens in any file.
