@@ -36,7 +36,15 @@ export const PARTS = [
   { assistant: "case-author", part: "case-author, all sets", sets: of("case-author") },
 ];
 
-// No set may be forgotten: every folder with tests is in SETS, and every file of every set is in exactly one part
+// Everything below tests/ whose name looks like a test, wherever it lies and whatever its ending: <assistant>/<set>:<file>
+const looksLikeTest = () => fs.readdirSync(home).flatMap((assistant) => {
+  const tests = path.join(home, assistant, "tests");
+  if (!fs.existsSync(tests)) return [];
+  return fs.readdirSync(tests, { recursive: true, withFileTypes: true }).filter((one) => !one.isDirectory() && /\.test\./.test(one.name))
+    .map((one) => path.relative(tests, path.join(one.parentPath, one.name)).split(path.sep)).map(([first, ...rest]) => (rest.length ? `${assistant}/${first}:${rest.join("/")}` : `${assistant}/tests/${first}`));
+});
+
+// No set may be forgotten: every folder with tests is in SETS, and every file that looks like a test is in exactly one part
 export function gaps() {
   const wrong = [];
   for (const assistant of fs.readdirSync(home)) {
@@ -45,7 +53,7 @@ export function gaps() {
     for (const one of fs.readdirSync(tests, { withFileTypes: true })) if (one.isDirectory() && !Object.hasOwn(SETS, `${assistant}/${one.name}`)) wrong.push(`${assistant}/${one.name}: a folder of tests that is no set`);
   }
   const planned = PARTS.flatMap(({ sets }) => sets).flatMap((name) => { const [set, file] = name.split(":"); return file ? [name] : filesOf(set).map((one) => `${set}:${one}`); });
-  for (const name of Object.keys(SETS).flatMap((set) => filesOf(set).map((file) => `${set}:${file}`))) {
+  for (const name of new Set([...looksLikeTest(), ...planned])) {
     const times = planned.filter((one) => one === name).length;
     if (times !== 1) wrong.push(`${name}: in ${times} parts`);
   }

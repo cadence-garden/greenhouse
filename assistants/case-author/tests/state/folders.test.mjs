@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { deepStrictEqual } from "node:assert";
 import { readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, sep } from "node:path";
 import { CARD, EFFORT, ID, MODEL, READER, answer, find, good, kindsOf, load, loadPlaces, loadReader, look, none, note, sha, short, told, whole } from "./state.help.mjs";
 
 const program = await load(), { asksOf } = await loadReader(), { readCard, placesOf } = await loadPlaces();
@@ -202,10 +202,10 @@ const both = (how) => ({ orderFile, closedFile, ...rest }) => ({ ...rest, orderF
 test("M6-1 the files are named relative to the present folder", () => deepStrictEqual(asBefore(both((path) => basename(path))), SAME));
 test("M6-2 with slashes instead of backslashes", () => deepStrictEqual(asBefore(both((path) => path.replaceAll("\\", "/"))), SAME));
 test("M6-3 with the drive letter in the other case", () => deepStrictEqual(asBefore(both(swapped)), SAME));
-test("M6-4 with a detour through another folder", () => deepStrictEqual(asBefore(both((path) => `${dirname(path)}\\out\\..\\${basename(path)}`)), SAME));
+test("M6-4 with a detour through another folder", () => deepStrictEqual(asBefore(both((path) => `${dirname(path)}${sep}out${sep}..${sep}${basename(path)}`)), SAME));
 const written = (how) => whole(program, good(), ({ seal }) => seal((order, closed) => { order.out = how(order.out); closed.folder = how(closed.folder); }));
 test("M6-5 `out` and the closed folder are written with slashes and an end stroke", () => deepStrictEqual(written((path) => `${path.replaceAll("\\", "/")}/`), whole(program, good())));
-test("M6-6 `out` and the closed folder are written with the drive letter in the other case and a detour", () => deepStrictEqual(written((path) => `${swapped(dirname(path))}\\out\\..\\${basename(path)}`), whole(program, good())));
+test("M6-6 `out` and the closed folder are written with the drive letter in the other case and a detour", () => deepStrictEqual(written((path) => `${swapped(dirname(path))}${sep}out${sep}..${sep}${basename(path)}`), whole(program, good())));
 
 test("N4-2 no file is changed, made or taken away", () => whole(program, good({ marks: { 2: never3 } }), undefined, (folders, judge) => {
   const before = look(folders.root);

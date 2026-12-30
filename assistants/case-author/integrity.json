@@ -1,14 +1,14 @@
 {
   "format": "assistant-source-v1",
   "name": "case-author",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "editionOf": {
-    "sums": "93754b40b1463b2e92a746e28e9446468413cf3d0df94611fd933356f4e0e69c"
+    "sums": "e43bd3cc0691af2a0bbb7685c491d67d9c4e94658db6d3849420d144d7db4324"
   },
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "bd5a0de39ec170031ea91e9c2cce4d381f4fb16c36d536224080ed72bec939c9",
-    "README.md": "36f13dafc31f0a8aa0a14b4d577048e147349686dfe54811fa850340b36ab3fd",
+    "README.md": "6a123cce677f8744ef3debd9d903ac84f722ad2d7eed4a4f14e7900212974fa1",
     "author.mjs": "30798816707e2e37fd57a4a05e00dc673dae9f2c09cad7f1bd41b9dba5ff02e6",
     "bin/case-author.mjs": "6787a0d0be6a81bd7c590b6318cc113ca0506543ebcc5c01cefa8c161360c591",
     "bin/sum.mjs": "5c4d98b1c93e1df256354b8b9bb0126a8f159eae075f5a8983455c2decf117b4",
@@ -25,10 +25,10 @@
     "knowledge/about.md": "048ff8d8d718158a4722a6cbea1c464943a9bcbebeb09d45457af15b903e8fe2",
     "knowledge/case-author.md": "1765cd883e32cf01306ec6b54acd85a2e890f55387f9006f389d1810aaf5a79a",
     "knowledge/common.md": "16d9ed269aca003994deab708390f0aa8389ac32c0fd0620872c6a2ca6bc4903",
-    "package.json": "b5427dd106d4d5f2fb1df928bed898f6a014989ff789377522093b37bcbf8691",
+    "package.json": "eeda58bba03c2ae7f9099c75532162f7ba81fba96258b0d624bc883e77b756f5",
     "sum.mjs": "ff7aa62d0d8fdd5d09568ae52c5ff81647fd124d43300c91c8770d929203516e",
-    "sums.json": "93754b40b1463b2e92a746e28e9446468413cf3d0df94611fd933356f4e0e69c",
-    "tests/README.md": "a1f1dab976b727dfd78ec9a24451b5e99b32bb415241b51992010d0cfee7b5c6",
+    "sums.json": "e43bd3cc0691af2a0bbb7685c491d67d9c4e94658db6d3849420d144d7db4324",
+    "tests/README.md": "815a86498343786e45d23a1f36dbc7b3971beb4948eaa1bd36ff836eb32c0b71",
     "tests/command/README.md": "b8a3ed03f8e5a6c7c736acd47fbd08e8b4f3c828a13bca064179074b5e91bd67",
     "tests/command/card.md": "2e87d12486d1790bbf404a07839b3437931832c0b28cc15a302c5316d6382000",
     "tests/command/interface.md": "c48dfab93c9cc293e876d6a58c5cc9efdef1d2d616f3c4bda4ecbfe2ac7563d0",
@@ -83,14 +83,14 @@
     "tests/second-reader/watch.help.mjs": "52d385cbe845fb006c01198546c3e50260cc1c0c7a8bd3c64ad031a54beef984",
     "tests/second-reader/words-v1.json": "4afec52aea4e5b9ff074a279e4b2b50b8fc33cb4c5e4742860d95cbee66d0345",
     "tests/state/card.md": "017f6e0a1278d4678dbcd962ee97f7d35a11af3500f4425aea2ab7905053e866",
-    "tests/state/folders.test.mjs": "2926a970c3d29bcddd15b2c7fa4e1691aaf3c58719ab1c3afc6a0b8c95737543",
+    "tests/state/folders.test.mjs": "e271d5e37f183c4d556f7525abd6632ecaf11d722b4d796c58897c0b88d12f20",
     "tests/state/guess.test.mjs": "0dfba568f3a95292f4bbe107a34237a2707db5326e20ed9ba2ca84e295925bc7",
     "tests/state/interface.md": "9ecc31d69fc918aaf68b32e81aa271e86bec374549a46e0b4127a9a0b47c4b27",
     "tests/state/questions.md": "725cd3c58e70e60afde0f657168c1f644e15110b493cf5e4b5ee5277811cb7f0",
     "tests/state/report.test.mjs": "c0e0eeb550a59bcff01af1a087196515e1a0acbcab3eeb0eb776d53349dddc01",
     "tests/state/state.help.mjs": "cd1ba885596721bde2d70014565f4ad3a25d7a1846d6bb941cbd44467925f6ce",
     "tests/state/state.test.mjs": "a33e9e12c0e91f385c07d011950892f1310caca27306dadb3213cc2be336fce1",
-    "tests/state/sums.json": "01495d8f34d7879521bc3acf87a2492c2442ac65a052d81ef980e52f2a4e3813",
+    "tests/state/sums.json": "555f2bca78e1ec575955b1a76298f2b20b7f04fe96e90600e620a0c291ed37cb",
     "tests/sum/card.md": "83d50878c237dbf64b01118c84c54337d0e32737d299d090d7c821741ddc34ea",
     "tests/sum/hand.test.mjs": "ff9a542c5ed318c12f5409fdc2e0c16e84bbe578e74204e887967fcaef43c1be",
     "tests/sum/interface.md": "29acf6ca82949c79f3ae6dab55e8ec07399dbde89bbc3188544a02e155d04100",
@@ -109,5 +109,5 @@
     "units/second-reader.mjs": "850aa85067fe629edb0f1d112b3a516334588734b65703b36b5ec86af79b934c",
     "units/state.mjs": "e2508eef5541f65c1bbbd3445d8dbef74f7a730cb82a0487ee9870fd21dce560"
   },
-  "total": "4496a0aef8a9d8a61555c25c26cc9fda962c38b87bbdb71c14e17b294d42b399"
+  "total": "fef99962427e17c2cddf246cb4f12a5469c0cf13528efe83fe578b69c29fdf90"
 }

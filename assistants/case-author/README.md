@@ -1,4 +1,6 @@
-# Case Author, version 1.1, edition 1.1.3
+# Case Author, version 1.1, edition 1.1.4
+
+**Edition 1.1.4 changes no program:** two tests write a path with the separator of the system, so that they also hold on Linux.
 
 **Edition 1.1.3 can be installed from npm.** The programs and the tests are byte for byte those of 1.1.2.
 
@@ -129,7 +131,7 @@ Say nothing about the held-out part in the order. Name the looker to the author,
 
 **To see it once from `start` to GREEN:** [example/README.md](example/README.md). The rules for good cases: [knowledge/](knowledge/about.md).
 
-`node sum.mjs`, or `npx --package @cadence-garden/case-author cadence-case-author-sum`, calculates the sums that a note needs; see "Notes" in `instruction.md`. What the programs were tested with: [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/case-author-v1.1.3/assistants/case-author/tests/README.md).
+`node sum.mjs`, or `npx --package @cadence-garden/case-author cadence-case-author-sum`, calculates the sums that a note needs; see "Notes" in `instruction.md`. What the programs were tested with: [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/main/assistants/case-author/tests/README.md).
 
 ## What an adapter has to give
 

@@ -1,4 +1,4 @@
-# The tests of the Case Author, version 1.1, edition 1.1.3
+# The tests of the Case Author, version 1.1, edition 1.1.4
 
 One folder for each program, written by other sessions than the program, from the card in the same folder. No model is called. `sums.json` in each folder names the sum of every file.
 
@@ -10,11 +10,13 @@ One folder for each program, written by other sessions than the program, from th
 | `run/` | `units/run.mjs` | PROVED | `deef3fc1fd5a3bfb7bf3c2cc3fe36049c4461ebb5e66e5366af0d53bc8de57c8` |
 | `sum/` | `sum.mjs` | Short proof: all dangerous planted faults noticed; automatic faults: not tried. | `499a6d9dc2be0240b7bf41bbaec00a2f974f17f0c37b2a84e3b5c1b7a54e1d53` |
 | `second-reader/` | `units/second-reader.mjs` | 136 tests: 226 of 226 planted faults noticed, run in parts; no long proof. Accepted for level 1 by a second session, own run. | `329fb21e9699172834d62ae0f63b5a7704d03d0926a095a1bb71df1f625ad8be` |
-| `state/` | `units/state.mjs` | 351 tests: 274 of 274 planted faults noticed, run in parts; no long proof. Accepted for level 1 by a second session, own run. | `01495d8f34d7879521bc3acf87a2492c2442ac65a052d81ef980e52f2a4e3813` |
+| `state/` | `units/state.mjs` | 351 tests: 274 of 274 planted faults noticed, run in parts; no long proof. Accepted for level 1 by a second session, own run. | `555f2bca78e1ec575955b1a76298f2b20b7f04fe96e90600e620a0c291ed37cb` |
 | `command/` | `author.mjs` | 29 tests, level 1 only: 25 of 25 dangerous planted faults noticed one by one. NOT PROVED as a whole: no fault was planted for `start` (M1-1, M2-1). Accepted for level 1 by a second session, own run. | `37ac4323304977c23317434ee1f4c9b0737ed2cb31aacb174d0f3069ec000547` |
 | `no-adapter/` | `author.mjs` with all units | 1 test, new in 1.1.1: red before the refusal was changed, green after it. No planted faults. | `94aef6d44785bcb7fd8ef70c18d28a3b9cca3e5bcf25dab4bc268d8a118c68a9` |
 
 "Proof": faults were planted in a program on purpose, and the tests had to notice each one. PROVED means they noticed all. The programs `places`, `marking`, `run` and `sum` are the same as in 1.0, and so are their sets.
+
+**Edition 1.1.4:** M6-4 and M6-6 of `state` wrote a detour in a path with backslashes, which on Linux are signs of a name like any other. They now take the separator of the system; what they demand is the same, and on Windows they write the same paths as before. No program was changed, and no planted fault was tried again. All nine sets run on Windows and on Linux.
 
 **Edition 1.1.3:** no program and no test was changed. The package for npm leaves this folder out; how it is packed, installed and started is tested by `scripts/pack-test.mjs` of the repository.
 
