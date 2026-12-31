@@ -1,6 +1,8 @@
-# Botanist, version 1.2.0
+# Botanist, version 1.3.0
 
-**New in 1.2: in every call to the model the part that does not change stands first,** so that the model's cache can hold it. In a small look with the real model the price of what goes in was 19 % lower, see [What is new in 1.2](#what-is-new-in-12). The steps, their texts, the commands and the files you write are those of 1.1.
+**New in 1.3: it stands on Assistant Base, and it has a guide of its profession.** See [What is new in 1.3](#what-is-new-in-13). No program and no text for the model has changed; a request begun with 1.2 goes on.
+
+**1.2: in every call to the model the part that does not change stands first,** so that the model's cache can hold it. In a small look with the real model the price of what goes in was 19 % lower, see [What is new in 1.2](#what-is-new-in-12). The steps, their texts, the commands and the files you write are those of 1.1.
 
 **1.1.3** brought the tests into this repository. Since **1.1.2** it can be installed from npm. **1.1.1** works exactly like 1.1.0: only comments, pages and the wording of one message were cleaned for this repository.
 
@@ -10,7 +12,7 @@
 npm install --save-dev @cadence-garden/botanist
 ```
 
-Node.js 22.15 or newer; no other packages. Install it first, then run the command in the folder of your project: `npx --package @cadence-garden/botanist cadence-botanist start <order.json>`. It is the same as `node botanist.mjs start <order.json>` on this page.
+Node.js 22.15 or newer, and Assistant Base 0.6, which npm brings along. Install it first, then run the command in the folder of your project: `npx --package @cadence-garden/botanist cadence-botanist start <order.json>`. It is the same as `node botanist.mjs start <order.json>` on this page.
 
 **Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
 
@@ -30,6 +32,18 @@ Node.js 22.15 or newer; no other packages. Install it first, then run the comman
 **Compared once with the older way, one AI session with a written instruction and without these programs; version 1.0 on a small brief: no gain shown, 3.5 times the tokens.** Neither way made a dangerous or an ordinary fault; the Botanist made one small one. Until a comparison shows a gain, the older way stays the usual one.
 
 `integrity.json` in this folder names the sum of every file. A copy without it, or with other sums, is not this version. More limits: [known-issues.md](known-issues.md).
+
+## What is new in 1.3
+
+**It stands on [Assistant Base](https://www.npmjs.com/package/@cadence-garden/assistant-base) 0.6.** npm brings it along, about 1.6 MB, and a project holds one copy of it for all assistants. If the project has an Assistant Base older than 0.6, or 0.7 and later, npm refuses the installation and names the two versions; bring the base to 0.6 first.
+
+- **What it is for:** whoever works as the Botanist in a project of Cadence gets the rules of the base together with the role `botanist`. `package-manifest.json` names the role, and `payload/agents/botanist/` holds it: its core, one text for leading an order and one for the reader of the pairs.
+- **The commands load nothing of it.** They do the same as before, also in a folder where only this package lies.
+- **No model gets these rules through the programs.** Their calls start without rules of a project, as before.
+
+**[knowledge/botanist.md](knowledge/botanist.md)** is the guide of the profession: how a sentence becomes a good rule, which question fits which shape of a sentence, and what the comparison of two rules does not see. It is for people and assistants who write a brief or lead an order. The programs do not read it. Whether it brings better briefs is not measured.
+
+**Two sets of tests more,** for the single functions of `acts` and for `view`. They are older than this edition and were written before the programs were accepted; the programs passed them unchanged.
 
 ## What is new in 1.2
 
@@ -249,7 +263,7 @@ And the order `order-2.json`:
 
 ## The commands
 
-Run them in the folder of the project, with Node 22.15 or newer; no other packages. Installed from npm, write `npx --package @cadence-garden/botanist cadence-botanist` in place of `node botanist.mjs`. In a copied folder `botanist.mjs` lies in `program/`; write its whole path. `--json` prints the whole answer for a program.
+Run them in the folder of the project, with Node 22.15 or newer. They need no other package. Installed from npm, write `npx --package @cadence-garden/botanist cadence-botanist` in place of `node botanist.mjs`. In a copied folder `botanist.mjs` lies in `program/`; write its whole path. `--json` prints the whole answer for a program.
 
 | Command | What it does | Costs tokens |
 |---|---|---|
@@ -320,6 +334,8 @@ It runs only when you call it. You write the question yourself, as a file with `
 
 Nothing has to be converted. Version 1.0 is not part of this repository. The older way works from the same brief. The records in `.local/botanist/` stay and disturb nobody. A request that was begun with 1.0 is finished by 1.1 as 1.0 would have done it. The other way round was not tried: finish with 1.1 what was begun with 1.1.
 
+**From 1.3.0 back to 1.2.0:** install 1.2.0 again. The programs are byte for byte the same, so nothing else changes.
+
 **From 1.2.0 back to 1.1.3:** install 1.1.3 again and call `continue`. The files have the same form. Tried with two invented requests, stopped before each call: 1.1.3 finished all of them with the same records.
 
 ## What stands in this folder
@@ -335,6 +351,8 @@ Nothing has to be converted. Version 1.0 is not part of this repository. The old
 | `program/intent/`, `acts/`, `evidence/`, `conflict/` | the programs of the steps |
 | `program/run/nodes/`, `program/intent/node.*.txt` | the texts of the AI steps, frozen: the program refuses a changed one |
 | `assistant-blocks/` | copies of the shared blocks it uses; where they come from stands in `ORIGIN.md` |
+| `knowledge/botanist.md` | the guide of the profession |
+| `index.cjs`, `package-manifest.json`, `payload/` | what Assistant Base reads: the role of the Botanist |
 | `known-issues.md` | what is known to go wrong, when it shows and what to do |
 | `tests/` | the tests of the programs, only in the repository |
 

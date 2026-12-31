@@ -1,6 +1,6 @@
-# Known issues of the Test Author, version 1.3, edition 1.3.1
+# Known issues of the Test Author, version 1.4, edition 1.4.0
 
-Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a crooked order, 4 stress; "full way": only there. "Open" means: not mended in 1.3.1. "Dangerous" means: the word `PROVED` or `READY` can say more than is true.
+Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a crooked order, 4 stress; "full way": only there. "Open" means: not mended in 1.4.0. "Dangerous" means: the word `PROVED` or `READY` can say more than is true.
 
 ## Dangerous: the program does not notice it
 
@@ -62,6 +62,9 @@ Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a croo
 - **A clean call cannot try anything out,** full way. The reader calculates in its head, and the reference is checked only for whether Node can read it; that it does not fit the card shows in `make` and `prove`.
 - **A good example that only the program can give,** full way: `start` or `accepted` in `describe.mjs` uses the program. The reader then gets the function in place of the good example, or of its right answer, because these would come from the reference. The values behind the words of the list it still gets.
 - **Up to edition 1.3.0 a finding that the first reading put at the place `same` was lost,** full way, level 2: the second reading replaced everything that stood there, so `state` could say `READY` without it. Mended in 1.3.1: it stays as `first reading, same`. An answer whose second reading was made with 1.3.0 is not mended afterwards: look into the first answer in `answers/`, or make both readings again.
+- **Dangerous: a word written by hand under `duties.same`,** full way, level 2. `ask.mjs` and `state` know only `not read yet`, `no entry` and the words of the second reading. If somebody saves an answer by hand with another word there, or with none, a finding at the place `same` can still be lost at the second reading, and `state` can say `READY`. Tried with eight such words. Write the word exactly as `full-way.md` shows it. Open.
+- **A mark written by hand in other words stays for good,** full way, level 2: the finding "the second reading is missing" goes away only if it has exactly these words. Nothing is lost; `hand-out` refuses. Open.
+- **A finding of the reader that ends in "the second reading is missing"** and stands at exactly `same` is taken for this mark, full way, level 3. Open.
 - **The questions to the card do not reach the builder,** level 2. They stand in `report.json`, not in `handed-out/`. Whoever ordered passes them on. Open.
 - **A finding of the reader that is not true keeps `state` at `PROVED, READER OPEN`,** full way, and `hand-out` refuses the set: nothing can mark it as settled. What to do: full-way.md, "What else to know". Open.
 - **A part of the reference inside a helper reaches the second reader,** full way, level 3. `ask.mjs` refuses only a file that holds the whole reference or all of the faults. Open.
@@ -83,6 +86,11 @@ Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a croo
 - **Nobody checks "cannot happen" by trying it.** The second reader reads the reasons.
 - **Races** and parts of a text are no places of their own; that is planned for version 2.
 - **A changed card needs a new folder.** `start` refuses the old one.
+- **The full way has no test from an empty folder to `hand-out`.** Its tests go on from finished sets with saved answers. The short way is the usual one and has such a test. Open.
+- **The second reading, `ask.mjs same`, was never tried on known answers.** It was asked once with the real model. Open.
+- **The real call of the model has no test,** because a test must not cost tokens; a stand-in plays it.
+- **`places.mjs`, `classes.mjs`, `faults.mjs`, `kit.mjs`, `child-swap.mjs` and `watch.help.mjs` in `program/` have no set of tests of their own.** They run inside the sets of the commands. Whoever changes one runs all sets.
+- **The card, small gaps in how it is read,** level 1. A sentence that ends in "of M1." is read as a second line M1, and `start` says `gap: line M1 stands twice`: word it otherwise. `start` names a gap without saying whether to act; compare it with the card. A situation whose good example has more fields than you describe needs the fields by their path, `"answer.text"`, not as a record. Open.
 
 ## The lines for `fsync`
 

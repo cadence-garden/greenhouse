@@ -1,8 +1,8 @@
-# Test Author, version 1.3, edition 1.3.1
+# Test Author, version 1.4, edition 1.4.0
 
-**What changed in this edition:** on the full way, a finding that the first reading puts at the place `same` stays after the second reading; up to 1.3.0 it was lost, and `state` could say `READY` without it. Nothing else changes in the programs. `short-way.md` says two things more, both from the first real order of 1.3: what `look` counts for, and that a set for a block that exists already is run against the old block first. **In edition 1.3.0:** the full way needs one helper instead of three; the reference and the second reader are clean calls of the model, see [Clean calls](#clean-calls-on-the-full-way). `list.md` shows an endless number as itself. The short way stays as it is. **In edition 1.2.4:** the clean helper is really stopped on Linux and macOS too, not only on Windows, and its record says so when it could not be stopped, see [A clean helper](#a-clean-helper). **In edition 1.2.3:** it can be installed from npm. **In edition 1.2.2:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/main/assistants/test-author/tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
+**What changed in this edition:** it stands on Assistant Base, see [On Assistant Base](#on-assistant-base). No program, no text for a clean call and no command has changed, and an order begun with 1.3.1 goes on. `short-way.md` and `known-issues.md` say more about what the first real orders have shown. **In edition 1.3.1:** on the full way, a finding that the first reading puts at the place `same` stays after the second reading; up to 1.3.0 it was lost, and `state` could say `READY` without it. Nothing else changed in the programs. `short-way.md` said two things more, both from the first real order of 1.3: what `look` counts for, and that a set for a block that exists already is run against the old block first. **In edition 1.3.0:** the full way needs one helper instead of three; the reference and the second reader are clean calls of the model, see [Clean calls](#clean-calls-on-the-full-way). `list.md` shows an endless number as itself. The short way stays as it is. **In edition 1.2.4:** the clean helper is really stopped on Linux and macOS too, not only on Windows, and its record says so when it could not be stopped, see [A clean helper](#a-clean-helper). **In edition 1.2.3:** it can be installed from npm. **In edition 1.2.2:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/main/assistants/test-author/tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
 
-**For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The commands `start`, `make`, `prove`, `state` and `hand-out` are those that a second session accepted, but for one change of 1.3.0 in `make`: how `list.md` shows an endless number. A second session has also read the stop of the clean helper of 1.2.4 and found nothing against it. A second session has read what is new in 1.3.0. **No second session has read the change of 1.3.1,** and the clean calls passed only the second of two small looks with the real model, see [Clean calls](#clean-calls-on-the-full-way). Harder levels are not tried on a real order.
+**For normal work, level 1; four real orders done.** The first one: a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The commands `start`, `make`, `prove`, `state` and `hand-out` are those that a second session accepted, but for one change of 1.3.0 in `make`: how `list.md` shows an endless number. A second session has also read the stop of the clean helper of 1.2.4 and found nothing against it. A second session has read what is new in 1.3.0. **No second session has read the change of the program in 1.3.1,** and the clean calls passed only the second of two small looks with the real model, see [Clean calls](#clean-calls-on-the-full-way). The three others, with 1.3.0 and 1.3.1, were all on the short way: 90, 109 and 121 tests. Run against the older block first, one set showed a mistake on its own card; another found four gaps in the first version of the new block. Harder levels are not tried on a real order.
 
 ## Install
 
@@ -10,9 +10,18 @@
 npm install --save-dev @cadence-garden/test-author
 ```
 
-Node.js 22.15 or newer; no other packages. Install it first, then run the command: `npx --package @cadence-garden/test-author cadence-test-author <command> <folder>`. It is the same as `node author.mjs` on these pages; the file itself is `node_modules/@cadence-garden/test-author/author.mjs`.
+Node.js 22.15 or newer, and Assistant Base 0.6, which npm brings along. Install it first, then run the command: `npx --package @cadence-garden/test-author cadence-test-author <command> <folder>`. It is the same as `node author.mjs` on these pages; the file itself is `node_modules/@cadence-garden/test-author/author.mjs`.
 
 **Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
+
+## On Assistant Base
+
+**It stands on [Assistant Base](https://www.npmjs.com/package/@cadence-garden/assistant-base) 0.6.** npm brings it along, about 1.6 MB, and a project holds one copy of it for all assistants. If the project has an Assistant Base older than 0.6, or 0.7 and later, npm refuses the installation and names the two versions; bring the base to 0.6 first.
+
+- **What it is for:** whoever works as the Test Author in a project of Cadence gets the rules of the base together with the role `test-author`. `package-manifest.json` names the role, and `payload/agents/test-author/` holds it: its core, one text for the short way and one for leading an order.
+- **The commands load nothing of it.** They do the same as before, also in a folder where only this package lies.
+- **No model gets these rules through the programs.** Their calls start without rules of a project, as before.
+- **On the short way a helper still reads only `short-way.md` and the card** of this package. The text of the role says so and sends the helper there.
 
 ## What it does
 
@@ -54,7 +63,7 @@ It turns an intention card into exact tests for one program block. Whoever build
 
 ## The commands
 
-`node author.mjs <command> <folder>`, or `npx --package @cadence-garden/test-author cadence-test-author <command> <folder>` when it is installed from npm. Node 22.15 or newer, no other packages. None of them calls a model or costs tokens. Only the two programs in `helper/` do: [clean calls](#clean-calls-on-the-full-way) and [a clean helper](#a-clean-helper).
+`node author.mjs <command> <folder>`, or `npx --package @cadence-garden/test-author cadence-test-author <command> <folder>` when it is installed from npm. Node 22.15 or newer; the commands need no other package. None of them calls a model or costs tokens. Only the two programs in `helper/` do: [clean calls](#clean-calls-on-the-full-way) and [a clean helper](#a-clean-helper).
 
 | Command | What it does |
 |---|---|
@@ -145,6 +154,7 @@ All others, each with its level: [known-issues.md](known-issues.md).
 | `full-way.md`, `nodes/` | the full way, and one text for each of its steps |
 | `knowledge/` | the rules for good tests, as of 2026-12-27 |
 | `bin/` | the start of the commands when the package is installed |
+| `index.cjs`, `package-manifest.json`, `payload/` | what Assistant Base reads: the role of the Test Author |
 | `tests/` | only in the repository: the tests of these programs; `tests/README.md` says how to run them |
 | `known-issues.md` | what is known to go wrong, at which level, and what to do |
 

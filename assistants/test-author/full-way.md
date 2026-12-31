@@ -51,7 +51,7 @@ Model and effort have to be named; these two are the ones that were measured. **
 - **Reference:** it gives back `reference.mjs` and its choices.
 - **First reading:** the lead saves its answer as `answers/001-reader.json`, or with the next free number:
   `{ "number": 1, "node": "reader", "by": "<the reader of the order, word for word>", "answer": { "sum": "<sha256 of sums.json>", "findings": [], "duties": { "fromProgram": "none found", "idle": "none found", "weak": "none found", "cannot": "none found", "same": "no entry" }, "signed": {} } }`
-  Are there entries under `same`? Then `duties.same` is `"not read yet"`, and `{ "place": "same", "what": "the second reading is missing" }` stands among the findings, as the program does it. **Without this finding `state` can say `READY` too early.**
+  Are there entries under `same`? Then `duties.same` is `"not read yet"`, and `{ "place": "same", "what": "the second reading is missing" }` stands among the findings, as the program does it. **Without this finding `state` can say `READY` too early,** and with another word than these under `duties.same` a later finding can be lost: copy them exactly.
 - **Second reading:** only now `ask.mjs same <folder> --show` for the same helper. The whole answer, with its word under `duties.same` and without that finding, goes into a file with the next number.
 
 ## What else to know

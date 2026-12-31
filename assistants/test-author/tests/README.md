@@ -1,5 +1,16 @@
 # The tests of the Test Author
 
+**Edition 1.4.0:** no program and no older test was changed. A fresh reader, who had written none of them, looked once at `version-1-1/`, `version-1-2/` and `version-1-3/`, and said which wrong program would still pass. `version-1-4/` is new and closes what was found, 30 cases. Run it there with `node --test`, without `SUBJECT`. Eight faults were planted by hand, one at a time, on Windows: all are noticed. The programs were right in every point.
+
+| `held.slow.test.mjs` | What it would notice |
+|---|---|
+| the clean helper | Another word in its command, so another tool or no confinement; a key or a token of the environment that reaches it; a kind of secret or held-out file whose reading does not end it at once, 23 kinds |
+| its commands | A test that the helper wrote reads a file outside of its folder and of this version |
+| the second reader | The reasons in `cannot` and `asked` do not reach it |
+| the short way | `prove --program <file> --short` counts as a proof |
+
+The five gaps in the tests of `ask.mjs` that `known-issues.md` names were not looked at again.
+
 **Edition 1.3.1:** four new cases in `version-1-3/ask.test.mjs`, for a finding that the first reading puts at the place `same`. Before the mend all four were red. Eight faults were planted in the new lines by hand, one at a time, on Windows: all are noticed, two of them only since these cases were made sharper for it. The numbers of 1.3.0 below are without these four.
 
 **Edition 1.3.0:** `version-1-3/` is new, 61 cases on Windows and 62 elsewhere: 50 and 51 in `ask.test.mjs`, 11 in `verdict.slow.test.mjs`. 36 faults were planted in the new programs by hand, one at a time, on Windows: all were noticed. No older test was changed. Like the others of 1.1 and 1.2 they were written by the same session as the program, and before it; a stand-in plays the model.

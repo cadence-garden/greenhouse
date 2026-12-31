@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "core": [
+    "agents/test-author/core.md"
+  ],
+  "modules": [
+    {
+      "id": "test-author.short-way",
+      "triggers": [
+        "test-author-short-way",
+        "test-author.tests.requested"
+      ],
+      "resources": [
+        "agents/test-author/modules/short-way.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "test-author.lead",
+      "triggers": [
+        "test-author-lead",
+        "test-author.lead.requested"
+      ],
+      "resources": [
+        "agents/test-author/modules/lead.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

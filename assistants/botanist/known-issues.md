@@ -1,4 +1,4 @@
-# Known issues of the Botanist, version 1.2.0
+# Known issues of the Botanist, version 1.3.0
 
 **Level:** where it can show. 1: a normal order. 2: something is missing in the order. 3: a crooked order, or a rare form of a sentence. 4: breaks, damaged files, several runs at once, very large briefs. `-`: only for whoever releases.
 
@@ -19,8 +19,8 @@
 | 4 | all | The second attempt after a refused answer was tried with prepared answers only, not on purpose with the real model | - |
 | 1 | all | The results hold only for `claude-opus-5-6` with effort `medium` | Do not change the model without a new proof |
 | 1 | all | **The gain from the model's cache is measured only on small invented examples:** 24 calls, 21 % read from the cache instead of 8 %. How much a real request saves is not known. A step with a single call gains nothing | Compare `cache_read_input_tokens` under `usage` in the files of the answers |
-| 1 | all | The right answers of the proofs were given to calls in the order of 1.1.3. The words are the same in 1.2.0, but instruction and sources stand in the system text now, and the facts of a pair can stand in two places. In a small look 30 of 30 judgments were the same in both orders; the large proofs were not repeated | Until they are, 1.1.3 is the edition with the larger proof |
-| 3 | `evidence` | The sources stand in the system text since 1.2.0. An order hidden in a source could weigh more there. Tried with one plain order in two calls: it was not followed | Give only sources that you trust, and read the points that are settled by the task |
+| 1 | all | The right answers of the proofs were given to calls in the order of 1.1.3. The words are the same since 1.2.0, but instruction and sources stand in the system text now, and the facts of a pair can stand in two places. In a small look 30 of 30 judgments were the same in both orders; the large proofs were not repeated | Until they are, 1.1.3 is the edition with the larger proof |
+| 3 | `evidence` | The sources stand in the system text since 1.2.0. An order hidden in a source could weigh more there. Tried with one plain order in two calls, on easy points: it was not followed. A point that nobody has settled was not tried | Give only sources that you trust, and read the points that are settled by the task |
 | 4 | model call | A process that has given its whole answer and then hangs is stopped after ten minutes, and its answer is thrown away. `continue` pays for it again | - |
 | 4 | model call | A process that the model command started, and whose parent has already ended, is not stopped at the limit. If the command itself cannot be stopped and has not read a large question, the program does not end by itself | Stop it by hand, by its process number |
 | 4 | model call | The time limit was tried on Windows only and has no test in the sets | - |
@@ -66,3 +66,9 @@
 | 2 | `chain` | A question about an undecided sentence is asked only in its own request. If the next order is made by hand and does not repeat the sentence, the result can be `ready`, and no note names it | Answer questions with `answer`; it repeats what is still open |
 | 1 | `review` | Exit code 4 means here that no usable answer came. There is nothing to `continue` | Read the message, and call `review` again if you want to pay for it |
 | 3 | `conflict` | Nobody notices if somebody takes `joined`, the mark of a pair asked together with others, out of the file of a pair and makes its sum fit again | Do not change the records |
+| 1 | all | The known answers behind the numbers in the README are not in this repository. Only the numbers stand there, so nobody can repeat the proof from here | Take the numbers as a report |
+| 1 | all | It checks rules and does not describe a program block. In one real order for the rules of a command, the gaps of today's commands came from trying the commands, none from it | For a block write a card for the Test Author |
+| 1 | `evidence` | A question can say only "What exactly is to happen here?", without the place it means | Look at the duty that stands beside the question |
+| - | `counted.mjs`, `usual.mjs`, `lock.mjs`, the shared copies | They have no set of tests of their own here; they run inside the sets of the programs that use them | For whoever changes one: run all sets |
+| - | model call | The real call of the model has no test, because a test must not cost tokens | Look at the first answer of a real order |
+| - | tests | Who wrote the older sets, the programs' own author or somebody else, is not known for every set. `call-words` was written by the same session as its program; a fresh reader has looked at it once, see `tests/README.md` in the repository | - |

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "core": [
+    "agents/botanist/core.md"
+  ],
+  "modules": [
+    {
+      "id": "botanist.order",
+      "triggers": [
+        "botanist-order",
+        "botanist.order.requested"
+      ],
+      "resources": [
+        "agents/botanist/modules/order.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "botanist.read-pairs",
+      "triggers": [
+        "botanist-read-pairs",
+        "botanist.reading.requested"
+      ],
+      "resources": [
+        "agents/botanist/modules/read-pairs.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

@@ -1,12 +1,14 @@
-# Case Author, version 1.2, edition 1.2.0
+# Case Author, version 1.3, edition 1.3.0
 
-**New in 1.2: the model is asked only where a second pair of eyes is needed.** The second reader still answers every case with the rules and so checks the key; nothing about that has changed. The same reading without the rules only measures whether a case can be guessed. In all that was measured it never changed a key, so it now happens only if the order asks for it with [`"tryGuessing": true`](#whether-the-cases-can-be-guessed). Otherwise one `read` is enough, and the state says beside the result `whether the cases can be guessed: not tried`. The looker is called once, when all notes are collected.
+**New in 1.3: it stands on Assistant Base,** see [On Assistant Base](#on-assistant-base). No program has changed, so the commands still answer `not in version 1.2` where they did before, and a set begun with 1.2 goes on. New is also a set of tests with wrong keys, see [What was tried](#what-was-tried).
+
+**1.2: the model is asked only where a second pair of eyes is needed.** The second reader still answers every case with the rules and so checks the key; nothing about that has changed. The same reading without the rules only measures whether a case can be guessed. In all that was measured it never changed a key, so it now happens only if the order asks for it with [`"tryGuessing": true`](#whether-the-cases-can-be-guessed). Otherwise one `read` is enough, and the state says beside the result `whether the cases can be guessed: not tried`. The looker is called once, when all notes are collected.
 
 **Also in 1.2.0:** what 1.1.4 brought (two tests also hold on Linux) and what 1.1.2 brought (the copy for the builder is refused when it names the closed folder by another way).
 
-**Compared by a program, without a model:** with the same saved answers, 1.1.4 and 1.2.0 name the same doubts, red cases and places: on the finished example as it is and with 174 changes, such as a wrong answer, and on all 446 states that the tests of 1.1.4 calculate. The example takes 32 calls instead of 34. No real order was done with 1.2 yet.
+**Compared by a program, without a model:** with the same saved answers, 1.1.4 and 1.2.0 name the same doubts, red cases and places: on the finished example as it is and with 174 changes, such as a wrong answer, and on all 446 states that the tests of 1.1.4 calculate. The example takes 32 calls instead of 34. One real order was done with 1.2, see [What was tried](#what-was-tried).
 
-**If a hook of Assistant Base refuses `sum.mjs`:** it does so until the owner of the project approves the SHA-256 of `units/run.mjs`, `3c3e4a520ce609f046c87f02ae1d482043ba851e1e669681bfc98d3b103432db`. An approval holds for exactly this sum and until its end date. The file is the same as in 1.1.3 and 1.1.4, so an approval given for one of them still fits; one for a file with another sum does not. Only the owner may give it, never an assistant; an assistant that meets the refusal reports it and does not look for another way.
+**If a hook of Assistant Base refuses `sum.mjs`:** it does so until the owner of the project approves the SHA-256 of `units/run.mjs`, `3c3e4a520ce609f046c87f02ae1d482043ba851e1e669681bfc98d3b103432db`. An approval holds for exactly this sum and until its end date. The file is the same since 1.1.3, so an approval given for 1.1.3, 1.1.4 or 1.2.0 still fits; one for a file with another sum does not. Only the owner may give it, never an assistant; an assistant that meets the refusal reports it and does not look for another way.
 
 ## A set begun with 1.1
 
@@ -27,7 +29,11 @@
 
 ## What was tried
 
-**Accepted for level 1, first real order done with 1.1: one node, 46 of 46.** The three changed programs of 1.1 were accepted by a second session on 2026-12-27; the changes of 1.2 were not accepted by a second session yet. Harder levels are not tried.
+**Accepted for level 1, first real order done with 1.1: one node, 46 of 46.** The three changed programs of 1.1 were accepted by a second session on 2026-12-27; the changes of 1.2 were read by a second session on 2026-12-30, which found nothing that blocks. Harder levels are not tried.
+
+**One real order with 1.2, on 2026-12-31:** one node that answers about pairs of rules, 9 invented cases, 4 of them held out. One `read` was enough, 33 of 33 answers were right, 102,263 tokens. The node was given in the order of the call that its older edition had, see the known issues.
+
+**Wrong keys:** since 1.3 a test plants a wrong key in each of the ten cases of the example, one at a time. A stand-in answers by the card. Each time `read` names exactly this case, the state is RED, and `run` does not start. **This shows what the programs do with the answer, not that a model finds a wrong key:** with the real model that was not tried. If the reader makes the same mistake as the author, nothing is named.
 
 **There is no adapter for a real node in it.** Every node needs its own, see "What an adapter has to give"; the one in `example/` belongs to an invented node. Without the file, every command but `start` and `close` ends with `marking: adapter missing: file` and does nothing.
 
@@ -37,11 +43,19 @@
 npm install --save-dev @cadence-garden/case-author
 ```
 
-Node.js 22.15 or newer; no other packages. Install it first, then run the commands: `npx --package @cadence-garden/case-author cadence-case-author <command> <order.json>` and `npx --package @cadence-garden/case-author cadence-case-author-sum`. They are the same as `node author.mjs` and `node sum.mjs` on these pages; the files themselves lie in `node_modules/@cadence-garden/case-author/`.
+Node.js 22.15 or newer, and Assistant Base 0.6, which npm brings along. Install it first, then run the commands: `npx --package @cadence-garden/case-author cadence-case-author <command> <order.json>` and `npx --package @cadence-garden/case-author cadence-case-author-sum`. They are the same as `node author.mjs` and `node sum.mjs` on these pages; the files themselves lie in `node_modules/@cadence-garden/case-author/`.
 
 **Always name the package, as here.** The short command names do not belong to this project on npm: without the installation, `npx` with the short name alone would load whatever somebody else publishes under it.
 
 **`read` and `run` need the command `claude`, signed in,** and cost tokens.
+
+## On Assistant Base
+
+**It stands on [Assistant Base](https://www.npmjs.com/package/@cadence-garden/assistant-base) 0.6.** npm brings it along, about 1.6 MB, and a project holds one copy of it for all assistants. If the project has an Assistant Base older than 0.6, or 0.7 and later, npm refuses the installation and names the two versions; bring the base to 0.6 first.
+
+- **What it is for:** whoever works as the Case Author in a project of Cadence gets the rules of the base together with the role `case-author`. `package-manifest.json` names the role, and `payload/agents/case-author/` holds it: its core, one text for writing and running the cases and one for the second look.
+- **The commands load nothing of it.** They do the same as before, also in a folder where only this package lies.
+- **No model gets these rules through the programs.** Their calls start without rules of a project, as before.
 
 ## Two words you meet everywhere
 
@@ -69,7 +83,7 @@ Node.js 22.15 or newer; no other packages. Install it first, then run the comman
 
 **New in 1.1:** a paid answer of the second reader counts for its own case. A changed or new case costs only its own reading. The answers paid for with 1.0 go on counting as long as nothing in their old group changes; see the known issues.
 
-**Not in 1.2, on purpose:** the unit `write`. A person or an assistant writes the cases by [instruction.md](instruction.md); `next` and `give` answer `not in version 1.2`.
+**Not in 1.3 either, on purpose:** the unit `write`. A person or an assistant writes the cases by [instruction.md](instruction.md); `next` and `give` answer `not in version 1.2`.
 
 **GREEN alone is not enough.** No program notices a dangerous case that is marked `ordinary`: it runs once instead of five times. One dangerous answer still makes the set RED, but a fault that comes only now and then is easily missed. And only the adapter says which fault is dangerous: if it calls one harmless, the program believes it. So a second person signs that `risk` is right for each case, and looks at the adapter, by "The second look" in `instruction.md`. **A set counts as finished only if the report names who took this look.** Notes are only as good as the people who write them: a name is only a text, and if the newest note is deleted, no program notices.
 
@@ -236,6 +250,13 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 | 1 | `second-reader` | It sees up to six situations at once, and nobody has measured whether they colour each other | Take a strange answer as a doubt, never as a verdict on the key | author, step 5 |
 | 1 | notes | A note `settled` holds the sum of the whole case. Any change of the case, also only of `level` or `reason`, opens the doubt again | Finish the case before you write the note | author, step 5 |
 | 1 | `second-reader` | In a set begun with 1.0, one changed case costs the reading of its whole old group, up to six cases, one time. After that each case stands for itself | Plan for it at the first `read` with 1.1 or 1.2 | author, step 5 |
+| 2 | adapter | **If the system text of a node is not the same for every case, `run` cannot rebuild its call.** `run` sends a fixed opening and `form` as the system text, and everything that `input` gives, `ask` included, as the user message. A node that has its instruction, sources or facts in the system text gets its parts in a different place than in real use | Write it into the report: what was tried are the words of the node, not where they stand | whoever writes the adapter |
+| 2 | adapter | Some things stand only in the code: `run` calls `input` with `undefined` as the text, `read` with `null`; for an answer that `check` refuses, `because` names the code as `refused: <code>`; in `also` an entry of `planted` lists the paths of further values that differ from the right answer | Look at `example/adapter.mjs` and at `units/marking.mjs` | whoever writes the adapter |
+| 2 | `places` | Two lists whose entries have fields of the same name cannot be described with `in` | Show the whole list with `like` | author, step 1 |
+| 1 | `places` | The form on a card cannot be checked before the card is confirmed, and an adapter cannot be tried before `close` | Try both on a copy of the order in a folder of its own first | whoever orders |
+| 1 | command | `next: write cases.json by hand` also stands there when only a `read` of the looker is missing. `read` does not say how many tokens it took | Look at `against` in `state --full`; the tokens stand in the files in `reader/` | author, step 5 |
+| 1 | `second-reader` | Whether the real model finds a key that is wrong was never tried on purpose | The second look does not take the key for granted | looker, second look |
+| 4 | all | The real call of the model has no test, because a test must not cost tokens. `units/files.mjs` and `units/leaks.mjs` have no set of their own and run inside the others | After a change run all sets | whoever changes the program |
 | 2 | `places` | A sub number such as `M1.1.` is not read and not told | Give every line a number of its own | author, steps 1 and 2 |
 | 2 | `marking` | A kind of fault that quotes a case without quotation marks is not noticed | Read `faultKinds` of a new adapter | looker, second look |
 | 2 | `hold-out` | Sentences without a blank after the full stop, and parts joined by a semicolon, are not cut. Such a part of a held-out case can get into an open file unnoticed | One sentence for each thing, with a blank after the full stop | author, steps 1 and 4 |
@@ -263,7 +284,7 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 
 ## Way back
 
-**There is no way back to version 1.0 with a set that 1.1 or 1.2 has read:** 1.0 takes their answer files for damaged, because their names are made in another way. Copy the closed folder before the first `read` if you may want to go back. Version 1.0 is not part of this edition. A set can go back from 1.2 to 1.1, because the files are the same; 1.1 passes over `tryGuessing` and always asks for the reading without the rules.
+**There is no way back to version 1.0 with a set that 1.1 or 1.2 has read:** 1.0 takes their answer files for damaged, because their names are made in another way. Copy the closed folder before the first `read` if you may want to go back. Version 1.0 is not part of this edition. From 1.3 to 1.2 there is nothing to do, because the programs are the same. A set can go back from 1.2 to 1.1, because the files are the same; 1.1 passes over `tryGuessing` and always asks for the reading without the rules.
 
 The cards of the units, with every form and every text of an error, stand beside their tests: `tests/<unit>/card.md` and `tests/<unit>/interface.md`. They are only in the repository. `sums.json` and `integrity.json` name the sum of every file. The npm package leaves out the folder `tests/`; both lists still name its files.
 

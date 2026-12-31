@@ -1,6 +1,6 @@
 {
   "name": "@cadence-garden/test-author",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Test Author: turns the card of a program block into exact tests before the block is built.",
   "license": "Apache-2.0",
   "type": "module",
@@ -14,10 +14,19 @@
     "url": "git+https://github.com/cadence-garden/greenhouse.git",
     "directory": "assistants/test-author"
   },
+  "main": "index.cjs",
+  "exports": {
+    ".": "./index.cjs",
+    "./manifest": "./package-manifest.json",
+    "./*": "./*"
+  },
   "bin": {
     "cadence-test-author": "bin/test-author.mjs"
   },
   "files": [
+    "index.cjs",
+    "payload/",
+    "package-manifest.json",
     "bin/",
     "author.mjs",
     "program/",
@@ -32,5 +41,8 @@
     "sums.json",
     "integrity.json",
     "NOTICE"
-  ]
+  ],
+  "peerDependencies": {
+    "@cadence-garden/assistant-base": "^0.6.0"
+  }
 }

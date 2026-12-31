@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "name": "@cadence-garden/case-author",
+  "version": "1.3.0",
+  "entrypoints": {},
+  "contextualConduct": {
+    "version": 1,
+    "core": [],
+    "modules": [
+      {
+        "id": "case-author.cases",
+        "triggers": [
+          "case-author-cases",
+          "case-author.cases.requested"
+        ],
+        "resources": [
+          "agents/case-author/modules/cases.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "case-author.second-look",
+        "triggers": [
+          "case-author-second-look",
+          "case-author.look.requested"
+        ],
+        "resources": [
+          "agents/case-author/modules/second-look.md"
+        ],
+        "requires": []
+      }
+    ]
+  },
+  "baseline": [],
+  "ordinaryContext": [],
+  "roles": [
+    {
+      "id": "case-author",
+      "entry": "agents/case-author/core.md",
+      "domain": "operations",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/case-author/interface.md"
+      ],
+      "extends": {
+        "id": "base-assistant",
+        "revision": "sha256:c75fb9c0be2de2651854ef7c6bc2a462003f67bd9bd6c39a5f7a33fdbd98dd14",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "case-author-cases",
+            "case-author.cases.requested",
+            "case-author-second-look",
+            "case-author.look.requested"
+          ]
+        },
+        "entry": "agents/case-author/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/case-author/interface.md"
+        ],
+        "contextMap": "agents/case-author/context-map.json"
+      }
+    }
+  ],
+  "roleExtensions": [],
+  "capabilities": [],
+  "capabilityExtensions": [],
+  "discoveryLinks": [],
+  "files": [
+    {
+      "path": "agents/case-author/context-map.json",
+      "owner": "@cadence-garden/case-author",
+      "sha256": "3ed885567f510453eeb2c8066f56d2679e46d233d17f95d0da6c84ca037f03c2"
+    },
+    {
+      "path": "agents/case-author/core.md",
+      "owner": "@cadence-garden/case-author",
+      "sha256": "bdeb659a9a84344b2d9fcc92d9d326e9b22cbc5a57d2c134d835cc5de3e188c7"
+    },
+    {
+      "path": "agents/case-author/interface.md",
+      "owner": "@cadence-garden/case-author",
+      "sha256": "7b7de110b8193f5d658cc4c9b671b66f07baa3245de982778848e6117c2bee44"
+    },
+    {
+      "path": "agents/case-author/modules/cases.md",
+      "owner": "@cadence-garden/case-author",
+      "sha256": "9166203b6e0f3935136e91282f18d695c8d41d048562842ac808ece6bd8dc787"
+    },
+    {
+      "path": "agents/case-author/modules/second-look.md",
+      "owner": "@cadence-garden/case-author",
+      "sha256": "feca9efac307f47da7400c8dc368b46389b25987353f5ff2ad0b3e1d61a298bb"
+    }
+  ]
+}

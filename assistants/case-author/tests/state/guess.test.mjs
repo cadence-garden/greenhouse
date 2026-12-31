@@ -154,6 +154,10 @@ test("G6-4 the order asks for it: RED as before, and the line does not stand the
   deepStrictEqual([short(got), idsOf(byDefault({ before: noBlind }), "not guessed yet"), lines(got?.beside)], [{ state: "RED", kinds: ["not guessed yet"] }, ALL, []]);
 });
 test("G6-5 before anything has run: NOT RUN YET, no longer RED", () => is(quiet({ ...none, before: noBlind }), "NOT RUN YET"));
+test("G6-9 the line stands beside NOT RUN YET and beside RED too", () => {
+  const seen = [quiet({ ...none, before: noBlind }), quiet({ before: (x) => { x.readerAnswers[RULES3].answer = saying(x, { twoReadings: true }); noBlind(x); } })].map(state);
+  deepStrictEqual(seen.map((got) => [got?.state, lines(got?.beside)]), [["NOT RUN YET", [LINE]], ["RED", [LINE]]]);
+});
 test("G6-6 each kind of doubt is found just as well without the answers without rules", () => {
   const spoil = { "other-answer": { choice: "thanks" }, "other-line": { deciding: ["N1"] }, "two-readings": { twoReadings: true } };
   const seen = Object.values(spoil).map((words) => [quiet, byDefault].map((make) => state(make({ before: (x) => { x.readerAnswers[RULES3].answer = saying(x, words); if (make === quiet) noBlind(x); } }))?.against));

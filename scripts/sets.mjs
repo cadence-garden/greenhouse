@@ -15,6 +15,7 @@ export const SETS = {
   "test-author/version-1-1": null,
   "test-author/version-1-2": null,
   "test-author/version-1-3": null,
+  "test-author/version-1-4": null,
   "case-author/places": "units/places.mjs",
   "case-author/marking": "units/marking.mjs",
   "case-author/hold-out": "units/hold-out.mjs",
@@ -24,6 +25,7 @@ export const SETS = {
   "case-author/sum": "sum.mjs",
   "case-author/command": "author.mjs",
   "case-author/no-adapter": "author.mjs",
+  "case-author/wrong-keys": "author.mjs",
   "botanist/chain": "program/chain/index.mjs",
   "botanist/not-ordered": "program/chain/index.mjs",
   "botanist/not-ordered-signs": "program/chain/index.mjs",
@@ -39,6 +41,8 @@ export const SETS = {
   "botanist/readme": "README.md",
   "botanist/intent-execute": "program/intent/index.mjs",
   "botanist/intent-state": "program/intent/state.mjs",
+  "botanist/view": "program/chain/view.mjs",
+  "botanist/acts-parts": "program/acts/index.mjs",
   "botanist/evidence-parts": "program/evidence/index.mjs",
   "botanist/evidence-rows": "program/evidence/index.mjs",
   "botanist/conflict-parts": "program/conflict/index.mjs",
@@ -56,7 +60,7 @@ const BOTANIST = [
   ["run and intent", "run", "intent-execute", "intent-state"],
   ["answer, small way and command", "answer", "small-way", "command"],
   ["calls, forecast and the rest", "per-call", "forecast", "not-ordered", "not-ordered-signs", "near", "readme", "review-command", "review-show"],
-  ["single functions and the words of a call", "evidence-parts", "evidence-rows", "conflict-parts", "intent-parts", "call-words"],
+  ["single functions and the words of a call", "evidence-parts", "evidence-rows", "conflict-parts", "intent-parts", "acts-parts", "view", "call-words"],
 ];
 const of = (assistant) => Object.keys(SETS).filter((set) => set.startsWith(`${assistant}/`) && set !== PROOF);
 export const PARTS = [

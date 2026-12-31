@@ -243,6 +243,14 @@ test("N7-4 a set begun with 1.1: the answers without rules that are paid for go 
   deepStrictEqual([all.code, asks(all.lines), all.json?.guessed, asked, code, w.reads(), json?.guessed, next, files.every(([name, sum]) => w.shot(w.file("reader")).some((one) => one[0] === name && one[1] === sum))],
     [0, ["asks: nothing, every case is read and tried"], 3, 0, 0, [`rules ${LAST}`], 2, ["next: hand-out"], true]);
 }));
+test("N7-7 the same set, read once more after the change: still nobody is asked without the rules", inWorld({ tryGuessing: null }, async (w) => {
+  await w.start(program);
+  for (const call of ["rules", "blind"]) w.saveAnswers(call, [OPEN, HELD, LAST]);
+  w.setCases(mended());
+  await w.with(program, "read");
+  const from = w.asked.length, { code, lines, next } = await w.with(program, "read");
+  deepStrictEqual([w.reads(), w.reads(from), code, asks(lines), next], [[`rules ${LAST}`], [], 0, [QUIET], ["next: hand-out"]]);
+}));
 test("V1-3 next and give: not in version 1.2, exit 2, nothing changed", inWorld({}, async (w) => {
   await w.start(program);
   const before = w.shot(), seen = [];

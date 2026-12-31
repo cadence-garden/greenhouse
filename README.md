@@ -4,7 +4,7 @@ The assistants who build assistants: [Botanist](assistants/botanist/README.md), 
 
 ## Install
 
-Each one is an npm package of its own, for Node.js 22.15 or newer:
+Each one is an npm package of its own, for Node.js 22.15 or newer. All three stand on [Assistant Base](https://www.npmjs.com/package/@cadence-garden/assistant-base) 0.6; npm brings it along, once for all of them:
 
 | Assistant | Package | Command |
 |---|---|---|

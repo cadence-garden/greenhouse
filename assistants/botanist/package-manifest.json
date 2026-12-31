@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "name": "@cadence-garden/botanist",
+  "version": "1.3.0",
+  "entrypoints": {},
+  "contextualConduct": {
+    "version": 1,
+    "core": [],
+    "modules": [
+      {
+        "id": "botanist.order",
+        "triggers": [
+          "botanist-order",
+          "botanist.order.requested"
+        ],
+        "resources": [
+          "agents/botanist/modules/order.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "botanist.read-pairs",
+        "triggers": [
+          "botanist-read-pairs",
+          "botanist.reading.requested"
+        ],
+        "resources": [
+          "agents/botanist/modules/read-pairs.md"
+        ],
+        "requires": []
+      }
+    ]
+  },
+  "baseline": [],
+  "ordinaryContext": [],
+  "roles": [
+    {
+      "id": "botanist",
+      "entry": "agents/botanist/core.md",
+      "domain": "operations",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/botanist/interface.md"
+      ],
+      "extends": {
+        "id": "base-assistant",
+        "revision": "sha256:c75fb9c0be2de2651854ef7c6bc2a462003f67bd9bd6c39a5f7a33fdbd98dd14",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "botanist-order",
+            "botanist.order.requested",
+            "botanist-read-pairs",
+            "botanist.reading.requested"
+          ]
+        },
+        "entry": "agents/botanist/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/botanist/interface.md"
+        ],
+        "contextMap": "agents/botanist/context-map.json"
+      }
+    }
+  ],
+  "roleExtensions": [],
+  "capabilities": [],
+  "capabilityExtensions": [],
+  "discoveryLinks": [],
+  "files": [
+    {
+      "path": "agents/botanist/context-map.json",
+      "owner": "@cadence-garden/botanist",
+      "sha256": "48dcc85f48200553d44d0a7fc8f78251b5342cf8f82c89c09545357768a1194f"
+    },
+    {
+      "path": "agents/botanist/core.md",
+      "owner": "@cadence-garden/botanist",
+      "sha256": "5c485a40df839d34aaa8d514b86c41c7c46334a984d72f664f61ccc870824749"
+    },
+    {
+      "path": "agents/botanist/interface.md",
+      "owner": "@cadence-garden/botanist",
+      "sha256": "544a61580184cebf93c8d9181c09cf34456972427396d98f6b478d353e83cfa3"
+    },
+    {
+      "path": "agents/botanist/modules/order.md",
+      "owner": "@cadence-garden/botanist",
+      "sha256": "8170bb820980ae84e817a6a80ff66e04f980719a458cf4c578859fce4c6ad5f2"
+    },
+    {
+      "path": "agents/botanist/modules/read-pairs.md",
+      "owner": "@cadence-garden/botanist",
+      "sha256": "d06588c45413a4e0b2b135b04a66e6cc9c77ce87bb7c1f90320731243ef00878"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "name": "@cadence-garden/test-author",
+  "version": "1.4.0",
+  "entrypoints": {},
+  "contextualConduct": {
+    "version": 1,
+    "core": [],
+    "modules": [
+      {
+        "id": "test-author.short-way",
+        "triggers": [
+          "test-author-short-way",
+          "test-author.tests.requested"
+        ],
+        "resources": [
+          "agents/test-author/modules/short-way.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "test-author.lead",
+        "triggers": [
+          "test-author-lead",
+          "test-author.lead.requested"
+        ],
+        "resources": [
+          "agents/test-author/modules/lead.md"
+        ],
+        "requires": []
+      }
+    ]
+  },
+  "baseline": [],
+  "ordinaryContext": [],
+  "roles": [
+    {
+      "id": "test-author",
+      "entry": "agents/test-author/core.md",
+      "domain": "operations",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/test-author/interface.md"
+      ],
+      "extends": {
+        "id": "base-assistant",
+        "revision": "sha256:c75fb9c0be2de2651854ef7c6bc2a462003f67bd9bd6c39a5f7a33fdbd98dd14",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "test-author-short-way",
+            "test-author.tests.requested",
+            "test-author-lead",
+            "test-author.lead.requested"
+          ]
+        },
+        "entry": "agents/test-author/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/test-author/interface.md"
+        ],
+        "contextMap": "agents/test-author/context-map.json"
+      }
+    }
+  ],
+  "roleExtensions": [],
+  "capabilities": [],
+  "capabilityExtensions": [],
+  "discoveryLinks": [],
+  "files": [
+    {
+      "path": "agents/test-author/context-map.json",
+      "owner": "@cadence-garden/test-author",
+      "sha256": "c0a5f221324bbefdb6747e5023fad82b1d8cd635f60407069c4b9e3217ec8df5"
+    },
+    {
+      "path": "agents/test-author/core.md",
+      "owner": "@cadence-garden/test-author",
+      "sha256": "0569bf9493900cfed032cdbbdc11336d28ed5744ac70ca4464036a9002beace2"
+    },
+    {
+      "path": "agents/test-author/interface.md",
+      "owner": "@cadence-garden/test-author",
+      "sha256": "9f3e4743e9b6476ffc16364c14cfd50a3fe97de5efaa70bf93c2757a2f56357a"
+    },
+    {
+      "path": "agents/test-author/modules/lead.md",
+      "owner": "@cadence-garden/test-author",
+      "sha256": "a91c176b5b0fa98953dc212cf750998f3ccf2a5e735d7a47b14e6afe4c58406a"
+    },
+    {
+      "path": "agents/test-author/modules/short-way.md",
+      "owner": "@cadence-garden/test-author",
+      "sha256": "2620fef635e65aad0b71acc2f73a77c5ff9996f60a22953dbf3e49952bd7079e"
+    }
+  ]
+}

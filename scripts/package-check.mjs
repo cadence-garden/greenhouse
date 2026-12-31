@@ -21,8 +21,16 @@ for (const name of names) {
   assert.equal(one.license, "Apache-2.0");
   assert.equal(one.repository.url, "git+https://github.com/cadence-garden/greenhouse.git");
   assert.equal(one.repository.directory, `assistants/${name}`);
-  // Nothing is loaded from elsewhere, and nothing runs while it is installed.
-  for (const field of ["dependencies", "peerDependencies", "optionalDependencies", "scripts"]) assert.equal(one[field], undefined, `${name}: ${field}`);
+  // The one other package is Assistant Base, as a peer, so that a project holds one copy. Nothing runs while it is installed.
+  assert.deepEqual(one.peerDependencies, { "@cadence-garden/assistant-base": "^0.6.0" }, `${name}: peerDependencies`);
+  for (const field of ["dependencies", "optionalDependencies", "peerDependenciesMeta", "bundleDependencies", "bundledDependencies", "scripts"]) assert.equal(one[field], undefined, `${name}: ${field}`);
+  // What Assistant Base reads: the role with its place, under the name and version of the package
+  const manifest = json(name, "package-manifest.json");
+  assert.deepEqual([manifest.name, manifest.version], [one.name, one.version], `${name}: package.json and package-manifest.json name different packages or versions`);
+  assert.deepEqual(manifest.roles.map(({ id, extends: base }) => [id, base.id]), [[name, "base-assistant"]], `${name}: its one role stands on Base Assistant`);
+  assert.equal(one.main, "index.cjs");
+  assert.equal(one.exports["./manifest"], "./package-manifest.json");
+  for (const part of ["index.cjs", "payload/", "package-manifest.json"]) assert(one.files.includes(part), `${name}: files leaves out ${part}`);
   for (const file of Object.values(one.bin)) assert(fs.readFileSync(path.join(home, name, file), "utf8").startsWith("#!/usr/bin/env node\n"), `${name}: ${file} cannot be a command, its first line is another one`);
 }
 

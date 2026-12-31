@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "core": [
+    "agents/case-author/core.md"
+  ],
+  "modules": [
+    {
+      "id": "case-author.cases",
+      "triggers": [
+        "case-author-cases",
+        "case-author.cases.requested"
+      ],
+      "resources": [
+        "agents/case-author/modules/cases.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "case-author.second-look",
+      "triggers": [
+        "case-author-second-look",
+        "case-author.look.requested"
+      ],
+      "resources": [
+        "agents/case-author/modules/second-look.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}
