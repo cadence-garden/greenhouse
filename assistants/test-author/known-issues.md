@@ -1,4 +1,4 @@
-# Known issues of the Test Author, version 1.2, edition 1.2.3
+# Known issues of the Test Author, version 1.2, edition 1.2.4
 
 Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a crooked order, 4 stress; "full way": only there. "Open" means: not mended in 1.2. "Dangerous" means: the word `PROVED` or `READY` can say more than is true.
 
@@ -62,7 +62,9 @@ Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a croo
 - **"None yet" for a neighbour does not reach the builder,** level 3. The reason stands in `report.json`, not in `handed-out/`. Whoever orders passes it on. Open.
 - **A step of the clean helper over several doublings writes several signal lines with the same number of tokens,** level 3. They are one signal. Open.
 - **One real answer shows one form,** level 2. If the neighbour answers in several forms, one case each has to be written by hand.
-- **Dangerous: the clean helper works only on Windows,** level 1. `helper/start.mjs` ends its helper with `taskkill`. On another system the call fails without a word: a refused writing, a reading of keys and the limit of time are noted, but the helper goes on until it ends by itself. Do not use it there. Open.
+- **Up to edition 1.2.3 the clean helper was stopped only on Windows.** Elsewhere the record said that it was ended, but it went on. Mended in 1.2.4 with a process group. Tried with a stand-in for the model, never with a real helper outside of Windows; on Linux only by the tests on GitHub, on macOS not at all.
+- **Dangerous: a process that leaves the process group of the clean helper is not stopped,** level 1, elsewhere than on Windows. A command that the helper starts in a group or session of its own is of this kind. On Windows it is a process whose parent has already ended. If it still holds the output of the helper, the record says `helperGone: false` and the exit code is 3. If it does not, nothing notices it, and the record says `true`: that speaks only of the group, on Windows of the shell and its output. After a stop look for processes left over. Open.
+- **A hard end of the starting program leaves the clean helper running,** level 2: `SIGKILL`, also to the whole group of the starting program, because the helper has a group of its own since 1.2.4; on Windows every end of the starting program alone from outside. Ctrl+Z on Linux and macOS halts only the starting program: the helper works on, and the limit of time waits. Open.
 - **Some names count as held out for the clean helper,** level 1: a file or folder called `hub-only`, or whose name begins with `hidden` or `held`. A reading there ends the helper at once. Call nothing so that it needs.
 - **The clean helper is on trial.** Its commands cannot limit the network. A signal says 0 of 1 parts, because one order is one part.
 - **The changes of 1.1 were not proved with planted faults;** their tests stand in `tests/version-1-1/`.
@@ -70,7 +72,7 @@ Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a croo
 - **Its own tests are not fully proved.** Of the faults the program plants by itself, 713 were not tried on the tests of `prove`, because each needs a case of minutes. Of its 23 own faults 22 were noticed; the 23rd changes nothing for any input. `tests/README.md` says it for each set.
 - **12 points of the card of `prove` have no case of their own yet.** A second session tried them on the program, and it keeps them. The list stands in `tests/proof/questions.md`, under "For 1.1".
 - **`watch.help.mjs` is loaded only once in a process of the proof, on purpose;** every other script of the folder is loaded anew for each program. It changes `node:fs` itself, and a second time it would watch its own watching. That is safe: it holds no program, and what it notes belongs to one call and is thrown away after it. Tried with three programs in one process: each gave the same counts and stops as alone.
-- **Not tried:** the reference as a symbolic link in the folder (this computer refuses to make one), two commands on the same folder at the same moment, another system than Windows.
+- **Not tried:** the reference as a symbolic link in the folder (this computer refuses to make one), two commands on the same folder at the same moment, macOS. On Linux only the tests on GitHub run, no real order.
 - **Nobody checks "cannot happen" by trying it.** The second reader reads the reasons.
 - **Races** and parts of a text are no places of their own; that is planned for version 2.
 - **A changed card needs a new folder.** `start` refuses the old one.

@@ -1,14 +1,14 @@
 {
   "format": "assistant-source-v1",
   "name": "test-author",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "editionOf": {
-    "sums": "a7dff39bc1458f6b13aff97839a91b90edebc4fd39f7b1e89610df85955890c8"
+    "sums": "d2e9097bb5cfb20f4402af1711da228946f75fa35b2a259fe837e3ef3dfd0aa4"
   },
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "19ce2898bd886920efca54bd2de3a54035f98d7ad9297c686a1bd1465ad7dabf",
-    "README.md": "f4b26f3265303245595f99380f72b73542e28a6054e701e32440bce47a53dfdb",
+    "README.md": "0cb12fb643fafe452a2611d5ea41152d6be050581efb5948437551864b1f4510",
     "author.mjs": "20207e2d6ce4c8f71af7ab4ce94a88fc5b84f999f4b8494f3a0b7c76f76f129e",
     "bin/test-author.mjs": "5799682ff6ff7097ca736a57f1acd828171ac72a0fd8aa5fbb971b164ea09ddf",
     "card-empty.md": "3e9a835a8b2cb515bb70705492db1266e23b6063283c50f823e6df171ea85cf1",
@@ -19,10 +19,10 @@
     "helper/commands/run-make.mjs": "cddc9ca7bfddb143c7cd1a455721a25657db4ad9996a009f4bde205be0dea916",
     "helper/commands/run-prove.mjs": "3e622de46d8c9a7ecd80fbfbeee96006f88868a9481db9490d8412b16e45b9ed",
     "helper/commands/run-tests.mjs": "c9390bd2e629826cb6ac5a037dc8e9504f972179b913c654d994df31859abb87",
-    "helper/start.mjs": "260ac207df848e80be23d321a04a79a4ac589655620670d51902cf61750c9274",
+    "helper/start.mjs": "0e30d09e34426cbeda3ad0350806ca37a1a1397d05d8fd3d6595705aa6e1be84",
     "knowledge/common.md": "16d9ed269aca003994deab708390f0aa8389ac32c0fd0620872c6a2ca6bc4903",
     "knowledge/test-author.md": "ab2aee2127ab8079feea0348c09210c8f9478c6a9ac548b486cf53a0b9529ac8",
-    "known-issues.md": "5f4698a93ae47113c9a4aa80113311584a19bd15c1721ccfb07f867ec6a55b87",
+    "known-issues.md": "564f6e2db3bdc7a3eb35d3a678bf8ad2320313a21ff4e5cdbfe97ea6d503e1f0",
     "nodes/example.md": "a9a26c1a1af334e54c37ac78be21db67d6658353e761ef13b1423ce45a0122f4",
     "nodes/fill.md": "c7db47074177d05b3907d1489cf0269d71f6be27dbed2bfc865cc8fb8139a684",
     "nodes/near-miss.md": "aad36bf38baa593dffbd61fa4b132653b8ba0309aa30a66d46fe0d1baf6cbb08",
@@ -30,7 +30,7 @@
     "nodes/reader.md": "bb14f6163078278568d5825659b0e9d9fddf8f9b5a3a36b5c60ebc054533eb39",
     "nodes/reference.md": "cbbea24e2da6f337baa64dfe8e6c0be811a429f74692371ef56482846248b2b8",
     "nodes/survivor.md": "8e80aea3158634131c7c237680bb5d741cfd1cee017cac6cf527261c619d23db",
-    "package.json": "ffbc957d75ee5e8fbcffabb706cfcfe5a47e6a8486104e2b76616df8b5a52157",
+    "package.json": "57bdfcff39b4073bedffe0d791728416bad9428a3c9826dbd7a56757ee6beeac",
     "program/child-swap.mjs": "5c3ac6ac94ed271896b840be2c862cca582c736f1856b8f4e92f21297c0a3712",
     "program/classes.mjs": "e199f768788574987ae2e6952ea06e5a6c0fb4e88f3f27d41cd07e28dbab1ea4",
     "program/faults.mjs": "b6cb880df608ebe88222c21e41ae9e205b524e5e30b74619d390b10725f9fe9d",
@@ -43,8 +43,8 @@
     "program/start.mjs": "9f5d3a9a64c49d0cdd03232f142cb3a1be132010480a2214ada7521164cb487c",
     "program/watch.help.mjs": "e5043620809907196c4314ae02bb7842202c4de73ee88b92e7587efb30fc5c2c",
     "short-way.md": "4f16cd1789770757c9683e79b53bddae51f9930cde22b6b748357ca0e7b8e097",
-    "sums.json": "a7dff39bc1458f6b13aff97839a91b90edebc4fd39f7b1e89610df85955890c8",
-    "tests/README.md": "56ecc89470597af3db12b3c687be6db30d4a252755ab007a8bc9685fcc469fed",
+    "sums.json": "d2e9097bb5cfb20f4402af1711da228946f75fa35b2a259fe837e3ef3dfd0aa4",
+    "tests/README.md": "5317d17acac8776e704b1f9d2ac6f3ad8e5b4b7f936679296bd3d6570795fc36",
     "tests/hand-out/alone.slow.test.mjs": "90fe904210364de9d8e876b2ae4736c60f094203247a4c81af2690daf68e5227",
     "tests/hand-out/block.test.mjs": "66be22a749f42130a3eaa7ab759c18c148918b4d73fe92fb5cddac0df9f89ecf",
     "tests/hand-out/card.md": "87ffa04a6832ed14000902720bd9e4932d23e0bc5849ade060c003fac23fa11f",
@@ -116,8 +116,8 @@
     "tests/version-1-1/large.slow.test.mjs": "f33d4ec2d3434ec37f86f7807b0487e48d9496b056ea11dab9a6ce3d2c595f1a",
     "tests/version-1-1/lines.test.mjs": "208fd0dad86988cd4b4e6d25ad66de5f8cd58ffe67394088f781aeff5023959b",
     "tests/version-1-1/short-way.slow.test.mjs": "eb1a2067dc360d7c2ea2e9c0619b6e8ac1a185edc5ee3a6f3f12a5d663a0d4de",
-    "tests/version-1-2/helper.slow.test.mjs": "cfb954a5b56155b6a40fd73a6e6504e2578516ef85acece98cd086894267f8be",
+    "tests/version-1-2/helper.slow.test.mjs": "6bc81c7d2582ced68643c5dcd829f3fe6de40c8f036a406f746877ddf5d48919",
     "tests/version-1-2/neighbour.slow.test.mjs": "5bb87fb482c19f412d5548f5cfb1346720de22ed6940dc64798452876cb6ef38"
   },
-  "total": "20a44174ba795024f7d31b9915a214e8107bf1b90ffc9b9ea279bb9b228d6713"
+  "total": "e776327acea2786786975d1f9ed3f2e25d6555f30eb2d246984f0a7368746eea"
 }

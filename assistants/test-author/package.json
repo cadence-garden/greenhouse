@@ -1,6 +1,6 @@
 {
   "name": "@cadence-garden/test-author",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Test Author: turns the card of a program block into exact tests before the block is built.",
   "license": "Apache-2.0",
   "type": "module",

@@ -1,8 +1,8 @@
-# Test Author, version 1.2, edition 1.2.3
+# Test Author, version 1.2, edition 1.2.4
 
-**What changed in this edition:** it can be installed from npm. The programs and the tests are byte for byte those of 1.2.2. **In edition 1.2.2:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/test-author-v1.2.3/assistants/test-author/tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
+**What changed in this edition:** the clean helper is really stopped on Linux and macOS too, not only on Windows, and its record says so when it could not be stopped, see [A clean helper](#a-clean-helper). Only `helper/start.mjs` and its tests changed. **In edition 1.2.3:** it can be installed from npm. **In edition 1.2.2:** one test takes the full name of the folder for temporary files, so that it also runs where Windows gives a short one, see [tests/README.md](https://github.com/cadence-garden/greenhouse/blob/main/assistants/test-author/tests/README.md). **In edition 1.2.1:** only texts, comments and example data, made fit for readers outside of the project it comes from. The programs are byte for byte those of 1.2.
 
-**For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The programs are those that a second session accepted; since then only texts, comments, example data and that one test were changed. Harder levels are not tried on a real order.
+**For normal work, level 1; first real order done:** a block that forecasts, 70 tests, reference green, 25 of 25 planted dangerous faults noticed, on the short way (2026-12-27). So nobody has read its right answers a second time, and the usual faults were not tried. The programs are those that a second session accepted; since then only texts, comments, example data, the start of the clean helper and its tests were changed. No second session has read that last change. Harder levels are not tried on a real order.
 
 ## Install
 
@@ -107,11 +107,14 @@ All others, each with its level: [known-issues.md](known-issues.md).
 
 ## A clean helper
 
-**On trial, and only for Windows:** a helper that starts without rules, memory and connections of the project. On another system nothing can stop it, see the known issues. `node helper/start.mjs <order file>`; the order is `{ work, task, record, commands, model, effort, estimateTokens, signals, step, object, limitMinutes }`, all paths in full.
+**On trial:** a helper that starts without rules, memory and connections of the project. `node helper/start.mjs <order file>`; the order is `{ work, task, record, commands, model, effort, estimateTokens, signals, step, object, limitMinutes }`, all paths in full.
 
 - **Copy this version first,** also when it is installed from npm, to a folder whose path has only letters, digits, `. _ - /`; `commands` is `helper/commands` in that copy. The work folder lies outside of every project.
 - **It costs tokens,** unlike all other commands.
 - **Refusals:** a refused reading is noted, the third ends the helper; a refused writing or command ends it at once. Nobody changes a setting to go round a refusal.
+- **A stop ends the helper and everything it started,** on Windows by `taskkill`, elsewhere by its process group. Then the program looks for at most 5 seconds whether it is gone. `helperGone` in the record says `true`, `false`, or `null` when nothing was stopped. At `false` the word ends with `the helper could not be stopped and may still run`, and the exit code is 3: look for the process yourself. All other ends give 0, an order that is refused gives 1.
+- **Ctrl+C or another end of the starting program** stops the helper too, but not a hard end (`SIGKILL`; on Windows every end of this program alone from outside).
+- **Tried how:** with a stand-in for the model on Windows; on Linux the tests on GitHub try it, first with this edition; on macOS nothing was tried. What stays open: [known-issues.md](known-issues.md).
 - **Signal:** `- <UTC> UTC: SIGNAL <step> <object>: <used> of <estimated> tokens, 0 of 1 parts`. Then somebody looks: does each step bring something new, or is it a loop? Only `limitMinutes` ends a run by itself.
 
 **Not measured yet:** what a helper needs since 1.1. With 1.0 and the short way: about 98,000 tokens before the first line, half of it program text.

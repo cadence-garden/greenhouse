@@ -1,12 +1,24 @@
 # The tests of the Test Author
 
+**Edition 1.2.4:** `version-1-2/helper.slow.test.mjs` now looks whether a stopped helper is really gone. Before, it compared only the word in the record, and was green on Linux although the helper went on there. The stand-in waits until the test, after the starter has returned, writes a file; whoever still runs then leaves a sign, and no sign may come. No test was taken out or loosened; the six cases that stop the helper check more, and these are new:
+
+| Case | What it would notice |
+|---|---|
+| limit of time | The helper goes on after its time. The order still takes only whole minutes: the test shortens the minute from outside, in the clock of the process |
+| a process that the helper started | Only the shell or the helper is stopped, not what it started |
+| the check works | The same case with a copy of `start.mjs` whose stop does nothing. It must be seen to go on: if not, the sign proves nothing. The record must say that the helper could not be stopped, with exit code 3 |
+| a process that no stop reaches | The starter waits for it, or the record says that all is gone |
+| the starter is ended by `SIGHUP`, `SIGINT`, `SIGTERM`, three cases | The helper stays behind |
+
+**What a system does not allow:** the last three cases exist only elsewhere than on Windows, so the set has 43 cases on Windows and 46 on Linux; on Windows a line in the output names them. Windows has no such signals between processes: a starter that is ended from outside is ended hard, and its helper goes on, as in all editions before. Ctrl+C in a window of Windows is not tested. The process group, and that ended processes which nobody has collected do not count, are used only elsewhere; the second of these has no case of its own. macOS runs none of these tests.
+
 **Edition 1.2.3:** no program and no test was changed. The package for npm leaves this folder out; how it is packed, installed and started is tested by `scripts/pack-test.mjs` of the repository.
 
 **Edition 1.2.2:** `version-1-2/helper.slow.test.mjs` takes the full name of the folder for temporary files. Before, 17 of its 23 tests were red where Windows gives that folder in a short form such as `RUNNER~1`. No other test was changed.
 
 **Edition 1.2.1:** only texts, comments and example data were changed; the names and the number of the tests are the same, but for the two large cards in `start/`, now called `shelf` and `counter`. Both are invented, with the size and the shape of the real ones they replace. Tried on 1,051 faults planted in `program/start.mjs`: the new cards notice the same 145 as the old ones, test by test. The planted faults in the table below were tried before this edition, not again with it.
 
-**Version 1.2:** `version-1-2/` holds the tests of the neighbours and of the start of a clean helper, 39 cases, run in the same way. They were written before the programs and were red then; by the same session, so the review reads them too. No model is called: a stand-in plays it.
+**Version 1.2:** `version-1-2/` holds the tests of the neighbours and of the start of a clean helper, 39 cases at first, 43 on Windows and 46 elsewhere since edition 1.2.4, run in the same way. The first 39 were written before the programs and were red then; all by the same session as the program, so the review reads them too. No model is called: a stand-in plays it.
 
 **Version 1.1:** `version-1-1/` holds the tests of what is new: line numbers, the short way, the proof of large sets. Run them there with `node --test`, without `SUBJECT`. **They were written by the same session as the change,** so the review reads them too.
 
