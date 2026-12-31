@@ -188,7 +188,8 @@ export function doubtsOf({ cases, readerAnswers, node }) {
 
 // ---- the good set. marks: number of the case → marks of its runs; cases: change before the answers; before, after: changes before and after the signature
 // how the present model and effort reach stateOf
-const PRESENT = { model: MODEL, effort: EFFORT };
+// `tryGuessing`: the order of the good set asks for the reading without rules; the tests G6 take it away
+const PRESENT = { model: MODEL, effort: EFFORT, tryGuessing: true };
 // `asksOf`: that of the second reader. With it nothing is handed in for `doubtsOf`, so the program takes its own, which decides what counts.
 // `reader`: what the questions of the saved answers held for (`cardText`, `model`, `effort`), if not for the present ones
 export function good({ asksOf, reader = {}, marks = {}, cases: change = (list) => list, before = () => {}, after = () => {}, node = makeNode() } = {}) {
@@ -247,7 +248,7 @@ export function onDisk(x, change = () => {}) {
   for (const { file, fileSum, ...content } of x.answers) put(`closed/runs/${file}`, content);
   for (const { file, ...r } of x.readerAnswers) put(`closed/reader/${file ?? `${r.answers[0].name}-${r.call}-${r.ask.slice(0, 8)}.json`}`, r);
   const order = {
-    card: { path: join(root, "card.md"), sha256: cardSum, confirmed: { by: "Rita", source: `${join(root, "yes.md")}:1` } }, out: join(root, "out"), node: join(root, "node.mjs"), records: [], limitTokens: 400000, effort: EFFORT,
+    card: { path: join(root, "card.md"), sha256: cardSum, confirmed: { by: "Rita", source: `${join(root, "yes.md")}:1` } }, out: join(root, "out"), node: join(root, "node.mjs"), records: [], limitTokens: 400000, effort: EFFORT, ...(x.tryGuessing === undefined ? {} : { tryGuessing: x.tryGuessing }),
     models: { node: MODEL, writer: "model-a", reader: READER },
   };
   const closed = { folder: join(root, "closed"), word: "ab".repeat(16) };

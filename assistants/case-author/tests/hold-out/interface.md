@@ -1,6 +1,6 @@
 # Case Author, version 1: folders, files and forms
 
-**Draft 4, 2026-12-27**. Every form stands here and only here; the cards of the units name it. Changes go through the writer of this page. Points marked (G) are guesses. The same as in the Test Author: numbered lines, the fixed form in the card, `places.json` as a list of `{ id, kind, what }`, files that are never written over, exit code 2 for "could not run".
+**Draft 4, 2026-12-27, with one field of draft 13, 2026-12-30: `tryGuessing`**. Every form stands here and only here; the cards of the units name it. Changes go through the writer of this page. Points marked (G) are guesses. The same as in the Test Author: numbered lines, the fixed form in the card, `places.json` as a list of `{ id, kind, what }`, files that are never written over, exit code 2 for "could not run".
 
 ## Two folders
 
@@ -23,6 +23,7 @@ The closed folder must not lie inside `out`, nor `out` inside it. **Honestly:** 
 ```
 
 - `card`: see `tests/places/card.md`. `records`: real runs and failures, `[]` says "there are none" (origin of the cases is then "made"). `models.reader` is another model than `models.writer`. `effort`: how hard the node under test thinks; `medium` if left out.
+- **`tryGuessing`** (new in 1.2): `true` asks for the calls without the rules, see `reader/` in `tests/state/interface.md`. `false`, or no such field, does not ask for them. Any other value, also `null` or a text, is the error `order not as agreed: tryGuessing`.
 - **A field about the held-out part is an error:** `order not as agreed: heldOut`.
 
 ## `closed.json`, from the keeper
@@ -34,7 +35,7 @@ The closed folder must not lie inside `out`, nor `out` inside it. **Honestly:** 
 | File | Written by | Changes later |
 |---|---|---|
 | `cases.json` | `write`; the author, when a case is mended | yes |
-| `write/<number>.json` | `write`, one for each answer; this unit is not in version 1.1 | never |
+| `write/<number>.json` | `write`, one for each answer; this unit is not in version 1.2 | never |
 | `reader/*.json` | `second-reader`, one for each answer | never |
 | `draws/<number>.json` | `hold-out` | never; the highest number counts |
 | `notes/<number>.json` | the author, a reader by hand | never |

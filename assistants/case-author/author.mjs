@@ -12,7 +12,7 @@ const COMMANDS = { // words after the order, options with a value, options alone
 const EXIT = { GREEN: 0, RED: 1, 'NOT RUN YET': 2, 'NOT RUN COMPLETELY': 3 };
 const RUNNING = ['not read by hand', 'case red', 'too few right']; // these may stand against a set, and running still makes sense
 const GUESSING = ['not guessed yet', ...RUNNING]; // a closed list: any other kind keeps the calls without rules waiting
-const BY_HAND = 'write cases.json by hand, see instruction.md'; // version 1.1 has no unit `write` yet
+const BY_HAND = 'write cases.json by hand, see instruction.md'; // version 1.2 has no unit `write` yet
 const HIDDEN = 'closed: something is wrong in the closed part';
 const stop = why => { throw new Error(why); };
 
@@ -113,7 +113,7 @@ export async function main(args, { print = t => console.log(t), printError = t =
     given = readArgs(args);
     const { command, orderFile, words, options } = given, closed = options.closed;
     if (COMMANDS[command].closed || options.full) printError('closed: not for the line');
-    if (['next', 'give'].includes(command)) stop('not in version 1.1');
+    if (['next', 'give'].includes(command)) stop('not in version 1.2');
     const u = units ?? await load();
     if (!fs.existsSync(orderFile)) stop('missing: order.json');
     if (closed && !fs.existsSync(closed)) stop('missing: closed.json');
@@ -177,17 +177,17 @@ export async function main(args, { print = t => console.log(t), printError = t =
       const say = facts => { if (facts.calls) { asked = true; asks(facts).forEach(line => printError(line)); } };
       let got = await call('rules', say);
       const draw = got.answered === w.cases.length ? from('hold-out', () => u['hold-out'].draw({ closed, now })) : undefined;
-      const { against } = full(), untried = got.guessed < w.cases.length, open = against.filter(a => !GUESSING.includes(a.kind));
-      if (asked && !got.stopped && untried && open.length) printError(`not tried yet whether they can be guessed, first clear up: ${countKinds(open)}`);
+      const { against } = full(), untried = got.guessed < w.cases.length, wanted = order.tryGuessing && untried, open = against.filter(a => !GUESSING.includes(a.kind));
+      if (asked && !got.stopped && wanted && open.length) printError(`not tried yet whether they can be guessed, first clear up: ${countKinds(open)}`);
       if (!asked) {
-        if (untried && !open.length) got = await call('blind', say);
+        if (wanted && !open.length) got = await call('blind', say);
         else {
-          waiting = untried;
-          printError(untried ? `asks: nothing, every case is read; not tried yet whether they can be guessed, first clear up: ${countKinds(open)}` : 'asks: nothing, every case is read and tried');
+          waiting = wanted;
+          printError(`asks: nothing, every case is read${wanted ? `; not tried yet whether they can be guessed, first clear up: ${countKinds(open)}` : untried ? '; the order does not ask whether they can be guessed' : ' and tried'}`);
           for (const a of against) if (a.kind === 'file') printError(`file: ${a.what.replace(/^closed: /, '')}`);
         }
       }
-      out = { answered: got.answered, guessed: got.guessed, of: w.cases.length, doubts: got.doubts, notes: got.notes, stopped: got.stopped ?? null, ...(draw === undefined ? {} : { draw }) };
+      out = { answered: got.answered, guessed: order.tryGuessing || got.guessed ? got.guessed : null, of: w.cases.length, doubts: got.doubts, notes: got.notes, stopped: got.stopped ?? null, ...(draw === undefined ? {} : { draw }) };
       if (got.stopped) printError(`stopped: ${got.stopped}`); // not everything that was announced has been read
       code = got.stopped || waiting || full().against.some(a => a.kind === 'doubt open') ? 1 : 0; // a doubt settled by a note is no finding any more
     }

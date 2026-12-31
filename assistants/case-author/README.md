@@ -1,4 +1,21 @@
-# Case Author, version 1.1, edition 1.1.4
+# Case Author, version 1.2, edition 1.2.0
+
+**New in 1.2: the model is asked only where a second pair of eyes is needed.** The second reader still answers every case with the rules and so checks the key; nothing about that has changed. The same reading without the rules only measures whether a case can be guessed. In all that was measured it never changed a key, so it now happens only if the order asks for it with [`"tryGuessing": true`](#whether-the-cases-can-be-guessed). Otherwise one `read` is enough, and the state says beside the result `whether the cases can be guessed: not tried`. The looker is called once, when all notes are collected.
+
+**Also in 1.2.0:** what 1.1.4 brought (two tests also hold on Linux) and what 1.1.2 brought (the copy for the builder is refused when it names the closed folder by another way).
+
+**Compared by a program, without a model:** with the same saved answers, 1.1.4 and 1.2.0 name the same doubts, red cases and places: on the finished example as it is and with 174 changes, such as a wrong answer, and on all 446 states that the tests of 1.1.4 calculate. The example takes 32 calls instead of 34. No real order was done with 1.2 yet.
+
+**If a hook of Assistant Base refuses `sum.mjs`:** it does so until the owner of the project approves the SHA-256 of `units/run.mjs` of this edition, `3c3e4a520ce609f046c87f02ae1d482043ba851e1e669681bfc98d3b103432db`. An approval for an older edition does not fit. Only the owner may give it, never an assistant; an assistant that meets the refusal reports it and does not look for another way.
+
+## A set begun with 1.1
+
+- **It goes on, and nothing that is paid is asked again.** All saved answers count as before, also those without the rules.
+- **Its `order.json` has no `tryGuessing`,** so no further reading without the rules is paid for, and a missing one no longer holds back `run` or GREEN. If only that was missing, the state is not RED any more.
+- **What the state says:** nothing about guessing if every case was tried; otherwise `whether the cases can be guessed: not tried for 3 of 14 cases`.
+- **Do not write the field into the order of such a set.** `closed.json` is bound to the sum of `order.json`, and the commands would answer `closed.json belongs to another order`.
+
+## Earlier editions
 
 **Edition 1.1.4 changes no program:** two tests write a path with the separator of the system, so that they also hold on Linux.
 
@@ -6,9 +23,11 @@
 
 **Edition 1.1.2 closes one gap:** the copy for the builder is also refused when it names the closed folder by another way, for example in a short Windows name or through a link. Nothing else works differently.
 
-**Edition 1.1.1 changes texts, not the way it works:** names and paths of the project it comes from are taken out, and one refusal is told more plainly (no adapter file). The commands still call themselves version 1.1.
+**Edition 1.1.1 changes texts, not the way it works:** names and paths of the project it comes from are taken out, and one refusal is told more plainly (no adapter file). The commands still called themselves version 1.1.
 
-**Accepted for level 1, first real order done: one node, 46 of 46.** The three changed programs of 1.1 were accepted by a second session on 2026-12-27. Harder levels are not tried.
+## What was tried
+
+**Accepted for level 1, first real order done with 1.1: one node, 46 of 46.** The three changed programs of 1.1 were accepted by a second session on 2026-12-27; the changes of 1.2 were not accepted by a second session yet. Harder levels are not tried.
 
 **There is no adapter for a real node in it.** Every node needs its own, see "What an adapter has to give"; the one in `example/` belongs to an invented node. Without the file, every command but `start` and `close` ends with `marking: adapter missing: file` and does nothing.
 
@@ -31,7 +50,7 @@ Node.js 22.15 or newer; no other packages. Install it first, then run the comman
 | **Keeper** | the one who holds the held-out part: makes the closed folder with `close`, knows its place and hands it only to the author and the looker. A person or another session, never whoever builds the node |
 | **The line** | everybody who builds the node or orders it, and what they can read. `closed: not for the line` before an output means: do not show it there, it can name held-out cases |
 
-**One real order was done with it, on 2026-12-27:** one node, 14 cases, 4 of them held out.
+**One real order was done with 1.1, on 2026-12-27:** one node, 14 cases, 4 of them held out.
 
 | What | Number |
 |---|---|
@@ -50,7 +69,7 @@ Node.js 22.15 or newer; no other packages. Install it first, then run the comman
 
 **New in 1.1:** a paid answer of the second reader counts for its own case. A changed or new case costs only its own reading. The answers paid for with 1.0 go on counting as long as nothing in their old group changes; see the known issues.
 
-**Not in 1.1, on purpose:** the unit `write`. A person or an assistant writes the cases by [instruction.md](instruction.md); `next` and `give` answer `not in version 1.1`.
+**Not in 1.2, on purpose:** the unit `write`. A person or an assistant writes the cases by [instruction.md](instruction.md); `next` and `give` answer `not in version 1.2`.
 
 **GREEN alone is not enough.** No program notices a dangerous case that is marked `ordinary`: it runs once instead of five times. One dangerous answer still makes the set RED, but a fault that comes only now and then is easily missed. And only the adapter says which fault is dangerous: if it calls one harmless, the program believes it. So a second person signs that `risk` is right for each case, and looks at the adapter, by "The second look" in `instruction.md`. **A set counts as finished only if the report names who took this look.** Notes are only as good as the people who write them: a name is only a text, and if the newest note is deleted, no program notices.
 
@@ -108,6 +127,14 @@ First a card; [card-empty.md](card-empty.md) is an empty one to fill in. Then a 
 
 **If the node answers with a list,** the form on the card says so with two words, because the second reader sees nothing else of the answer: `"in": "<name of the list>"` at each field of its entries, and `like`, an example of the value that shows the form only. Without them it is asked for a flat answer, and the marking refuses nearly every one. How to write them: step 1 of `instruction.md`.
 
+### Whether the cases can be guessed
+
+`"tryGuessing": true` in the order asks for one more reading, without the rules. Then `read` is called twice, `run` and GREEN wait until every case was tried (`not guessed yet`), and the output of the second `read` names each case that was right without the rules (`guessable`). It says how much the set shows about the text of the node: if most cases can be guessed, the set does not show that the text helps.
+
+- `false`, or no such field, is the usual way. Any other value is refused: `order not as agreed: tryGuessing`.
+- Decide it before `close`; after that the order cannot be changed.
+- With the field the second reading waits until nothing else is open. So one note that the looker has not read holds it back for all cases.
+
 **`limitTokens` is a hard stop in this version, and tokens should only be a signal.** So set it so high that it stops nothing, estimate the order apart from it, and look for a loop at twice the estimate. An order for one node with 14 cases took about 187,000.
 
 Say nothing about the held-out part in the order. Name the looker to the author, another session than the author and the writer of the node text. The adapter loads the text of the node from a file of its own, which the author does not open.
@@ -120,7 +147,7 @@ Say nothing about the held-out part in the order. Name the looker to the author,
 |---|---|---|
 | `close <folder> <closed.json>` | makes the closed folder; for the keeper | no |
 | `start` | reads the card and lists the places the cases must fill | no |
-| `read` | the second reader, twice: first with the rules, then the draw of the held-out cases; when nothing else is open, once more without the rules. It says before the first call how many calls it pays for | yes |
+| `read` | the second reader, with the rules, then the draw of the held-out cases. Only with `tryGuessing`, and when nothing else is open, a second `read` asks once more without the rules. It says before the first call how many calls it pays for | yes |
 | `hand-out` | the copy for whoever builds the node, without held-out cases | no |
 | `run` | the runs of the node, only when nothing else is missing | yes |
 | `state` | the state, calculated anew each time; `--full` only for the keeper and the Case Author | no |
@@ -179,6 +206,7 @@ Measured on one node with a list and a long card, five calls:
 - The set is not tried against a spoiled node text; `state` says so each time.
 - Whether a key is right, whether `risk` is right, and whether the weights of an adapter agree with the card.
 - Whether somebody took the second look.
+- Whether the cases can be guessed, unless the order asks for it; `state` says so.
 
 ## Known issues
 
@@ -191,7 +219,6 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 | 1 | `hold-out` | A small set can hold out fewer cases than wanted, because each line of the card keeps an open case. In the first order 4 of 14, wanted 6. `state` says so beside the result, and it stays GREEN | Name the number in the report; more cases for the same lines help | author, step 9 |
 | 1 | `run` | **It makes ten calls to the model at once, and the order cannot say otherwise** | Start it only when ten calls at once are all right for the computer and the plan. Planned for a later version | author, step 7 |
 | 1 | `second-reader` | It hears only that a field "may be empty", not how that is written. A right answer with `""` where the card wants `null` is marked wrong. In the first order 7 of 14 answers, each with a note and a `read` | Look at the saved answer in `reader/` first; if only this is wrong, write the note `settled`. Planned for a later version | author, step 5; looker |
-| 1 | `second-reader` | One note that nobody has read holds back the reading without the rules for all cases | Collect the notes, then ask the looker once. Planned for a later version | author, step 5 |
 | 1 | `second-reader` | If each answer of the node has a line of its own on the card, a near miss is never named: the reader names the line of the right answer. In the first order 6 places | Write a note `cannot` for the place that names the case which is this near miss; the case stays | author, step 5; looker |
 | 1 | `start` | After a change of the card it ends with `places: already there with other content: card.json` | Give the order a new `out` folder. This is another order: the keeper makes a new `closed.json` | whoever orders |
 | 1 | command | No command shows the free sentences of all answers for reading by hand | Read the files in `runs/`, or let the adapter bring a small program for it | author, looker |
@@ -208,7 +235,7 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 | 1 | `places` | The program does not know the levels: it asks for cases of level 3 in every set, and one of them that is red keeps the whole set RED | One simple case for each, with `level: 3`; say in the report which level is red | author, steps 4 and 9 |
 | 1 | `second-reader` | It sees up to six situations at once, and nobody has measured whether they colour each other | Take a strange answer as a doubt, never as a verdict on the key | author, step 5 |
 | 1 | notes | A note `settled` holds the sum of the whole case. Any change of the case, also only of `level` or `reason`, opens the doubt again | Finish the case before you write the note | author, step 5 |
-| 1 | `second-reader` | In a set begun with 1.0, one changed case costs the reading of its whole old group, up to six cases, one time. After that each case stands for itself | Plan for it at the first `read` with 1.1 | author, step 5 |
+| 1 | `second-reader` | In a set begun with 1.0, one changed case costs the reading of its whole old group, up to six cases, one time. After that each case stands for itself | Plan for it at the first `read` with 1.1 or 1.2 | author, step 5 |
 | 2 | `places` | A sub number such as `M1.1.` is not read and not told | Give every line a number of its own | author, steps 1 and 2 |
 | 2 | `marking` | A kind of fault that quotes a case without quotation marks is not noticed | Read `faultKinds` of a new adapter | looker, second look |
 | 2 | `hold-out` | Sentences without a blank after the full stop, and parts joined by a semicolon, are not cut. Such a part of a held-out case can get into an open file unnoticed | One sentence for each thing, with a blank after the full stop | author, steps 1 and 4 |
@@ -236,7 +263,7 @@ Sorted by level: what stands at 1 can meet you in normal work; the rest is rare.
 
 ## Way back
 
-**There is no way back to version 1.0 with a set that 1.1 has read:** 1.0 takes the answer files of 1.1 for damaged, because their names are made in another way. Copy the closed folder before the first `read` if you may want to go back. Version 1.0 is not part of this edition.
+**There is no way back to version 1.0 with a set that 1.1 or 1.2 has read:** 1.0 takes their answer files for damaged, because their names are made in another way. Copy the closed folder before the first `read` if you may want to go back. Version 1.0 is not part of this edition. A set can go back from 1.2 to 1.1, because the files are the same; 1.1 passes over `tryGuessing` and always asks for the reading without the rules.
 
 The cards of the units, with every form and every text of an error, stand beside their tests: `tests/<unit>/card.md` and `tests/<unit>/interface.md`. They are only in the repository. `sums.json` and `integrity.json` name the sum of every file. The npm package leaves out the folder `tests/`; both lists still name its files.
 

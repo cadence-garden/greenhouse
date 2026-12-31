@@ -525,3 +525,15 @@ test("N4-3 a half file of an earlier stop lies among the draws: nobody reads it"
   w.cases([...TEN(), ...added(5)]);
   deepStrictEqual([w.draw().held, readdirSync(join(w.folder, "draws")).includes("002.json")], [6, true]);
 });
+// readOrder: the field that asks for the reading without rules (1.2)
+const withField = (value) => { const w = new World(); w.order(value === undefined ? {} : { tryGuessing: value }); return w; };
+test("I3-1 readOrder gives tryGuessing: true only for true, false for false and for no field", () => {
+  deepStrictEqual([true, false, undefined].map((value) => program.readOrder(withField(value).orderFile).tryGuessing), [true, false, false]);
+});
+test("I3-2 any other value is refused by name, and makeClosed writes nothing", () => {
+  const seen = ["true", "", 1, 0, null, [], {}].map((value) => {
+    const w = withField(value);
+    return [refusal(() => program.readOrder(w.orderFile)).text, refusal(() => making(w)).text, existsSync(join(w.root, "keeper/new.json")), existsSync(join(w.root, "new-secret"))];
+  });
+  deepStrictEqual(seen, Array(7).fill(["order not as agreed: tryGuessing", "order not as agreed: tryGuessing", false, false]));
+});

@@ -210,3 +210,42 @@ test("N1-2 state prints exactly the report for the line", inWorld({}, async (w) 
   await w.ready(program);
   deepStrictEqual((await w.with(program, "state")).json, w.report());
 }));
+
+// The order does not ask whether the cases can be guessed (1.2)
+const QUIET = "asks: nothing, every case is read; the order does not ask whether they can be guessed";
+for (const [name, tryGuessing] of [["no field", null], ["false", false]]) {
+  test(`N7-1 the order does not ask, ${name}: the first read is enough, next hand-out; a second one calls nobody, exit 0, and no number of guessed cases`, inWorld({ tryGuessing }, async (w) => {
+    await w.start(program);
+    const seen = [];
+    for (let i = 0; i < 2; i += 1) { const from = w.asked.length, { code, lines, next, json } = await w.with(program, "read"); seen.push([code, asks(lines)[0], w.reads(from), next, json?.guessed]); }
+    deepStrictEqual(seen, [[0, "asks: 3 calls with the rules for 3 of 3 cases", ORDER.map((id) => `rules ${id}`), ["next: hand-out"], null], [0, QUIET, [], ["next: hand-out"], null]]);
+  }));
+}
+test("N7-2 the whole way without the field: one read, hand-out, run, GREEN; the model was never called without the rules", inWorld({ tryGuessing: null }, async (w) => {
+  await w.start(program);
+  await w.with(program, "read");
+  await w.with(program, "hand-out");
+  const { code, json, next } = await w.with(program, "run");
+  deepStrictEqual([code, wordIn(json, "GREEN"), next, w.reads()], [0, true, ["next: nothing"], ORDER.map((id) => `rules ${id}`)]);
+}));
+test("N7-3 a doubt is open and the order does not ask: a finding, exit 1, mend by hand; nothing is said about guessing first", inWorld({ tryGuessing: null }, async (w) => {
+  w.choice = (c, isReader) => (isReader && c.id === LAST ? "wait" : "go");
+  await w.start(program);
+  const first = await w.with(program, "read"), before = w.asked.length, second = await w.with(program, "read");
+  deepStrictEqual([[first, second].map(({ code, next }) => [code, next]), asks(second.lines), w.asked.length - before, first.lines.some((text) => text.includes("guessed"))], [[[1, [BY_HAND]], [1, [BY_HAND]]], [QUIET], 0, false]);
+}));
+test("N7-4 a set begun with 1.1: the answers without rules that are paid for go on counting; nothing is asked again, and after a change only the reading with the rules", inWorld({ tryGuessing: null }, async (w) => {
+  await w.start(program);
+  for (const call of ["rules", "blind"]) w.saveAnswers(call, [OPEN, HELD, LAST]);
+  const files = w.shot(w.file("reader")), all = await w.with(program, "read"), asked = w.asked.length;
+  w.setCases(mended());
+  const { code, json, next } = await w.with(program, "read");
+  deepStrictEqual([all.code, asks(all.lines), all.json?.guessed, asked, code, w.reads(), json?.guessed, next, files.every(([name, sum]) => w.shot(w.file("reader")).some((one) => one[0] === name && one[1] === sum))],
+    [0, ["asks: nothing, every case is read and tried"], 3, 0, 0, [`rules ${LAST}`], 2, ["next: hand-out"], true]);
+}));
+test("V1-3 next and give: not in version 1.2, exit 2, nothing changed", inWorld({}, async (w) => {
+  await w.start(program);
+  const before = w.shot(), seen = [];
+  for (const args of [["next"], ["give", join(w.home, "answer.json")]]) { const { code, lines } = await w.with(program, ...args); seen.push([code, lines.includes("not in version 1.2")]); }
+  deepStrictEqual([seen, w.shot()], [[[2, true], [2, true]], before]);
+}));

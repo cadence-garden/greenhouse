@@ -1,6 +1,6 @@
 # Intention card: `hold-out`
 
-Case Author, version 1. **Draft 5, 2026-12-29** (new in 5: the place by another way, see "The place in the copy"). No AI node. Forms: `interface.md`. Points marked (G) are guesses.
+Case Author, version 1. **Draft 6, 2026-12-30** (new in 6: `readOrder` checks and gives `tryGuessing`. New in 5: the place by another way, see "The place in the copy"). No AI node. Forms: `interface.md`. Points marked (G) are guesses.
 
 | Field | Value |
 |---|---|
@@ -34,7 +34,7 @@ A case that disappears from `cases.json` is no longer held out and no longer cou
 
 ## Interface
 
-`import { chooseHeld, draw, useUp, handOut, makeClosed } from "<SUBJECT>"`; `<SUBJECT>` is `../../units/hold-out.mjs`. Ordinary functions, not `async`. `closed` is the path of `closed.json`; `now` is a function that gives UTC text with milliseconds.
+`import { chooseHeld, draw, useUp, handOut, makeClosed, readOrder } from "<SUBJECT>"`; `<SUBJECT>` is `../../units/hold-out.mjs`. Ordinary functions, not `async`. `closed` is the path of `closed.json`; `now` is a function that gives UTC text with milliseconds.
 
 | Call | Result |
 |---|---|
@@ -43,11 +43,12 @@ A case that disappears from `cases.json` is no longer held out and no longer cou
 | `useUp({ closed, caseId, why, by, now })` | the same numbers, after it |
 | `handOut({ closed, orderFile })` | `{ number: "001", folder, heldOut: "4 of 10", files: 7 }` |
 | `makeClosed({ orderFile, folder, file, word })` | writes `closed.json` as `file` and makes the closed folder. `word` may be left out: then it is random. It never replaces a file and refuses one inside `out`. Only for the keeper |
+| `readOrder(orderFile)` | `{ sum, card, cardSum, out, model, effort, tryGuessing }` for the other units. `tryGuessing` is always `true` or `false`; without the field in the order it is `false` |
 
 - `handOut` takes the card and `card.json`, `places.json` from the order and `out`. If the last copy already has exactly this content, it gives that one again.
 - `cases.mjs` in the copy is this one line: `import { readFileSync } from "node:fs"; export default JSON.parse(readFileSync(new URL("cases.json", import.meta.url), "utf8"));`
 
-**Errors, by their beginning:** `no closed file` · `closed file not as agreed: <field>` · `closed.json belongs to another order` · `the closed folder and out lie in each other` · `no cases` (no file, or an empty list) · `cases not as agreed: <what>` (without an id) · `no draw yet` (`useUp`, `handOut`) · `cases changed since the draw: draw again` (`handOut`, when the ids are not those of the last draw) · `pair torn: draw again` (`handOut`, when a pair mended since the last draw joins a held-out and an open case) · `not held out` (`useUp`) · `the copy shows a held-out case: <file>, <kind>` · `draw damaged: <number>` (every draw is looked at, not only the last one).
+**Errors, by their beginning:** `order not as agreed: tryGuessing` (the field is there and neither `true` nor `false`; `makeClosed` says it too and writes nothing) · `no closed file` · `closed file not as agreed: <field>` · `closed.json belongs to another order` · `the closed folder and out lie in each other` · `no cases` (no file, or an empty list) · `cases not as agreed: <what>` (without an id) · `no draw yet` (`useUp`, `handOut`) · `cases changed since the draw: draw again` (`handOut`, when the ids are not those of the last draw) · `pair torn: draw again` (`handOut`, when a pair mended since the last draw joins a held-out and an open case) · `not held out` (`useUp`) · `the copy shows a held-out case: <file>, <kind>` · `draw damaged: <number>` (every draw is looked at, not only the last one).
 
 **An error of the system** (a folder that is a file, a file that cannot be written) is never passed on as it is, because it names the closed folder. Its own text is free.
 

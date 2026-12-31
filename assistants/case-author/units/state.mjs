@@ -83,7 +83,7 @@ function read({ orderFile, closed }) {
       && each.every(e => plain(e) && text(e.case) && HEX.test(e.inputSum) && (e.answer === null || plain(e.answer))), `record damaged: ${name}`);
     return [{ ...a, file: name }];
   }, [], 'closed: '));
-  return { card, places, cases, draw, notes, answers, readerAnswers, unreadable, model: order.model, effort: order.effort, cardText, readerModel: given.models?.reader };
+  return { card, places, cases, draw, notes, answers, readerAnswers, unreadable, model: order.model, effort: order.effort, cardText, readerModel: given.models?.reader, tryGuessing: order.tryGuessing };
 }
 
 // The doubts from the saved answers. Which answer counts, only `countingOf` of the second reader says.
@@ -121,7 +121,7 @@ function verdictOf(c, marks) { // marks: run -> mark
   return marks.get(1) === 'right' ? 'green' : 'unfinished';
 }
 
-export function stateOf({ card, places, cases: given, draw, notes = [], answers = [], readerAnswers = [], unreadable = [], model, effort = 'medium', cardText = null, readerModel, node, statusOf = placeStatus, doubtsOf = savedDoubts }) {
+export function stateOf({ card, places, cases: given, draw, notes = [], answers = [], readerAnswers = [], unreadable = [], model, effort = 'medium', cardText = null, readerModel, tryGuessing = false, node, statusOf = placeStatus, doubtsOf = savedDoubts }) {
   const cases = given ?? [], all = places?.places ?? [], against = [], beside = [];
   const add = (kind, what, at = {}) => against.push({ kind, what, case: at.case ?? null, place: at.place ?? null });
   const byId = new Map(cases.map(c => [c.id, c]));
@@ -205,8 +205,9 @@ export function stateOf({ card, places, cases: given, draw, notes = [], answers 
     const names = (d.asks ?? []).every(sign => n?.reason.includes(sign));
     if (n?.sha256 !== caseSum(byId.get(d.case) ?? {}) || !agreed(n) || !names) add('doubt open', d.asks ? `not settled: ${d.kind}; the reason has to name every answer: ${d.asks.join(', ')}` : d.kind, { case: d.case });
   }
-  // Who does not say it leaves every case untried.
-  for (const id of found.unguessed ?? cases.map(c => c.id)) add('not guessed yet', 'not tried whether it can be guessed', { case: id });
+  // Who does not say it leaves every case untried. It stands against the set only if the order asks for it, otherwise beside it.
+  const untried = found.unguessed ?? cases.map(c => c.id);
+  if (tryGuessing) for (const id of untried) add('not guessed yet', 'not tried whether it can be guessed', { case: id });
 
   // A fault of the marking that is there without the held-out cases as well has nothing to do with them.
   const openFaults = cases.length ? node.problems(cases.filter(c => !isHeld(c))) : [];
@@ -244,6 +245,7 @@ export function stateOf({ card, places, cases: given, draw, notes = [], answers 
   }
   const held = cases.filter(isHeld).length, known = results.filter((r, i) => r.verdict === 'red' && cases[i].finding).length;
   beside.push('not tried against a spoiled node text', 'pairs and named bounds: not checked by a program', 'risk of the cases: not checked by a program, and this state does not know whether anybody signed; see the report');
+  if (!tryGuessing && untried.length) beside.push(`whether the cases can be guessed: not tried${untried.length < cases.length ? ` for ${untried.length} of ${cases.length} cases` : ''}`);
   if (node.ownCheck === false) beside.push('the unit under test has no check of its own');
   if (dangerousBefore) beside.push(`dangerous answers that do not count today: ${dangerousBefore}`);
   if (changed) beside.push(`cases with another situation after a run with this text: ${changed}`);

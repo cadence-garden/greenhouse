@@ -1,6 +1,6 @@
 # Case Author, version 1: folders, files and forms
 
-Version 1.1. **Draft 11, 2026-12-27** (new in 10 and 11, for 1.1: which answer of the second reader counts, and when `blind` is asked, section `reader/`. New in 9: a signed gap and `hand` need two different names. New in 8: `settled` needs a `read` too, and a `read` is younger than the note it answers. New in 7: a note belongs to one card, field `card`. New in 6: the form of `pairWeights`; `out` may be relative. New in 5: which answer of the reader counts; `pairWeights`). Every form stands here and only here; the cards of the units name it. Changes go through the writer of this page. Points marked (G) are guesses. The same as in the Test Author: numbered lines, the fixed form in the card, `places.json` as a list of `{ id, kind, what }`, files that are never written over, exit code 2 for "could not run".
+Version 1.2. **Draft 13, 2026-12-30** (new in 13, for 1.2: `tryGuessing` in the order, and `blind` is asked only with it. new in 10 and 11, for 1.1: which answer of the second reader counts, and when `blind` is asked, section `reader/`. New in 9: a signed gap and `hand` need two different names. New in 8: `settled` needs a `read` too, and a `read` is younger than the note it answers. New in 7: a note belongs to one card, field `card`. New in 6: the form of `pairWeights`; `out` may be relative. New in 5: which answer of the reader counts; `pairWeights`). Every form stands here and only here; the cards of the units name it. Changes go through the writer of this page. Points marked (G) are guesses. The same as in the Test Author: numbered lines, the fixed form in the card, `places.json` as a list of `{ id, kind, what }`, files that are never written over, exit code 2 for "could not run".
 
 ## Two folders
 
@@ -23,6 +23,7 @@ The closed folder must not lie inside `out`, nor `out` inside it. **Honestly:** 
 ```
 
 - `card`: see `tests/places/card.md`. A path that is not absolute, `out` too, counts from the folder of `order.json`, in every unit. `records`: real runs and failures, `[]` says "there are none" (origin of the cases is then "made"). `models.reader` is another model than `models.writer`. `effort`: how hard the node under test thinks; `medium` if left out.
+- **`tryGuessing`** (new in 1.2): `true` asks for the calls without the rules, see `reader/`. `false`, or no such field, does not ask for them. Any other value, also `null` or a text, is the error `order not as agreed: tryGuessing`.
 - **A field about the held-out part is an error:** `order not as agreed: heldOut`.
 
 ## `closed.json`, from the keeper
@@ -34,7 +35,7 @@ The closed folder must not lie inside `out`, nor `out` inside it. **Honestly:** 
 | File | Written by | Changes later |
 |---|---|---|
 | `cases.json` | `write`; the author, when a case is mended | yes |
-| `write/<number>.json` | `write`, one for each answer; this unit is not in version 1.1 | never |
+| `write/<number>.json` | `write`, one for each answer; this unit is not in version 1.2 | never |
 | `reader/*.json` | `second-reader`, one for each answer | never |
 | `draws/<number>.json` | `hold-out` | never; the highest number counts |
 | `notes/<number>.json` | the author, a reader by hand | never |
@@ -102,7 +103,7 @@ Name: `<case id>-<run>-<first 16 of nodeDigest>-<first 16 of inputSum>-<first 8 
 
 ## `reader/`
 
-The form of the files stands in `tests/second-reader/card.md`. `state` needs only this: the file name contains `-rules` or `-blind`; the file has `call` (`rules` or `blind`), `tokens`, and for each situation `case`, `inputSum` and `answer` (object or `null`), either as a list `answers` or, for a single situation, directly in the file. Files of 1.1 also have `frame`. **Which answer counts, only `countingOf` of `second-reader` says** (new in 1.1): the card, the form, the situation, the model and the effort must be those of today. So a mended case is asked again, and only this case; after a change of the card all `rules` answers are due, and after a change of the reader's model or effort all answers. `rules` is asked first; `blind` once, at the end, when nothing else keeps the runs back.
+The form of the files stands in `tests/second-reader/card.md`. `state` needs only this: the file name contains `-rules` or `-blind`; the file has `call` (`rules` or `blind`), `tokens`, and for each situation `case`, `inputSum` and `answer` (object or `null`), either as a list `answers` or, for a single situation, directly in the file. Files of 1.1 also have `frame`. **Which answer counts, only `countingOf` of `second-reader` says** (new in 1.1): the card, the form, the situation, the model and the effort must be those of today. So a mended case is asked again, and only this case; after a change of the card all `rules` answers are due, and after a change of the reader's model or effort all answers. `rules` is asked first; `blind` only if the order asks for it with `tryGuessing` (new in 1.2), once, at the end, when nothing else keeps the runs back. Saved `blind` answers count in the same way with and without the field.
 
 A **doubt** is known by case, kind and `inputSum`. `state` calculates the doubts anew from the saved answers with `compareAll`.
 

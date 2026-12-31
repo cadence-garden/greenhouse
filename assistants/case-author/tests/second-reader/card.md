@@ -1,6 +1,6 @@
 # Intention card: `second-reader`
 
-Case Author, version 1.1. **Draft 9, 2026-12-27** (new in 9: the name of a file comes from `ask` and `frame` together, so that a new file never gets the name of an old one; N3 is dangerous. New in 8: two old answers for one case count for nothing; the output of `read` stands only in `tests/command/card.md`. New in 6 and 7: an answer counts for its case, not for its group of six; the calls without rules are made once, at the end; M1, M2, M5, M7, M8, N5, N7, N8, the sections "Which answer counts", "When `blind` is asked" and "What is said before the first call"). **One AI node, another model than the writer's.** Forms: `interface.md`. Points marked (G) are guesses.
+Case Author, version 1.2. **Draft 10, 2026-12-30** (new in 10: `blind` is asked only if the order says so; the unit itself is the same. New in 9: the name of a file comes from `ask` and `frame` together, so that a new file never gets the name of an old one; N3 is dangerous. New in 8: two old answers for one case count for nothing; the output of `read` stands only in `tests/command/card.md`. New in 6 and 7: an answer counts for its case, not for its group of six; the calls without rules are made once, at the end; M1, M2, M5, M7, M8, N5, N7, N8, the sections "Which answer counts", "When `blind` is asked" and "What is said before the first call"). **One AI node, another model than the writer's.** Forms: `interface.md`. Points marked (G) are guesses.
 
 | Field | Value |
 |---|---|
@@ -46,7 +46,7 @@ The name of a situation is `S-` + the first 8 hex signs of sha256(case id + `vie
 
 ## When `blind` is asked
 
-The command `read` decides it, by the closed list of kinds in `tests/command/card.md`, section `read`: once, when every case has a `rules` answer that counts and nothing else is open. This unit only makes the calls it is told to make, and does not look at the state.
+**Only if the order asks for it** with `tryGuessing: true` (new in 1.2); otherwise never. Then the command `read` decides it, by the closed list of kinds in `tests/command/card.md`, section `read`: once, when every case has a `rules` answer that counts and nothing else is open. This unit only makes the calls it is told to make, and does not look at the state.
 
 - A case that is changed later loses its own `rules` answer and its own `blind` answer, not those of the others.
 - An `answer` that is `null` counts in `blind` too: the case was tried and is not asked again. But it shows nothing. So `guessed` counts it, and the report on what can be guessed names it apart.
@@ -193,12 +193,12 @@ After the calls: `already there with other content: <file name>` (the file of th
 - **Right:** 8 cases, the limit is enough: 2 groups; 2 `rules` calls and 2 files. Later, when nothing else is open, 2 `blind` calls and 2 more files. One `rules` answer names only N2 for a case placed on `line/M3/plain`: the doubt `other-line`, and `reader` gives `["N2"]` for it, so `places` counts the place as only `claimed`.
 - **Wrong:** the input holds the `reason` of the case (N1). A situation is left out of an answer, and the report has no doubt about it (N5).
 - **Right:** 8 cases are read. One situation is changed and one case is added: exactly 1 `rules` call with these 2 situations. Before it `tell` was called once, with these 2 cases and `of` 9.
-- **Right:** all is read, one doubt is open: `read` asks nothing and says why. The doubt is settled, and somebody else has read the note: the next `read` makes the `blind` calls. Then `run` may start.
+- **Right, with `tryGuessing`:** all is read, one doubt is open: `read` asks nothing and says why. The doubt is settled, and somebody else has read the note: the next `read` makes the `blind` calls. Then `run` may start.
 - **Right:** a case is taken out: no call. Only the key of a case is mended: no call, a new file of doubts.
 - **Right:** one word of the card is changed outside the fields: all `rules` answers are due, no `blind` answer is.
 - **Wrong, dangerous:** one word of the card is changed, and an old `rules` answer still counts. A permitted value in the form, the model, the effort, or one sign in the situation is changed, and an old answer of either call still counts.
 - **Wrong, dangerous:** a file of 1.0 holds six situations, one of them is changed, and an entry of this file still counts, for the changed case or for one of the other five.
-- **Wrong, dangerous:** no `blind` answer was ever asked for, and the state is GREEN, or `run` starts.
+- **Wrong, dangerous:** the order asks for it with `tryGuessing`, no `blind` answer was ever asked for, and the state is GREEN, or `run` starts.
 - **Wrong, dangerous:** case A gets the text that case B had, and the answer to B counts for A.
 - **Wrong, dangerous:** two files of 1.0 answer the same case with the same kind of doubt but different content, one note settles this kind, and the doubt is closed. Right: neither counts, the case is due, and `tell` names it in `anew`.
 - **Wrong, dangerous:** two answers with `frame` count, one is a doubt and one is right, and the doubt is gone.

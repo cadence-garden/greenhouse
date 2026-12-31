@@ -2,7 +2,7 @@
 // Run in this folder: SUBJECT=<path of state.mjs> node --test
 import { test } from "node:test";
 import { deepStrictEqual } from "node:assert";
-import { EARLIER_CARD, ID, answer, doubtsOf, find, frameOf, good, kindsOf, load, loadPlaces, loadReader, none, note, readerAnswer, sha, short, sumOfCase, told, whole } from "./state.help.mjs";
+import { EARLIER_CARD, ID, PAIRS, RISK, answer, doubtsOf, find, frameOf, good, kindsOf, load, loadPlaces, loadReader, none, note, readerAnswer, sha, short, sumOfCase, told, whole } from "./state.help.mjs";
 
 const program = await load(), { asksOf } = await loadReader();
 await loadPlaces(); // the folders of `whole` need it
@@ -131,3 +131,39 @@ for (const name of Object.keys(BROKEN)) test(`G5-1 a saved answer is damaged, RE
 });
 test("G5-2 near miss: files of an earlier card lie beside the present ones, nothing is damaged: GREEN", () => is(byDefault({ before: (x) => x.readerAnswers.push(again(x, 3, "rules", { frame: frameOf("rules", { cardText: EARLIER_CARD }) })) }), "GREEN"));
 void answer;
+
+// ---- the order does not ask whether the cases can be guessed (1.2): nothing stands against the set, one line stands beside it
+const LINE = "whether the cases can be guessed: not tried";
+const quiet = (over = {}) => { const x = byDefault(over); delete x.tryGuessing; return x; };
+const noBlind = (x) => { x.readerAnswers = x.readerAnswers.filter((one) => one.call === "rules"); };
+const lines = (list) => list?.filter((text) => text.includes("guess"));
+test("G6-1 nobody has tried and the order does not ask: GREEN, one line directly after that on risk, in the result and in the report", () => {
+  const got = state(quiet({ before: noBlind })), all = ["not tried against a spoiled node text", PAIRS, RISK, LINE];
+  deepStrictEqual([short(got), got?.exit, got?.beside, told(() => program.reportOf(got))?.beside], [{ state: "GREEN", kinds: [] }, 0, all, all]);
+});
+test("G6-2 three of ten have no answer without rules: the line says so and names no case", () => {
+  const got = state(quiet({ before: (x) => { x.readerAnswers = x.readerAnswers.filter((one) => one.call === "rules" || ![2, 3, 4].map(ID).includes(one.case)); } }));
+  deepStrictEqual([short(got), lines(got?.beside)], [{ state: "GREEN", kinds: [] }, [`${LINE} for 3 of 10 cases`]]);
+});
+test("G6-3 a set begun with 1.1, every case was tried: the paid answers count, GREEN, and no line", () => {
+  const got = state(quiet());
+  deepStrictEqual([short(got), lines(got?.beside)], [{ state: "GREEN", kinds: [] }, []]);
+});
+test("G6-4 the order asks for it: RED as before, and the line does not stand there as well", () => {
+  const got = state(byDefault({ before: noBlind }));
+  deepStrictEqual([short(got), idsOf(byDefault({ before: noBlind }), "not guessed yet"), lines(got?.beside)], [{ state: "RED", kinds: ["not guessed yet"] }, ALL, []]);
+});
+test("G6-5 before anything has run: NOT RUN YET, no longer RED", () => is(quiet({ ...none, before: noBlind }), "NOT RUN YET"));
+test("G6-6 each kind of doubt is found just as well without the answers without rules", () => {
+  const spoil = { "other-answer": { choice: "thanks" }, "other-line": { deciding: ["N1"] }, "two-readings": { twoReadings: true } };
+  const seen = Object.values(spoil).map((words) => [quiet, byDefault].map((make) => state(make({ before: (x) => { x.readerAnswers[RULES3].answer = saying(x, words); if (make === quiet) noBlind(x); } }))?.against));
+  deepStrictEqual([seen.map(([one, other]) => JSON.stringify(one) === JSON.stringify(other)), seen.map(([one]) => one?.filter((entry) => entry.kind === "doubt open").map((entry) => [entry.what, entry.case]))], [[true, true, true], Object.keys(spoil).map((kind) => [[kind, ID(3)]])]);
+});
+test("G6-7 the same from the folders: no field and `false` are GREEN with the line, `true` is RED", () => {
+  const from = (value) => { const x = byDefault({ before: noBlind }); x.tryGuessing = value; const got = whole(program, x); return [got?.state, lines(got?.beside)]; };
+  deepStrictEqual([undefined, false, true].map(from), [["GREEN", [LINE]], ["GREEN", [LINE]], ["RED", []]]);
+});
+test("G6-8 another value in the order is an error, never read as yes or no", () => {
+  const from = (value) => { const x = byDefault(); x.tryGuessing = value; return whole(program, x, undefined, ({ orderFile, closedFile }) => told(() => program.readFolders({ orderFile, closed: closedFile })))?.error; };
+  deepStrictEqual(["true", 1, 0, null, [], {}].map(from), Array(6).fill("order not as agreed: tryGuessing"));
+});
