@@ -6,7 +6,7 @@
 
 **Compared by a program, without a model:** with the same saved answers, 1.1.4 and 1.2.0 name the same doubts, red cases and places: on the finished example as it is and with 174 changes, such as a wrong answer, and on all 446 states that the tests of 1.1.4 calculate. The example takes 32 calls instead of 34. No real order was done with 1.2 yet.
 
-**If a hook of Assistant Base refuses `sum.mjs`:** it does so until the owner of the project approves the SHA-256 of `units/run.mjs` of this edition, `3c3e4a520ce609f046c87f02ae1d482043ba851e1e669681bfc98d3b103432db`. An approval for an older edition does not fit. Only the owner may give it, never an assistant; an assistant that meets the refusal reports it and does not look for another way.
+**If a hook of Assistant Base refuses `sum.mjs`:** it does so until the owner of the project approves the SHA-256 of `units/run.mjs`, `3c3e4a520ce609f046c87f02ae1d482043ba851e1e669681bfc98d3b103432db`. An approval holds for exactly this sum and until its end date. The file is the same as in 1.1.3 and 1.1.4, so an approval given for one of them still fits; one for a file with another sum does not. Only the owner may give it, never an assistant; an assistant that meets the refusal reports it and does not look for another way.
 
 ## A set begun with 1.1
 

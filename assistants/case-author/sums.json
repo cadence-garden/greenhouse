@@ -1,11 +1,11 @@
 {
   "name": "case-author",
   "version": "1.2.0",
-  "sealed_at": "2026-12-30",
+  "sealed_at": "2026-12-31",
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "bd5a0de39ec170031ea91e9c2cce4d381f4fb16c36d536224080ed72bec939c9",
-    "README.md": "ca2a538bf216cf1476819158a111d0c2213faf5ef9f88fa1c2fdb1bc59ef5b92",
+    "README.md": "1bf74d89df71e02ec6bc8e1c91ddd51a5bf88c2e9b6e29c49b77a4cfc18b8c76",
     "author.mjs": "452bc6fccec12eb8d7569b363e53a3b2d1429a54a7247fdab8105de94a8783ab",
     "bin/case-author.mjs": "6787a0d0be6a81bd7c590b6318cc113ca0506543ebcc5c01cefa8c161360c591",
     "bin/sum.mjs": "5c4d98b1c93e1df256354b8b9bb0126a8f159eae075f5a8983455c2decf117b4",
@@ -18,7 +18,7 @@
     "example/confirmed.md": "a97e30a9459be7669226108ec1ed39922f41a3d467546203d1022454593fb307",
     "example/form.txt": "4910d8183dea2bd69d1b930708cafc405b143352dde5295dadafb2f5747fb6b3",
     "example/order.json": "770d8ee07e421f6c154f22f6df1f865968037a703cd847919374fb37f21c3468",
-    "instruction.md": "bca64d2ea5c2a8b16281073a6000dae32d9f7e3e10102ef48fedfc549d5876e7",
+    "instruction.md": "06459b29178efbb2ddcb0b08ed6b8a5f415a9ffc153b557d5d473b18fac71d6c",
     "knowledge/about.md": "048ff8d8d718158a4722a6cbea1c464943a9bcbebeb09d45457af15b903e8fe2",
     "knowledge/case-author.md": "a1c208a1f5575303bd10d7c659b0e904326f118dac408f0470bbab536a6662ec",
     "knowledge/common.md": "16d9ed269aca003994deab708390f0aa8389ac32c0fd0620872c6a2ca6bc4903",
@@ -106,5 +106,5 @@
     "units/second-reader.mjs": "850aa85067fe629edb0f1d112b3a516334588734b65703b36b5ec86af79b934c",
     "units/state.mjs": "4b64b52d6210cad96f1157a116021f63bd411fa52ec3f0cbc4de0f2b830d87bd"
   },
-  "total": "27f6d0d8fedae3593923a7999b8323fee24199f16b013680a737c88f0af38b4e"
+  "total": "c0a28f4d47e6a164c498f2bcd521bdb3b4aa5a39ef2cd086e7ce13874f4be0c4"
 }
