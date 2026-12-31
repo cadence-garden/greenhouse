@@ -1,6 +1,6 @@
-# Tests for the one command `author.mjs`, version 1.1, level 1
+# Tests for the one command `author.mjs`, version 1.2, level 1
 
-29 cases of normal work, from `card.md` (draft 6) and `interface.md` (draft 12). Run in this folder: `SUBJECT=<path of author.mjs> node --test steps.test.mjs`. The tests hand in the units, `ask` and `now`; no model is called.
+38 cases of normal work, from `card.md` (draft 7) and `interface.md` (draft 13). Run in this folder: `SUBJECT=<path of author.mjs> node --test`. The tests of `steps.test.mjs` hand in the units, `ask` and `now`, those of `example.test.mjs` only `ask`; no model is called.
 
 | What | Cases |
 |---|---|
@@ -10,8 +10,9 @@
 | Always: nothing is overwritten, nothing is lost | M2-1, M2-3, M2-6, T1-2, M2-15 |
 | Always: nothing is paid without the right to it | M1-4, M2-16, X1-2, M8-4 |
 | Always: never GREEN when it is not, and nothing of the closed part goes to the line | X1-3, N2-1, N6-1, N6-2, N1-1, N1-2 |
+| New in 1.2: the order does not ask whether the cases can be guessed | N7-1 (twice), N7-2, N7-3, N7-4, V1-3; in `example.test.mjs`, with the real units and the set of `example/`: N7-5, M8-5, N7-6 |
 
-- `world.help.mjs` holds the small world: a real folder and simple units. One call of the reader holds one situation there. `ready` reads twice, first with the rules, then without.
+- `world.help.mjs` holds the small world: a real folder and simple units. Its order has `tryGuessing: true` unless a test says otherwise, so the 29 cases of 1.1 hold unchanged for the order that asks. One call of the reader holds one situation there. `ready` reads twice, first with the rules, then without.
 - The other cases of 1.0 are not in this folder. Those that 1.1 does not change are still valid; they belong to 1.0 and are not part of this edition.
 - `questions.md`: what the card leaves open, and what comes at a later level.
 

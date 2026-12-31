@@ -35,8 +35,9 @@ const askOf = (call, some, cardText, model, effort) => sha([systemOf(call, cardT
 const frameOf = (call, cardText, model, effort) => sha([systemOf(call, cardText), model, effort, "input 1"].join("\n"));
 const PLACES = [["line/M1/plain", "line"], ["line/N1/plain", "line"], ["line/M2/plain", "line"]];
 
+// tryGuessing: what the order says about the reading without rules; null: the order has no such field.
 export class World {
-  constructor({ hand = false, gaps = [], limitTokens = 400000, effort = "medium", cases = CASES(), relative = false } = {}) {
+  constructor({ hand = false, gaps = [], limitTokens = 400000, effort = "medium", cases = CASES(), relative = false, tryGuessing = true } = {}) {
     this.home = mkdtempSync(join(tmpdir(), "command-"));
     this.out = join(this.home, "out");
     this.closed = join(this.home, FOLDER);
@@ -47,7 +48,7 @@ export class World {
     this.card = "M1. go. N1. never stop. M2. ring.\n";
     writeFileSync(join(this.home, "card.md"), this.card);
     writeFileSync(join(this.home, "node.mjs"), "");
-    this.order = { card: { path: join(this.home, "card.md"), sha256: sha(this.card), confirmed: { by: "Anna", source: "card.md:1" } }, out: this.out, node: join(this.home, "node.mjs"), records: [], limitTokens, effort, models: { node: "claude-opus-5-6", writer: "claude-opus-5-6", reader: "claude-sonnet-5-6" } };
+    this.order = { card: { path: join(this.home, "card.md"), sha256: sha(this.card), confirmed: { by: "Anna", source: "card.md:1" } }, out: this.out, node: join(this.home, "node.mjs"), records: [], limitTokens, effort, ...(tryGuessing === null ? {} : { tryGuessing }), models: { node: "claude-opus-5-6", writer: "claude-opus-5-6", reader: "claude-sonnet-5-6" } };
     write(this.orderFile, relative ? { ...this.order, card: { ...this.order.card, path: "card.md" }, out: "out", node: "./node.mjs" } : this.order);
     write(this.closedFile, { order: sha(readFileSync(this.orderFile)), folder: this.closed, word: "0123456789abcdef0123456789abcdef" });
     if (cases) this.setCases(cases);
@@ -217,7 +218,7 @@ function unitsOf(w) {
   const newDraw = (folder, draw) => { const number = list(join(folder, "draws")).length + 1; write(join(folder, "draws", `${three(number)}.json`), { number, ...draw }); return numbers(draw); };
   const holdOut = {
     readClosed: (closed) => { const content = read(closed); return { ...content, folder: resolve(dirname(closed), content.folder) }; },
-    readOrder: (orderFile) => { const order = orderOf(orderFile); return { sum: sha(readFileSync(orderFile)), card: order.card.path, cardSum: order.card.sha256, out: order.out, model: order.models.node, effort: order.effort ?? "medium" }; },
+    readOrder: (orderFile) => { const order = orderOf(orderFile); return { sum: sha(readFileSync(orderFile)), card: order.card.path, cardSum: order.card.sha256, out: order.out, model: order.models.node, effort: order.effort ?? "medium", tryGuessing: order.tryGuessing === true }; },
     chooseHeld: ({ cases }) => ({ held: cases.map((c) => c.id).filter((id) => id === HELD), wanted: 1, owed: 0, uncovered: [] }),
     draw: ({ closed, now }) => {
       enter("hold-out.draw", {});
@@ -300,9 +301,9 @@ function unitsOf(w) {
       enter("state.readFolders", {});
       const order = orderOf(orderFile), folder = folderOf(closed), unreadable = [];
       const safely = (name, make, other) => { try { return make(); } catch { unreadable.push(name); return other; } };
-      return { card: safely("card.json", () => read(join(order.out, "card.json")), null), places: safely("places.json", () => read(join(order.out, "places.json")), null), cases: safely(`closed: cases.json with ${HELD} is damaged`, () => casesIn(folder), []), draw: lastDraw(folder), notes: filesIn(folder, "notes").map(({ file: _file, fileSum: _sum, ...note }) => note), answers: filesIn(folder, "runs"), readerAnswers: list(join(folder, "reader")).flatMap((name) => { const one = safely(`closed: reader/${name} is damaged`, () => ({ file: name, ...read(join(folder, "reader", name)) }), null); return one ? [one] : []; }), cardText: readFileSync(order.card.path, "utf8"), readerModel: order.models.reader, unreadable, model: order.models.node, effort: order.effort ?? "medium" };
+      return { card: safely("card.json", () => read(join(order.out, "card.json")), null), places: safely("places.json", () => read(join(order.out, "places.json")), null), cases: safely(`closed: cases.json with ${HELD} is damaged`, () => casesIn(folder), []), draw: lastDraw(folder), notes: filesIn(folder, "notes").map(({ file: _file, fileSum: _sum, ...note }) => note), answers: filesIn(folder, "runs"), readerAnswers: list(join(folder, "reader")).flatMap((name) => { const one = safely(`closed: reader/${name} is damaged`, () => ({ file: name, ...read(join(folder, "reader", name)) }), null); return one ? [one] : []; }), cardText: readFileSync(order.card.path, "utf8"), readerModel: order.models.reader, unreadable, model: order.models.node, effort: order.effort ?? "medium", tryGuessing: order.tryGuessing === true };
     },
-    stateOf: ({ card, places: file, cases, draw, notes, answers, readerAnswers, cardText, readerModel, unreadable, model, effort }) => {
+    stateOf: ({ card, places: file, cases, draw, notes, answers, readerAnswers, cardText, readerModel, unreadable, model, effort, tryGuessing }) => {
       enter("state.stateOf", {});
       const against = [], beside = ["not tried against a spoiled node text"];
       const add = (kind, what, about = {}) => against.push({ kind, what, case: null, place: null, ...about });
@@ -338,7 +339,7 @@ function unitsOf(w) {
         if (!rules) { add("doubt open", `not read: ${c.id}`, { case: c.id }); continue; }
         for (const doubt of compare(c, rules.answer, null, node.markOf).doubts) if (!isSettled(`${c.id}/${doubt.kind}`, sha(JSON.stringify(c)))) add("doubt open", `${doubt.kind}: ${c.id}`, { case: c.id });
       }
-      for (const c of cases) if (!answersOf(c)[1]) add("not guessed yet", "not tried whether it can be guessed", { case: c.id });
+      if (tryGuessing) for (const c of cases) if (!answersOf(c)[1]) add("not guessed yet", "not tried whether it can be guessed", { case: c.id });
       if (!draw || JSON.stringify(draw.cases) !== JSON.stringify(cases.map((c) => c.id))) add("not drawn", "no draw for these cases");
       else if (draw.owed) add("held-out place empty", "a used-up case has no replacement");
       const rows = cases.map((c) => {

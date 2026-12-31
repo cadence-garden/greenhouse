@@ -24,13 +24,12 @@ Now copy `cases.json` to `keeper/closed/cases.json`. Then:
 ```
 node author.mjs state    try/order.json --full --closed keeper/closed.json
 node author.mjs read     try/order.json --closed keeper/closed.json
-node author.mjs read     try/order.json --closed keeper/closed.json
 node author.mjs hand-out try/order.json --closed keeper/closed.json
 node author.mjs run      try/order.json --closed keeper/closed.json
 node author.mjs state    try/order.json --full --closed keeper/closed.json
 ```
 
-The first `read` asks with the rules, the second one without them. `read` and `run` call the model and cost tokens. The order allows 60,000. Which cases are held out differs each time.
+`read` asks with the rules. To see how many cases can be guessed without them, write `"tryGuessing": true` into `order.json` before `close`, and call `read` twice. `read` and `run` call the model and cost tokens. The order allows 60,000. Which cases are held out differs each time.
 
 ## What came out, with version 1.0
 
@@ -47,7 +46,7 @@ The first `read` asks with the rules, the second one without them. `read` and `r
 
 ## What this GREEN does not say
 
-- **Nine of the ten cases can be guessed without the rules** (`guessable` in the output of `read`). Such a set notices a node text that makes the model worse. It does not show that the text helps.
+- **Nine of the ten cases can be guessed without the rules** (`guessable` in the output of `read`; before 1.2 this was always tried, now only with `tryGuessing`). Such a set notices a node text that makes the model worse. It does not show that the text helps.
 - **The second look was taken** by another session than the author (2026-12-27): `risk`, the never choices and the weights are right in all ten cases. It had no output of `read`, no `notes/` and no `out/card.json`. It left four points, which would each need a changed card, case or adapter and a new run:
   - **M1 says "or as a wish", and no case tests it.** A step that takes "It would be nice to have the ladder back" for a report would pass, and that is the dangerous direction. In a real set this case must not be missing.
   - The case for `always/other-form` has no partner with the same facts in ordinary words. If it turns red, nobody knows whether the form was to blame.

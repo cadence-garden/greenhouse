@@ -136,8 +136,9 @@ export function readOrder(orderFile) {
   must(!Object.keys(order).some(key => /^held.?out$/i.test(key)), 'order not as agreed: heldOut');
   must(plain(order.card) && text(order.card.path), 'order not as agreed: card');
   must(text(order.out), 'order not as agreed: out');
+  must([undefined, true, false].includes(order.tryGuessing), 'order not as agreed: tryGuessing');
   const base = path.dirname(path.resolve(orderFile));
-  return { sum: sha256(raw), card: path.resolve(base, order.card.path), cardSum: order.card.sha256, out: real(path.resolve(base, order.out)), model: order.models?.node, effort: order.effort ?? 'medium' };
+  return { sum: sha256(raw), card: path.resolve(base, order.card.path), cardSum: order.card.sha256, out: real(path.resolve(base, order.out)), model: order.models?.node, effort: order.effort ?? 'medium', tryGuessing: order.tryGuessing === true };
 }
 export const apart = (folder, out) => must(!inside(folder, out) && !inside(out, folder), 'the closed folder and out lie in each other');
 
