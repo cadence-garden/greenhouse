@@ -14,6 +14,7 @@ export const SETS = {
   "test-author/proof": "author.mjs",
   "test-author/version-1-1": null,
   "test-author/version-1-2": null,
+  "test-author/version-1-3": null,
   "case-author/places": "units/places.mjs",
   "case-author/marking": "units/marking.mjs",
   "case-author/hold-out": "units/hold-out.mjs",

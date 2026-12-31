@@ -1,5 +1,5 @@
 // Makes the common cases, the list for reading and the questions from describe.mjs, and checks every line of the card.
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,8 +17,11 @@ const SITUATION = ["start", "run", "right", "accepted", "look", "refused", "end"
 export const load = (file) => import(pathToFileURL(resolve(file)));
 export const sums = (folder) => Object.fromEntries(testFiles(folder).map((name) => [name, createHash("sha256").update(readFileSync(join(folder, name))).digest("hex")]));
 
+// JSON knows no endless number and writes null for it. Here it stands as itself, without quotation marks, so that nobody takes it for a text or for nothing.
+const MARK = randomUUID();
+export const show = (value) => JSON.stringify(value, (_key, one) => (typeof one === "number" && !Number.isFinite(one) ? `${MARK}${one}` : one))?.replaceAll(new RegExp(`"${MARK}(-?Infinity|NaN)"`, "g"), "$1");
 const short = (value, longest = 60) => {
-  const text = JSON.stringify(value) ?? "absent";
+  const text = show(value) ?? "absent";
   return (text.length > longest ? `${text.slice(0, longest - 20)}... (${text.length} signs)` : text).replaceAll("|", "\\|");
 };
 const cell = (text) => String(text).replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -107,7 +110,7 @@ const ownExpect = (expect) => (typeof expect === "string" ? expect : [
 ].join("; "));
 
 // Expected values that are functions: they can take the right answer from the program itself.
-const functionsIn = (own) => own.flatMap(([id, , , , expect]) => Object.entries(expect?.is ?? {}).filter(([, value]) => typeof value === "function").map(([path, value]) => [id, path || "answer", value.toString()]));
+export const functionsIn = (own) => own.flatMap(([id, , , , expect]) => Object.entries(expect?.is ?? {}).filter(([, value]) => typeof value === "function").map(([path, value]) => [id, path || "answer", value.toString()]));
 
 function listFor({ title, lines, own = [], situations }, cases, left, extra) {
   const rows = new Map();

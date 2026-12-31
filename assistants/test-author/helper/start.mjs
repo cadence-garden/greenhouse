@@ -8,13 +8,13 @@
 // held-out files, and trying a refused file again, in whatever form.
 // After a stop the program looks whether the helper is gone, for 5 seconds at most. "helperGone" in the record: true, false, or null when nothing was stopped.
 // If it is not seen to be gone, the word says so too, and the exit code is 3.
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { setTimeout as wait } from "node:timers/promises";
+import { PATIENCE, WINDOWS, endAll, endWithMe, isGone } from "./end.mjs";
 
 const order = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const { work, task, record, commands, model, effort, limitMinutes, standIn } = order;
@@ -45,9 +45,7 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => KE
 const words = ["-p", "--restricted", "--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence", "--permission-mode", "manual", "--permission-prompts", "none",
   "--tools", '"Read,Write,Edit,Bash"', "--allowedTools", '"Read(./**)"', '"Edit(./**)"', ...allowed.map((command) => `"Bash(${command})"`),
   "--model", model, "--effort", effort, "--system-prompt-file", `"${join(room, "system.txt")}"`, "--output-format", "stream-json", "--include-partial-messages", "--verbose"];
-const WINDOWS = process.platform === "win32", PATIENCE = 5000; // how long the end of a stopped helper is waited for
-// Elsewhere than on Windows the helper has a process group of its own, so Ctrl+C does not reach it by itself: it is stopped first, then this program ends by the same signal.
-if (!WINDOWS) for (const name of ["SIGHUP", "SIGINT", "SIGQUIT", "SIGTERM"]) process.once(name, () => { stop(); process.kill(process.pid, name); });
+endWithMe(() => stop());
 const child = spawn(standIn ? `node ${standIn}` : `claude ${words.join(" ")}`, { cwd: work, env, shell: true, detached: !WINDOWS, stdio: ["pipe", "pipe", "pipe"] });
 let closed = false; child.on("close", () => { closed = true; }); // the shell has ended, and nobody holds its output any more
 child.stdin.on("error", () => { /* a stopped helper reads no more; its end says the rest */ });
@@ -67,24 +65,10 @@ const triesAgain = ({ name, input }) => {
 };
 // The shell and everything it started, nothing else.
 function stop() {
-  if (WINDOWS) spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { timeout: 30_000 });
-  else try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill("SIGKILL"); }
+  endAll(child);
 }
 let patience, until = 0;
 const end = (why) => { if (ended) return; ended = why; stop(); until = Date.now() + PATIENCE; patience = setTimeout(() => lines.close(), PATIENCE); };
-// Is nobody left in the process group? On Linux an ended process stays in it until it is collected, and in a container that can take for ever: it does not count.
-const groupGone = () => {
-  if (WINDOWS) return true;
-  try { process.kill(-child.pid, 0); } catch (error) { if (error.code === "ESRCH") return true; }
-  if (process.platform !== "linux") return false;
-  const states = [];
-  for (const id of readdirSync("/proc").filter((name) => /^\d+$/.test(name))) try {
-    const stat = readFileSync(`/proc/${id}/stat`, "utf8"), [state, , group] = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
-    if (Number(group) === child.pid) states.push(state);
-  } catch { /* ended in this moment */ }
-  return states.length > 0 && states.every((state) => state === "Z" || state === "X");
-};
-const isGone = async () => { while (!(closed && groupGone())) { if (Date.now() >= until) return false; await wait(50); } return true; };
 // One order is one part. A signal that cannot be written never stops the work; it stands in the record too.
 let nextSignal = 2 * estimateTokens, beforeFirstWrite = null; const told = [];
 const signal = (all) => { const line = `- ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC: SIGNAL ${step} ${object}: ${all} of ${estimateTokens} tokens, 0 of 1 parts`; console.log(line); try { appendFileSync(signals, `${line}\n`); } catch (error) { console.log(`signal not written: ${error.code}`); } };
@@ -127,7 +111,7 @@ for await (const line of lines) {
 
 }
 clearTimeout(clock);
-const helperGone = ended ? await isGone() : null;
+const helperGone = ended ? await isGone(child, () => closed, until) : null;
 clearTimeout(patience);
 if (helperGone === false) { process.exitCode = 3; for (const one of [child.stdin, child.stdout, child.stderr]) one.destroy(); child.unref(); }
 try { rmSync(room, { recursive: true, force: true }); } catch (error) { if (helperGone !== false) throw error; } // a helper that goes on may hold it

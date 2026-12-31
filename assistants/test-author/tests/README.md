@@ -1,5 +1,17 @@
 # The tests of the Test Author
 
+**Edition 1.3.0:** `version-1-3/` is new, 58 cases on Windows and 59 elsewhere: 47 and 48 in `ask.test.mjs`, 11 in `verdict.slow.test.mjs`. 31 faults were planted in the new programs by hand, one at a time, on Windows: all were noticed. No older test was changed. Like the others of 1.1 and 1.2 they were written by the same session as the program, and before it; a stand-in plays the model.
+
+| File | What it would notice |
+|---|---|
+| `ask.test.mjs`, the reference | Anything but the card and its interface goes to the model; a reference that is there is overwritten; an answer in another form counts |
+| the same file, the first reading | Something of its step is missing, among it what the reader did not get before 1.3; the reference, a fault or a reason under `same` goes along; a gap is offered that `state` refuses; the tests have changed since `make`; `state` says `READY` before the second reading |
+| the same file, the second reading | It runs before the first one or after a change; its word loses or doubles findings of the first |
+| the same file, answers and ends | Eight wrong forms of an answer count, or it is asked a third time; tokens of a refused try are lost; a call goes on after its limit of time or after the end of the program |
+| `verdict.slow.test.mjs` | Another verdict, count of faults, place, unnoticed fault, state or hand-out than in edition 1.2.4, on eleven finished sets with saved answers. The expected values were taken from 1.2.4, where the file is green too |
+
+**Not on Windows:** the case of a program that is ended by a signal. The stop itself is the code of the clean helper, now in `helper/end.mjs`; its cases stand in `version-1-2/`.
+
 **Edition 1.2.4:** `version-1-2/helper.slow.test.mjs` now looks whether a stopped helper is really gone. Before, it compared only the word in the record, and was green on Linux although the helper went on there. The stand-in waits until the test, after the starter has returned, writes a file; whoever still runs then leaves a sign, and no sign may come. No test was taken out or loosened; the six cases that stop the helper check more, and these are new:
 
 | Case | What it would notice |
