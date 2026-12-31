@@ -1,0 +1,5 @@
+[
+{"id":"E1 rows:  the good example","situation":"rows","expect":"accepted"},
+{"id":"T5 rows:  the input stays as it was","situation":"rows","expect":"keeps"},
+{"id":"I1 rows:  the same again gives the same answer","situation":"rows","expect":"twice"}
+]

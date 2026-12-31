@@ -23,8 +23,13 @@ The npm package leaves this folder out. How it is packed, installed and started 
 | `readme/` | `README.md` | 10 | The examples, the lists of fields and the commands of the README work as written |
 | `intent-execute/` | `program/intent/index.mjs` | 313 | From the brief to the record: calls, second attempts, bases, withdrawals, leaks, links, a stop after every change |
 | `intent-state/` | `program/intent/state.mjs` | 22 | A value is saved once and read back whole; damage and links are refused |
+| `intent-parts/` | `program/intent/index.mjs` | 740 | The single functions `split`, `ask` and `check` of `intent`; very large briefs in time |
+| `evidence-parts/` | `program/evidence/index.mjs` | 509 | `ask`, `check` and `row` of `evidence`: the question about one act, what an answer has to be, the row and its rights |
+| `evidence-rows/` | `program/evidence/index.mjs` | 113 | `points` of `evidence`: which points are asked about one act |
+| `conflict-parts/` | `program/conflict/index.mjs` | 454 | `pairs`, `ask`, `check` and `join` of `conflict` |
+| `call-words/` | `program` | 100 | Which words the model gets in every call of a whole request, as system text and as user message; a request begun with 1.1.3 goes on, and no answer is paid for twice |
 
-1,756 tests in all.
+3,672 tests in all.
 
 ## How to run them
 
@@ -47,6 +52,8 @@ What a test demands was not changed. Changed is only where the values and progra
 - **`readme/`:** the block `request`, which writes the packet, is not in this repository. `ticketOf` in `user.help.mjs` writes the same ticket. It was compared with the block's own for `create` and `update`; only the sum of the order in it is a fixed value.
 - **The message for the state `fault`** has the words of this edition.
 - **`links.slow.test.mjs`** in `intent-execute/` and `intent-state/` takes a symbolic link away as a file, because elsewhere than on Windows it is no folder.
+- **`intent-parts/`, `evidence-parts/`, `evidence-rows/` and `conflict-parts/`** came later than the others. They are the older sets for these programs; only comments, the lists of open questions and the cases named below were taken out.
+- **`call-words/begun-with-1-1.json`** holds two whole requests as the released 1.1.3 wrote them, with the answers of the stand-in. It is never made anew with another version.
 - Comments were cleaned. They still call the descriptions from which the tests were written "the card" or `card.md`.
 
 ## What was left out
@@ -54,7 +61,8 @@ What a test demands was not changed. Changed is only where the values and progra
 | What | Why |
 |---|---|
 | Any test that compares with version 1.0 | none was left out |
-| The older sets for the programs of `acts`, `evidence`, `conflict`, `intent` and for `view` | They are not in the list of sets that proved 1.1.0. These programs run inside the sets above, but their single functions have no set of their own here |
+| The older sets for the programs of `acts` and for `view` | They are not in the list of sets that proved 1.1.0. These programs run inside the sets above, but their single functions have no set of their own here |
+| Twelve cases of the older set for `conflict`: T1-1 to T1-4, T1-8 to T1-10, J1-32 and the good examples of `pairs`, `many`, `manyLater` and `carriedBy` | They demand the field `tooMany`: more than 60 pairs stop the work. Since 1.1 no number of pairs stops it; `forecast/` (N1-2) and `small-way/` (W2-5) demand that |
 | The cards, the lists of open questions and the lists of changes beside the sets | working papers with inner names; no test reads them |
 | A check of the shared blocks inside a finished release | no test but a program that looks at a folder and its older list of sums; `scripts/verify.mjs` does this here |
 

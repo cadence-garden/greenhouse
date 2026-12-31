@@ -38,6 +38,11 @@ export const SETS = {
   "botanist/readme": "README.md",
   "botanist/intent-execute": "program/intent/index.mjs",
   "botanist/intent-state": "program/intent/state.mjs",
+  "botanist/evidence-parts": "program/evidence/index.mjs",
+  "botanist/evidence-rows": "program/evidence/index.mjs",
+  "botanist/conflict-parts": "program/conflict/index.mjs",
+  "botanist/intent-parts": "program/intent/index.mjs",
+  "botanist/call-words": "program",
 };
 export const folderOf = (set) => { const [assistant, name] = set.split("/"); return path.join(home, assistant, "tests", name); };
 export const filesOf = (set) => fs.readdirSync(folderOf(set)).filter((file) => file.endsWith(".test.mjs")).sort();
@@ -50,6 +55,7 @@ const BOTANIST = [
   ["run and intent", "run", "intent-execute", "intent-state"],
   ["answer, small way and command", "answer", "small-way", "command"],
   ["calls, forecast and the rest", "per-call", "forecast", "not-ordered", "not-ordered-signs", "near", "readme", "review-command", "review-show"],
+  ["single functions and the words of a call", "evidence-parts", "evidence-rows", "conflict-parts", "intent-parts", "call-words"],
 ];
 const of = (assistant) => Object.keys(SETS).filter((set) => set.startsWith(`${assistant}/`) && set !== PROOF);
 export const PARTS = [
