@@ -65,7 +65,7 @@ for (const [what, wrong] of Object.entries({
 test("the reader gets everything that its step names", () => {
   const folder = made(), { got: [one] } = ask(standIn(read()), "reader", folder), input = inputOf(one);
   ok(one.prompt.startsWith(node("reader")));
-  deepStrictEqual(Object.keys(input), ["card", "list", "tests", "cannot", "asked", "questions", "goodExamples", "functions", "gaps", "remarks", "sum"]);
+  deepStrictEqual(Object.keys(input), ["card", "list", "tests", "cannot", "asked", "questions", "goodExamples", "values", "functions", "gaps", "remarks", "sum"]);
   deepStrictEqual([input.card, input.list, input.sum], [CARD, text(folder, "list.md"), sha(text(folder, "sums.json"))]);
   deepStrictEqual(input.tests, { "doors.help.mjs": text(folder, "doors.help.mjs"), "own.test.mjs": text(folder, "own.test.mjs") });
 });
@@ -81,9 +81,44 @@ test("an endless number in the good example is shown as itself, and a text of th
   const { got: [one] } = ask(standIn(read()), "reader", made({ files }));
   deepStrictEqual(inputOf(one).goodExamples.door.input, '{"far":[Infinity,-Infinity,"Infinity",null],"door":"north","key":{"door":"north","level":2}}');
 });
+const VALUES = {
+  null: "null", text: { "door: key": '"a text"', "door: key.level": '"2"' }, "inside a list": { "all others": '["<good>"]', "door: key": "[{<good>}]", "door: key.level": "[2]" },
+  "unknown field": '{<good>,"unknownField":"extra"}', "unknown field in place of door": 'unknownField: "extra"', number: "7", empty: '""', blank: '"  "',
+  "last character differs, compared with the rest": '"nortx"', "blank after, compared with the rest": '"<good> "', "capitals, compared with the rest": '"NORTH"',
+  fraction: "1.5", smallest: "1", "one below the smallest": "0",
+};
+test("the value of every made case that the list names only by a word goes along, in both readings", () => {
+  const folder = made(), room = standIn(read(), readSame());
+  for (const name of ["reader", "same"]) deepStrictEqual(inputOf(ask(room, name, folder).got.at(-1)).values, VALUES);
+});
+test("a wrong value at an edge is seen: the smallest is 0", () => {
+  const { got: [one] } = ask(standIn(read()), "reader", made({ files: { "describe.mjs": DESCRIBE.replace('type: "whole", min: 1', 'type: "whole", min: 0') } })), { values } = inputOf(one);
+  deepStrictEqual([values.smallest, values["one below the smallest"], values.fraction], ["0", "-1", "0.5"]);
+});
+// One field of every type that makes values, in a second situation; the block is never asked about it.
+const DIGEST = "ab".repeat(32), MORE = `  many: {
+    start: () => ({ name: "Zoe", when: "2026-01-02T03:04:05.678Z", sum: "${DIGEST}", word: "red", yes: true, list: ["one", "two"], count: 3, rows: [{ row: "first" }, { row: "last" }] }),
+    run: () => 1, right: "M1", accepted: () => 1,
+    lines: Object.fromEntries(["missing", "null", "type", "empty", "blank", "form", "edge", "value", "repeat", "unknown", "almost"].map((kind) => [kind, "D1"])),
+    fields: { name: { type: "text", min: 2, max: 90 }, when: { type: "time" }, sum: { type: "digest" }, word: { type: "oneOf", values: ["red", "blue"] }, yes: { type: "yesNo" }, list: { type: "list", of: { type: "text" }, min: 1, max: 70, unique: true }, count: { type: "whole", min: 1, max: 9 }, rows: { type: "list", of: { type: "record", fields: { row: { type: "text" } } } } },
+  },
+};
+export const own`;
+test("lengths, times, digests, lists: each word has its value, a long one is cut with its length, and no word is forgotten", () => {
+  const folder = made({ files: { "describe.mjs": DESCRIBE.replace("};\nexport const own", () => MORE) } }), { got: [one] } = ask(standIn(read()), "reader", folder), { values } = inputOf(one);
+  const expected = {
+    "longest, 90 characters": `"<good>${"a".repeat(28)} ... ${"a".repeat(14)}" (90 signs)`, "one too long, 91 characters": `"<good>${"a".repeat(28)} ... ${"a".repeat(14)}" (91 signs)`, "shortest, 2 characters": '"Zo"',
+    "impossible day": '"2026-02-30T03:04:05.678Z" (24 signs)', "one sign long": '"<good>0"', "one sign short": `"${DIGEST.slice(1, 35)} ... ${DIGEST.slice(-14)}" (63 signs)`,
+    "other value blue": '"blue"', "other value false": "false", largest: "9", "one above the largest": "10", text: { "door: key": '"a text"', "all others": '"draft"', "door: key.level": '"2"', "many: yes": '"true"', "many: count": '"3"' }, "null after a good entry": { "many: list": '["one",null]', "many: rows": "[<good>,null]" }, "repeated entry": '["one","one and another","one"]', "most, 70 entries": '["one","one and another","one and a ... nd another 69"] (70 entries)',
+  };
+  deepStrictEqual(Object.fromEntries(Object.keys(expected).map((word) => [word, values[word]])), expected);
+  deepStrictEqual(values.smallest, "1");
+  deepStrictEqual(json(folder, "cases.json").filter(({ id, set }) => set && !Object.keys(values).some((word) => id.endsWith(` ${word}`))), []);
+});
 test("a good example that only the program can give is never made with the reference: its function goes along", () => {
   const start = '(program) => ({ door: program.open("north", { door: "north", level: 2 }).door, key: { door: "north", level: 2 } })';
   const { code, got: [one] } = ask(standIn(read()), "reader", made({ files: { "describe.mjs": DESCRIBE.replace('() => ({ door: "north", key: { door: "north", level: 2 } })', start) } }));
+  deepStrictEqual([inputOf(one).values.smallest, inputOf(one).values["inside a list"]], ["1", { "all others": '["north"]', "door: key": '[{"door":"north","level":2}]', "door: key.level": "[2]" }]);
   deepStrictEqual([code, inputOf(one).goodExamples.door], [0, { input: `only with the program: ${start}`, accepted: "only with the program, see functions" }]);
 });
 test("only a gap that state takes a signature for is offered; the rest is told as remarks", () => {

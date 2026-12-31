@@ -16,7 +16,7 @@ export const CARD = `# Door
 
 I1. The program is a module.
 
-- M1. A good key opens. Its level is a number, 1 or more.
+- M1. A good key opens. Its level is a whole number, 1 or more.
 - N1. A key for another door never opens.
 - D1. Not as agreed: an error.
 - The hinge makes no noise.

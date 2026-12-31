@@ -2,7 +2,7 @@
 
 You did not write these tests. This is the second reading: everything else has been read and answered already. A program planted small faults in a simple reference program. For some of them no test turned red, and whoever saw the reference wrote down why each does no harm. A wrong reason hides a gap in the tests, and no program notices it.
 
-**You get:** `same`, the reasons, each under the name of its fault; the names quote the reference. To judge them also `card`; `list`, all cases; `tests`, the test files and helpers written by hand; `cannot`, `asked`, `questions`, `goodExamples` and `functions`, as in the first reading.
+**You get:** `same`, the reasons, each under the name of its fault; the names quote the reference. To judge them also `card`; `list`, all cases; `tests`, the test files and helpers written by hand; `cannot`, `asked`, `questions`, `goodExamples` and `functions`, as in the first reading; `values`, what is put in where `list` names a case only by a word: one value for all fields, or one for the named fields, each as `<situation>: <field>`, and `all others` for the rest, `<good>` for the content of the good value there.
 
 Ask of **each** entry: is there an input for which the card demands an answer that this fault would change? Look for it seriously: an empty list, one entry, two equal ones, a value at the edge, a blank, a line break, both sides missing.
 

@@ -60,7 +60,7 @@ Model and effort have to be named; these two are the ones that were measured. **
 - **If whoever ordered also builds,** the lead keeps `report.json` and the output of `state`, and passes on only the numbers and the questions to the card, without `proposal` for the choices of the reference.
 - **The choices of the reference** go to the lead, and from there to whoever ordered the tests. If A enters them as questions, then without `proposal`: it says what the reference does.
 - **What the lead passes to A** after a proof is input, line and place. The lead has seen the reference, so a right answer, or a hint at one, never goes along.
-- **What the second reader gets** beside the card and `list.md`: every `*.test.mjs` and `*.help.mjs` except `block.test.mjs` and `watch.help.mjs`, which the program makes; `cannot`, `asked` and `questions.md`; the good example of each situation with the answer that `accepted` gives for it; all functions that work out a right answer; the gaps that can be signed, and the other remarks of `start`. Of `faults.mjs` only the entries of `same`, and only in the second reading, because their names quote the reference.
+- **What the second reader gets** beside the card and `list.md`: every `*.test.mjs` and `*.help.mjs` except `block.test.mjs` and `watch.help.mjs`, which the program makes; `cannot`, `asked` and `questions.md`; the good example of each situation with the answer that `accepted` gives for it; the value behind each word of the list, such as "smallest", from `cases.json`; all functions that work out a right answer; the gaps that can be signed, and the other remarks of `start`. Of `faults.mjs` only the entries of `same`, and only in the second reading, because their names quote the reference.
 - **If the reader signed a gap,** run `prove` once more. Until then it says `NOT PROVED` because of the gap alone. The answer stays valid.
 - **`elsewhere`:** the gap `line M7 named but not read` means that the card names a line it does not contain. In `lines` give its text, or `M7: { elsewhere: "card of the store" }` if it belongs to another card.
 - **All exports may stand in `describe.mjs` itself** (`own`, `places`, `cannot`, `asked`, `harmless`); `filled.help.mjs` from the texts is not needed. The form of `own` and of `faults.mjs` is the one in `short-way.md`.
@@ -74,7 +74,20 @@ Model and effort have to be named; these two are the ones that were measured. **
 
 ## What it costs
 
-**The way described here is not measured as a whole.** What is measured: three single clean calls on 2026-12-27, one run each, `claude-sonnet-5-6` with effort `medium`.
+**The way described here is not measured as a whole.** What is measured are single clean calls, one run each, `claude-sonnet-5-6` with effort `medium`.
+
+**With `helper/ask.mjs`, on 2026-12-30, two small sets: not passed** by the rule written before, 8 of 9 planted mistakes found. The missed one, a wrong smallest value, was not in the question; since then it is.
+
+| Call | Tokens |
+|---|---|
+| Reference | 4,353 |
+| First reading, three times | 7,449, 6,971 and 12,881 |
+| Second reading | 4,655 |
+| **Together** | **36,309** |
+
+**Second look, on the same day, after the mend: passed.** Two new small cards, two first readings, 7,141 and 8,352 tokens: 8 of 8 new planted mistakes found, no false alarm.
+
+**With the input put together by hand, on 2026-12-27:**
 
 | Call | Tokens | Found |
 |---|---|---|
@@ -82,7 +95,7 @@ Model and effort have to be named; these two are the ones that were measured. **
 | Reader, the same card | 12,660 | 5 of 5 planted mistakes, no false alarm |
 | Reader, a small card with a saved state and stops | 15,642 | 5 of 5 planted mistakes. By the rule written before the call it did not pass, because it named four more things; all four were true |
 
-For the two readings the input was put together by hand, and in the last one the only reason under `same` went along at once; `helper/ask.mjs` asks for such reasons in a call of their own, which is not measured. How the clean calls do with several saved states, or on a real order, nobody knows yet.
+In the last one the only reason under `same` went along at once; `helper/ask.mjs` asks for such reasons in a call of their own. How the clean calls do with several saved states, or on a real order, nobody knows yet.
 
 **The older way, with three helpers:** compared on 2026-12-27 with version 1.0, one run, one card, no saved states, no stops: 28 of 28 hidden faults noticed, 14 of 17 harder ones, no wrong right answer in 82; 345,537 tokens and 30 minutes, against about 94,000 tokens and 5 minutes for one helper alone, which noticed 28 of 28 and 13 of 17.
 

@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { copy } from "../program/kit.mjs";
+import { copy, get } from "../program/kit.mjs";
 import { functionsIn, load, ownFiles, show, sums, testFiles } from "../program/make.mjs";
 import { NO_FORM, isFilled } from "../program/places.mjs";
 import { isShortWay, placesOf, readCard } from "../program/start.mjs";
@@ -56,17 +56,44 @@ function orderIn(folder) {
 }
 const reasonsIn = async (folder) => Object.fromEntries(Object.entries((existsSync(join(folder, "faults.mjs")) && (await load(join(folder, "faults.mjs"))).same) || {}));
 
-// The good input of a situation and the answer that the list calls "accepted" for it. The reference is never asked for them.
+// The good input of a situation, and what is told of it: the input and the answer that the list calls "accepted" for it. The reference is never asked for them.
 async function goodExample({ start, accepted, end }) {
   let asked = false;
   const noProgram = new Proxy({}, Object.fromEntries(["get", "has", "ownKeys", "getOwnPropertyDescriptor"].map((trap) => [trap, () => { asked = true; throw new Error("no program here"); }])));
   const attempt = async (run) => { try { return { value: await run() }; } catch (error) { return { error: String(error?.message ?? error).split("\n")[0] }; } };
   const good = await attempt(async () => copy(await start(noProgram)));
-  if (asked) return { input: `only with the program: ${start}`, ...(accepted ? { accepted: "only with the program, see functions" } : {}) };
-  if (good.error) return { input: `not to be made: ${good.error}` };
+  if (asked) return { told: { input: `only with the program: ${start}`, ...(accepted ? { accepted: "only with the program, see functions" } : {}) } };
+  if (good.error) return { told: { input: `not to be made: ${good.error}` } };
   const input = show(good.value), right = accepted ? await attempt(() => accepted(good.value, noProgram)) : undefined;
   await attempt(() => end?.(good.value));
-  return { input, ...(right ? { accepted: asked ? "only with the program, see functions" : right.error ? `no value: ${right.error}` : show(right.value) ?? "undefined" } : {}) };
+  return { good: good.value, told: { input, ...(right ? { accepted: asked ? "only with the program, see functions" : right.error ? `no value: ${right.error}` : show(right.value) ?? "undefined" } : {}) } };
+}
+
+// One value of a made case, short: "<good>" stands for the content of the good value there, a long one is cut and tells its length.
+function told(value, good) {
+  const isText = typeof value === "string", inner = typeof good === "string" ? good : isRecord(good) || Array.isArray(good) ? show(good).slice(1, -1) : "";
+  const marked = typeof good === "string" && good.length > 2 ? JSON.parse(JSON.stringify(value), (_key, one) => (typeof one === "string" ? one.replaceAll(good, "<good>") : one)) : value;
+  const all = show(marked), text = typeof good !== "string" && inner.length > 2 ? all.replaceAll(inner, "<good>") : all;
+  const length = isText ? `${value.length} signs` : Array.isArray(value) ? `${value.length} entries` : `${all.length} signs`;
+  if (text.length > 60) return `${text.slice(0, 35)} ... ${text.slice(-15)} (${length})`;
+  return isText && value.length > 20 && text.length > 20 ? `${text} (${length})` : text;
+}
+// The list names a made case only by a word, "smallest", and never says which value was put in. Here each word has it, from cases.json, as the tests hand it in:
+// { word: value } if it is the same everywhere, or { word: { "all others": value, "<situation>: <field>, <situation>: <field>": value } }.
+function valuesIn(folder, goods) {
+  const words = {};
+  for (const { id, situation, set } of JSON.parse(textIn(folder, "cases.json"))) {
+    if (!set) continue;
+    const name = id.slice(id.indexOf(` ${situation}: `) + situation.length + 3);
+    // An added field stands one step below the place that the case names.
+    const [at, path] = Object.keys(set).flatMap((one) => [[one, one], [one, one.replace(/\.[^.]+$/, "")]]).find(([, one]) => name.startsWith(`${one} `));
+    const good = goods[situation] === undefined ? undefined : get(goods[situation], path);
+    (words[name.slice(path.length + 1)] ??= []).push([`${situation}: ${path}`, at === path ? told(set[at], good) : `${at.slice(path.length + 1)}: ${told(set[at])}`]);
+  }
+  return Object.fromEntries(Object.entries(words).map(([word, found]) => {
+    const groups = [...Map.groupBy(found, ([, value]) => value)].map(([value, all]) => [all.map(([place]) => place), value]).sort(([one], [other]) => other.length - one.length);
+    return [word, groups.length === 1 ? groups[0][1] : Object.fromEntries(groups.map(([places, value], at) => [at === 0 && places.length > 1 ? "all others" : places.join(", "), value]))];
+  }));
 }
 
 // The test files and helpers written by hand. None of them may hold the reference or the faults.
@@ -90,10 +117,10 @@ const INPUTS = {
     need(JSON.stringify(JSON.parse(noted)) === JSON.stringify(sums(folder)), "changed since the last make: run make first");
     const { situations, own = [], cannot = {}, asked = {} } = await load(join(folder, "describe.mjs"));
     const { gaps, ...read } = readCard(card), toSign = placesOf(read, order).filter(({ kind }) => kind === "gap").map(({ id }) => id);
-    const goodExamples = {};
-    for (const [name, situation] of Object.entries(situations)) goodExamples[name] = await goodExample(situation);
+    const goodExamples = {}, goods = {};
+    for (const [name, situation] of Object.entries(situations)) ({ told: goodExamples[name], good: goods[name] } = await goodExample(situation));
     return {
-      card, list: textIn(folder, "list.md"), tests: testsIn(folder), cannot, asked, questions: textIn(folder, "questions.md"), goodExamples,
+      card, list: textIn(folder, "list.md"), tests: testsIn(folder), cannot, asked, questions: textIn(folder, "questions.md"), goodExamples, values: valuesIn(folder, goods),
       functions: [...functionsIn(own), ...Object.entries(situations).filter(([, { accepted }]) => accepted).map(([name, { accepted }]) => [name, "accepted", String(accepted)])],
       gaps: toSign, remarks: gaps.filter((gap) => gap !== NO_FORM && !toSign.includes(`gap/${gap}`)), sum: digest(noted),
     };

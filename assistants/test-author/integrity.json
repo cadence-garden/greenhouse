@@ -3,18 +3,18 @@
   "name": "test-author",
   "version": "1.3.0",
   "editionOf": {
-    "sums": "1d67037e80bfeac575df7c1693a73931f44d69168bd19ce086d4788a51f99108"
+    "sums": "cfab3eb80fbe2c77d88ef84d482e0739d1fb989ff00d662cf25822a4383ff16a"
   },
   "files": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "NOTICE": "19ce2898bd886920efca54bd2de3a54035f98d7ad9297c686a1bd1465ad7dabf",
-    "README.md": "49cb2c0c1d4ac65daab41753cda92199d7216171260ce7c4b4b621542836a04b",
+    "README.md": "411bdfb5c8125f40013e36e853fd2fcbd043bf141c67fddf3b92d1c9ff81ad7b",
     "author.mjs": "20207e2d6ce4c8f71af7ab4ce94a88fc5b84f999f4b8494f3a0b7c76f76f129e",
     "bin/test-author.mjs": "5799682ff6ff7097ca736a57f1acd828171ac72a0fd8aa5fbb971b164ea09ddf",
     "card-empty.md": "3e9a835a8b2cb515bb70705492db1266e23b6063283c50f823e6df171ea85cf1",
     "card-writing.md": "0dedd52f8acbb562d1903eb47aae75addf63cd877d632586dc2e17939a4dcfea",
-    "full-way.md": "9e2d1afead76897254033f11c789be138887b824c024036b8ae9b52fff234cd8",
-    "helper/ask.mjs": "c56e2f809fac62df1732f59a29eddbe1e0ad500a0a3bf3f1d1c6da935b9a8c6b",
+    "full-way.md": "df85c1edf33664b6b1ee454e3ea7b05b829995a70d2faca8bff34ad55bb89934",
+    "helper/ask.mjs": "98ae50fdd5ac565570fdf3de33e75de53515779905d7806248c949f74ec1f166",
     "helper/commands/inside.mjs": "28768a430fb63723bde5949661edb0fa1b8e28be3aed1b7b7d32e217e70477c4",
     "helper/commands/limits.mjs": "3f0b522d104c3283117211e2d20568b128facc274ac977fdd9d57dfa2458e89c",
     "helper/commands/run-make.mjs": "cddc9ca7bfddb143c7cd1a455721a25657db4ad9996a009f4bde205be0dea916",
@@ -24,14 +24,14 @@
     "helper/start.mjs": "b9daaa3ed89b01ddb3ccc7086e12998dd228254ebfbd3126645ab442aeb56da6",
     "knowledge/common.md": "16d9ed269aca003994deab708390f0aa8389ac32c0fd0620872c6a2ca6bc4903",
     "knowledge/test-author.md": "ab2aee2127ab8079feea0348c09210c8f9478c6a9ac548b486cf53a0b9529ac8",
-    "known-issues.md": "579e28c70ac4dae2465767801292266c04ef83dfc868f833d83ddc2047db771b",
+    "known-issues.md": "6b40c68180119da3fca4c146b7bb354f4483d6cb566f730bcfb97f6fdb9466ea",
     "nodes/example.md": "a9a26c1a1af334e54c37ac78be21db67d6658353e761ef13b1423ce45a0122f4",
     "nodes/fill.md": "c7db47074177d05b3907d1489cf0269d71f6be27dbed2bfc865cc8fb8139a684",
     "nodes/near-miss.md": "aad36bf38baa593dffbd61fa4b132653b8ba0309aa30a66d46fe0d1baf6cbb08",
     "nodes/questions.md": "95bae94014e191343ae331e19403e0e76698c9aba2110f6da7c15a98697eb09d",
-    "nodes/reader.md": "736ef985a8edbef764b3c5d4d8d87d9b6ed7c8da38ac63074e15421f207302e6",
+    "nodes/reader.md": "f33564a9085ac53d42964d0010afb8f201d26b7311275c1200a5c4ad1e54825c",
     "nodes/reference.md": "cbbea24e2da6f337baa64dfe8e6c0be811a429f74692371ef56482846248b2b8",
-    "nodes/same.md": "f7a551e57d013491c2d04ddcac017f436f14555e4e00d15a243f88bc198e21f8",
+    "nodes/same.md": "4df2edcd2c30d1888fc4daa6c15415421abec0a6c13fcc72de144581be1475e5",
     "nodes/survivor.md": "8e80aea3158634131c7c237680bb5d741cfd1cee017cac6cf527261c619d23db",
     "package.json": "fcd284d6e57410ceabc387d06a546db25ec829a2c6b0f05c475d185f303b6ae9",
     "program/child-swap.mjs": "5c3ac6ac94ed271896b840be2c862cca582c736f1856b8f4e92f21297c0a3712",
@@ -46,8 +46,8 @@
     "program/start.mjs": "9f5d3a9a64c49d0cdd03232f142cb3a1be132010480a2214ada7521164cb487c",
     "program/watch.help.mjs": "e5043620809907196c4314ae02bb7842202c4de73ee88b92e7587efb30fc5c2c",
     "short-way.md": "4f16cd1789770757c9683e79b53bddae51f9930cde22b6b748357ca0e7b8e097",
-    "sums.json": "1d67037e80bfeac575df7c1693a73931f44d69168bd19ce086d4788a51f99108",
-    "tests/README.md": "00a0c8e5eb0d2b4f102e538aca80048fa5ccb8c68aeb547bc33f7db19540a83d",
+    "sums.json": "04ebe0c85c1aa378b5f7f0b57bdc7db63c048f971aa2ad69a0fafa6d78101870",
+    "tests/README.md": "fa4d9c22e429ac8f92040837f09d94c09e8115b08defb00108fc5106b07ccaa6",
     "tests/hand-out/alone.slow.test.mjs": "90fe904210364de9d8e876b2ae4736c60f094203247a4c81af2690daf68e5227",
     "tests/hand-out/block.test.mjs": "66be22a749f42130a3eaa7ab759c18c148918b4d73fe92fb5cddac0df9f89ecf",
     "tests/hand-out/card.md": "87ffa04a6832ed14000902720bd9e4932d23e0bc5849ade060c003fac23fa11f",
@@ -121,9 +121,9 @@
     "tests/version-1-1/short-way.slow.test.mjs": "eb1a2067dc360d7c2ea2e9c0619b6e8ac1a185edc5ee3a6f3f12a5d663a0d4de",
     "tests/version-1-2/helper.slow.test.mjs": "6bc81c7d2582ced68643c5dcd829f3fe6de40c8f036a406f746877ddf5d48919",
     "tests/version-1-2/neighbour.slow.test.mjs": "5bb87fb482c19f412d5548f5cfb1346720de22ed6940dc64798452876cb6ef38",
-    "tests/version-1-3/ask.test.mjs": "68768cb44fe5a76bb6c21848ca6abde3e5ddfa439e6bb339463fd61d68de7002",
+    "tests/version-1-3/ask.test.mjs": "c9cad52abbbc1630a1c9be1ce65df8292a382c46f38788ea3e992c39a6bdadf2",
     "tests/version-1-3/verdict.slow.test.mjs": "dcb50783a0520dfba061ca2b7476ae7f11744e6297182a9725dacd4cdb9201bc",
-    "tests/version-1-3/world.help.mjs": "5510ccfbcd02154e41256b1860962e494de27181e94211720adf5a809b5ce309"
+    "tests/version-1-3/world.help.mjs": "0d2a666e7ef0eb8a729ea0b365063224b001457c2d9769ceb07e0b38a2de5cf6"
   },
-  "total": "0e2dd844ac478e0fd06f30b1d1d899c27077b2d61d121a613b39c76d67914b84"
+  "total": "03a3f2cffbe8a6468016de1e0dc30e33927c727a10feda5db7d6f63197204b1c"
 }
