@@ -211,6 +211,44 @@ test("the reasons were taken out after the first reading: the answer says no ent
   deepStrictEqual([code, got.length, saved.duties.same, saved.findings], [0, 1, "no entry", []]);
 });
 
+// Up to 1.3.0 the second reading dropped every finding that the first one had put at the place "same", and the state could say READY without it. The first of these two begins like the mark.
+const OWN = [{ place: "same", what: "the second reading is missing in the list of N1-1" }, { place: "same/N1-1", what: "asks what N1-2 asks" }];
+const KEPT = OWN.map(({ place, what }) => ({ place: `first reading, ${place}`, what }));
+const REPLACED = { place: "same/[key !== null &&]", what: "b" };
+test("a finding of the first reading at the place same stays after the second reading, and the state is not READY", () => {
+  const folder = made(), room = standIn(read({ findings: OWN }), readSame());
+  for (const name of ["reader", "same"]) ask(room, name, folder);
+  deepStrictEqual(answer(folder, "002-reader.json").answer.findings, KEPT);
+  const { lines } = author(folder, "state");
+  for (const { place, what } of KEPT) ok(lines.includes(`finding of the reader: ${place}: ${what}`));
+  ok(!lines.some((line) => line.startsWith("READY")));
+});
+test("it stays also when the second reading is made again, which replaces only its own findings", () => {
+  const folder = made(), room = standIn(read({ findings: OWN }), readSame({ findings: [REPLACED] }), readSame());
+  for (const name of ["reader", "same"]) ask(room, name, folder);
+  deepStrictEqual(answer(folder, "002-reader.json").answer.findings, [...KEPT, REPLACED]);
+  ask(room, "same", folder);
+  deepStrictEqual(answer(folder, "003-reader.json").answer.findings, KEPT);
+});
+test("it stays also when there is no reason, and when a reason comes only after the first reading", () => {
+  const folder = made({ same: {} }), room = standIn(read({ findings: OWN }), readSame()), faults = text(made(), "faults.mjs");
+  for (const name of ["reader", "same"]) ask(room, name, folder);
+  deepStrictEqual(answer(folder, "002-reader.json").answer.findings, KEPT);
+  const later = made({ same: {} }), again = standIn(read({ findings: OWN }), readSame());
+  ask(again, "reader", later); put(later, "faults.mjs", faults); ask(again, "same", later);
+  deepStrictEqual(answer(later, "002-reader.json").answer.findings, KEPT);
+});
+// Its words end like the mark, but it stands at another place.
+const NEAR = { place: "same/N1-1", what: "of this record the second reading is missing" };
+test("an answer that a helper gave and somebody saved by hand: only the mark goes", () => {
+  const folder = made(), room = standIn(read(), readSame());
+  ask(room, "reader", folder);
+  const saved = answer(folder, "001-reader.json");
+  put(folder, "answers/001-reader.json", JSON.stringify({ ...saved, answer: { ...saved.answer, findings: [OWN[0], { place: "same", what: "the second reading is missing" }, NEAR] } }));
+  ask(room, "same", folder);
+  deepStrictEqual(answer(folder, "002-reader.json").answer.findings, [KEPT[0], { ...NEAR, place: `first reading, ${NEAR.place}` }]);
+});
+
 // ---------- answers that do not count ----------
 
 for (const [what, wrong] of Object.entries({

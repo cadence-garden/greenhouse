@@ -1,6 +1,6 @@
-# Known issues of the Test Author, version 1.3, edition 1.3.0
+# Known issues of the Test Author, version 1.3, edition 1.3.1
 
-Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a crooked order, 4 stress; "full way": only there. "Open" means: not mended in 1.3.0. "Dangerous" means: the word `PROVED` or `READY` can say more than is true.
+Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a crooked order, 4 stress; "full way": only there. "Open" means: not mended in 1.3.1. "Dangerous" means: the word `PROVED` or `READY` can say more than is true.
 
 ## Dangerous: the program does not notice it
 
@@ -61,7 +61,8 @@ Collected 2026-12-27. **Level:** 1 normal work, 2 something is missing, 3 a croo
 - **`list.md` names a made case only by a word,** "smallest", "one too long", and not its value, full way and short way. `ask.mjs` gives the values to the second reader. Whoever reads only `list.md` looks into `cases.json`. Open.
 - **A clean call cannot try anything out,** full way. The reader calculates in its head, and the reference is checked only for whether Node can read it; that it does not fit the card shows in `make` and `prove`.
 - **A good example that only the program can give,** full way: `start` or `accepted` in `describe.mjs` uses the program. The reader then gets the function in place of the good example, or of its right answer, because these would come from the reference. The values behind the words of the list it still gets.
-- **Dangerous: a finding that the first reading puts at the place `same` is lost,** full way, level 2. The second reading replaces everything that stands there, so `state` can say `READY` without it. Seen by a second session in the program, `helper/ask.mjs`, not in a real answer. Read the findings of the first reading before you call `ask.mjs same`. Open.
+- **Up to edition 1.3.0 a finding that the first reading put at the place `same` was lost,** full way, level 2: the second reading replaced everything that stood there, so `state` could say `READY` without it. Mended in 1.3.1: it stays as `first reading, same`. An answer whose second reading was made with 1.3.0 is not mended afterwards: look into the first answer in `answers/`, or make both readings again.
+- **The questions to the card do not reach the builder,** level 2. They stand in `report.json`, not in `handed-out/`. Whoever ordered passes them on. Open.
 - **A finding of the reader that is not true keeps `state` at `PROVED, READER OPEN`,** full way, and `hand-out` refuses the set: nothing can mark it as settled. What to do: full-way.md, "What else to know". Open.
 - **A part of the reference inside a helper reaches the second reader,** full way, level 3. `ask.mjs` refuses only a file that holds the whole reference or all of the faults. Open.
 - **The answer of a stand-in for the model is not marked in `answers/`,** full way, level 3, only in `calls/`. A stand-in is for trying things out; its answers do not belong into a real order. Open.

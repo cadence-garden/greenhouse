@@ -22,6 +22,8 @@ const need = (right, message) => { if (!right) throw new Error(message); };
 const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const isSame = ({ place }) => /^same(\/|$)/.test(place);
+// The mark that the second reading is still to come, as this program writes it or as full-way.md gives it for an answer saved by hand.
+const isMark = ({ place, what }) => place === "same" && /the second reading is missing$/.test(what);
 
 // ---------- the words of the command ----------
 
@@ -223,7 +225,9 @@ async function main(words) {
   const prompt = `${readFileSync(join(import.meta.dirname, "../nodes", `${step}.md`), "utf8")}\n\n---\n\n${JSON.stringify(input, null, 1)}`;
   if (onlyShow) { console.log(prompt); return 0; }
 
-  const joined = ({ findings, duties }) => ({ ...first, findings: [...first.findings.filter((one) => !isSame(one)), ...findings], duties: { ...first.duties, ...duties } });
+  // Only an earlier second reading and the mark are replaced. What the first reading itself put at the place "same" stays, under a name that no second reading replaces.
+  const kept = ({ findings, duties }) => findings.flatMap((one) => (!isSame(one) ? [one] : isMark(one) || !["not read yet", "no entry"].includes(duties.same) ? [] : [{ ...one, place: `first reading, ${one.place}` }]));
+  const joined = ({ findings, duties }) => ({ ...first, findings: [...kept(first), ...findings], duties: { ...first.duties, ...duties } });
   if (step === "same" && !Object.keys(input.same).length) {
     write(folder, name("answers", "reader"), { number, node: "reader", by: given.order.reader, answer: joined({ findings: [], duties: { same: "no entry" } }) });
     console.log(`NO ENTRY under "same": nobody was asked. ${name("answers", "reader")}`);
