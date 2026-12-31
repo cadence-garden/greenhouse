@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ACTS, GOOD, NODES, act, entry, sum } from "./shapes.help.mjs";
+import { inFirstOrder } from "../first-order.help.mjs";
 
 export const README = readFileSync(resolve(process.env.SUBJECT), "utf8").replaceAll("\r\n", "\n");
 const PROGRAM = resolve(process.env.PROGRAM ?? join(dirname(resolve(process.env.SUBJECT)), "program"));
@@ -95,10 +96,10 @@ export class User {
     const out = [];
     const err = [];
     let asked = 0;
-    const call = async ({ prompt }) => {
+    const call = async (given) => {
       asked += 1;
       if (silent) throw new Error("usage limit reached");
-      const { ask, ...question } = JSON.parse(prompt);
+      const { ask, ...question } = JSON.parse(inFirstOrder(given).prompt);
       return { text: JSON.stringify(GOOD[Object.keys(NODES).find((name) => NODES[name].text === ask)](question)), usage: { input_tokens: 1, output_tokens: 1 } };
     };
     const code = await main({ argv, root: this.root, now: "2026-12-28T09:30:00.000Z", out: (line) => out.push(line), err: (line) => err.push(line), chain: (given) => chain({ ...given, call }) });

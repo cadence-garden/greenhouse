@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { Chain } from "./chain.help.mjs";
 import { DIGESTS, GOOD, NODES, PAIRS, digestOf } from "./shapes.help.mjs";
 import { ID, USAGE, World, brief, readAll } from "./world.help.mjs";
+import { inFirstOrder } from "../first-order.help.mjs";
 import { v1 } from "./version-1.help.mjs";
 
 if (!process.env.SUBJECT) throw new Error("Set SUBJECT to run/index.mjs of the program");
@@ -33,7 +34,8 @@ const joinable = (Base) => class extends Base {
   used = USAGE;
   get call() {
     const alone = super.call;
-    return async (given) => {
+    return async (asked) => {
+      const given = inFirstOrder(asked);
       const { ask, pairs } = JSON.parse(given.prompt);
       if (pairs === undefined) return alone(given);
       if (ask !== NODES.conflict.text) throw new Error("the stand-in does not know this node");

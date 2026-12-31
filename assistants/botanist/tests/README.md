@@ -1,6 +1,6 @@
 # The tests of the Botanist
 
-**Edition 1.1.3:** the tests came into this repository. No program was changed for them. They are the sets that proved version 1.1.0, and `program/` works the same way; only comments and one message differ. No test calls a model: a stand-in plays it.
+**Edition 1.2.0:** the order of the calls to the model changed, and `call-words/` holds down the new one. The first 15 sets of the table are those that proved version 1.1.0; they still demand the same words, put back into the order of 1.1.3. No test calls a model: a stand-in plays it.
 
 The npm package leaves this folder out. How it is packed, installed and started is tested by `scripts/pack-test.mjs` of the repository.
 
@@ -27,9 +27,9 @@ The npm package leaves this folder out. How it is packed, installed and started 
 | `evidence-parts/` | `program/evidence/index.mjs` | 509 | `ask`, `check` and `row` of `evidence`: the question about one act, what an answer has to be, the row and its rights |
 | `evidence-rows/` | `program/evidence/index.mjs` | 113 | `points` of `evidence`: which points are asked about one act |
 | `conflict-parts/` | `program/conflict/index.mjs` | 454 | `pairs`, `ask`, `check` and `join` of `conflict` |
-| `call-words/` | `program` | 100 | Which words the model gets in every call of a whole request, as system text and as user message; a request begun with 1.1.3 goes on, and no answer is paid for twice |
+| `call-words/` | `program` | 128 | Which words the model gets in every call of a whole request, as system text and as user message; the system text is the same byte for byte in all calls of a step; no word is lost or new against 1.1.3; a request begun with 1.1.3 goes on, and no answer is paid for twice |
 
-3,672 tests in all.
+3,700 tests in all.
 
 ## How to run them
 
@@ -45,6 +45,7 @@ It sets `SUBJECT` to the program in the table. By hand, inside the folder of a s
 
 What a test demands was not changed. Changed is only where the values and programs come from:
 
+- **`first-order.help.mjs`** puts a call back into the order of 1.1.3 before a stand-in reads it. So these sets compare the words of every call letter for letter, as before. It was entered in `world.help.mjs` of ten sets, in `per-call/per.help.mjs`, `small-way/small.help.mjs` and `readme/user.help.mjs`. The order of 1.2 itself is tested in `call-words/` only.
 - **Version 1.0 is not here, so what it did stands here as a record.** `per-call/version-1.json` and `small-way/version-1.json` hold, for each call of 1.0 that these tests make, its questions, the files it wrote and its answer, recorded from the released 1.0. `version-1.help.mjs` gives them back. A record fits only the same files, the same input and the same answers of the stand-in; otherwise the test is red. **If a later version makes another record of `intent`, or the stand-in changes, these cases need a new record from 1.0.**
 - **`per-call/`:** the finished record of `evidence` that a case starts from is made by the program under test. Only the cases that compare with 1.0 start from the one that 1.0 made. Before, all of them did.
 - **`per-call/real-hold-1.json`,** a real request of 1.0 with 13 real answers of the model: three inner names in it were replaced. **The texts of its two sources are invented, but for one sentence that the answers quote.** One saved answer, `evidence-D4.A1-1`, was shortened: in both of its proofs the beginning of the quoted line was taken out, so that they still quote the source word for word. The brief and the 13 answers of `conflict` are unchanged. 1.0 then ran once more over these saved answers and made every check, record, question and sum anew.
@@ -69,6 +70,7 @@ What a test demands was not changed. Changed is only where the values and progra
 ## What is not proved
 
 - **That the AI answers rightly.** The stand-in gives prepared answers.
+- **That the cache of the model holds the common beginning, and that the model answers as well in the new order.** The tests compare bytes.
 - The real call of the model and its time limit, `program/intent/call.mjs`.
 - That a changed text of the step `intent` is refused before it is asked.
 - Planted faults were not tried again with this edition.

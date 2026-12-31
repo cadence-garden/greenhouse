@@ -5,10 +5,12 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { inFirstOrder } from "../first-order.help.mjs";
 
 if (!process.env.SUBJECT) throw new Error("Set SUBJECT to the folder of the program, the one with botanist.mjs");
 const SUBJECT = resolve(process.env.SUBJECT);
 export const program = await import(pathToFileURL(join(SUBJECT, "chain/index.mjs")));
+export const layout = await import(pathToFileURL(join(SUBJECT, "call-order.mjs")));
 export const sum = (text) => createHash("sha256").update(text).digest("hex");
 
 // The texts as the model has to get them. Their sums stand here once more, so that a changed text and a changed sum in the program are noticed.
@@ -63,7 +65,8 @@ const compatible = ({ rules: [one, other] }) => ({
 const GOOD = { intent: readBrief, acts: actsOf, evidence: pointsOf, conflict: compatible };
 
 // The parts of a call, wherever they stand: the step, the frame, and the questions with everything the model knows about each.
-export function partsOf({ system, prompt }) {
+export function partsOf(given) {
+  const { system, prompt } = inFirstOrder(given);
   const said = JSON.parse(prompt);
   if (system === LOOK) return { step: "look", isList: false, questions: [said] };
   const { ask, pairs, faults, ...question } = said;

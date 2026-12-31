@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { stopAt } from "./disk.help.mjs";
+import { inFirstOrder } from "../first-order.help.mjs";
 import { ABOUT, AUTHORITY, BRIEF, EXCLUSIONS, GOOD, sum } from "./shapes.help.mjs";
 
 export const REFUSED = "refused, nothing written, nobody asked";
@@ -56,7 +57,8 @@ export class World {
 
   // The stand-in: notes the question and which files are saved at this moment, then says the next answer. One question too many gets no answer.
   get call() {
-    return async (given) => {
+    return async (asked) => {
+      const given = inFirstOrder(asked);
       const next = this.model[this.calls.length];
       this.calls.push({ given: structuredClone(given), saved: this.names() });
       if (!next) throw new Error("one question too many");

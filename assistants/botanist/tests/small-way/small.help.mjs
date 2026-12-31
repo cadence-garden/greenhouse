@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { Chain, HALL, holds, sentences } from "./chain.help.mjs";
 import { GOOD, NODES, ROOM, SAVE, box, extra, say, sum } from "./shapes.help.mjs";
 import { ID, USAGE, fails } from "./world.help.mjs";
+import { inFirstOrder } from "../first-order.help.mjs";
 import { main, program, v1 } from "./units.help.mjs";
 
 const file = (name) => readFileSync(join(import.meta.dirname, name), "utf8");
@@ -69,7 +70,8 @@ export class Small extends Chain {
   lists = {}; // "acts": functions of the right entries, for the first, second … list of this step
   // Each call: { node: "look" | step, size: 0 for a question asked alone, keys, given }
   get call() {
-    return async (given) => {
+    return async (asked) => {
+      const given = inFirstOrder(asked);
       const { ask, ...rest } = JSON.parse(given.prompt);
       const isLook = ask === undefined;
       const node = isLook ? "look" : Object.keys(NODES).find((name) => NODES[name].text === ask);

@@ -1,5 +1,7 @@
-// The AI nodes: their frozen texts, how they are asked, and how their text becomes an answer. All as in the runs that proved them.
+// The AI nodes: their frozen texts, how they are asked, and how their text becomes an answer. The texts are those of the runs that proved them;
+// where each part stands in a call says call-order.mjs.
 import { readFileSync } from "node:fs";
+import { callFor, callForAll } from "../call-order.mjs";
 import { digest, refuse } from "./common.mjs";
 
 const PROVED = {
@@ -23,13 +25,12 @@ export function nodeOf(name) {
   const file = (part) => readFileSync(new URL(`./nodes/${name}.${part}.txt`, import.meta.url), "utf8");
   return {
     id,
-    // What the model is given, byte for byte as the files are. Faults come only with the second question.
+    // What the model is given. Its texts are byte for byte those of the files. Faults come only with the second question.
     wordsFor(question, faults) {
       const [text, form] = [file("text"), file("form")];
       if (digest({ text, form }) !== id.nodeDigest) refuse(`the text of the AI node "${name}" is not the proved one`);
       return {
-        system: `You are one judgment step inside a program. ${form}`,
-        prompt: JSON.stringify({ ask: text, ...question, ...(faults && { faults }) }, null, 1),
+        ...callFor(name, { instruction: `You are one judgment step inside a program. ${form}`, ask: text, question, faults }),
         model: id.model,
         effort: id.effort,
       };
@@ -40,8 +41,7 @@ export function nodeOf(name) {
         const [frame, text, form] = [readFileSync(new URL(`./nodes/${FRAME[name]}.txt`, import.meta.url), "utf8"), file("text"), file("form")];
         if (digest({ frame, text, form }) !== TOGETHER[name]) refuse(`the text of the AI node "${name}" for several questions is not the right one`);
         return {
-          system: `${frame}${form}`,
-          prompt: JSON.stringify({ ask: text, pairs: questions.map((question, index) => ({ pair: index + 1, ...question })) }, null, 1),
+          ...callForAll(name, { instruction: `${frame}${form}`, ask: text, questions, refuse }),
           model: id.model,
           effort: id.effort,
         };
@@ -50,7 +50,7 @@ export function nodeOf(name) {
   };
 }
 
-// The look at all pairs of the small way. Its text is the whole system text.
+// The look at all pairs of the small way. Its text is the whole system text. It is one call in a request, so nothing of the table is moved there.
 export const lookNode = {
   id: { model: "claude-opus-5-6", effort: "medium", nodeDigest: LOOK },
   wordsFor(table) {

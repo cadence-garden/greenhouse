@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { execute } from "./units.help.mjs";
 import { stopAt } from "./disk.help.mjs";
+import { inFirstOrder } from "../first-order.help.mjs";
 import { ABOUT, BRIEF, EXCLUSIONS, GOOD, NODES, READER, S1, S2, briefOf, digestOf, sum } from "./shapes.help.mjs";
 
 export const READ_FROM = (more) => ("sources" in more ? more.sources ?? [] : [S1, S2]).filter(({ text }) => text !== undefined);
@@ -58,7 +59,7 @@ export class World {
     this.write(this.handoff(id), JSON.stringify(this.packet(id, more)));
     const key = JSON.stringify([id, brief, about, readFileSync(this.path(this.handoff(id)), "utf8")]);
     if (!intents.has(key)) {
-      const call = async ({ prompt }) => ({ text: JSON.stringify(GOOD.intent(JSON.parse(prompt))), usage: USAGE });
+      const call = async (given) => ({ text: JSON.stringify(GOOD.intent(JSON.parse(inFirstOrder(given).prompt))), usage: USAGE });
       const answer = await execute({ root: this.root, op: "start", now: NOW, call, input: { handoff: this.handoff(id), about, brief: `docs/${id}-brief.json`, base: null, reading: null } });
       if (answer.state !== "accepted") throw new Error(`the test world is wrong: intent says ${JSON.stringify(answer)}`);
       intents.set(key, this.files(`.local/botanist/intent/${id}`));
@@ -69,7 +70,8 @@ export class World {
 
   // The stand-in: notes which node was asked what, and which files were saved at this moment.
   get call() {
-    return async (given) => {
+    return async (asked) => {
+      const given = inFirstOrder(asked);
       const { ask, ...question } = JSON.parse(given.prompt);
       const node = Object.keys(NODES).find((name) => NODES[name].text === ask);
       if (!node) throw new Error("the stand-in does not know this node");

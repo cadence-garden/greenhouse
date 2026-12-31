@@ -1,6 +1,8 @@
-# Botanist, version 1.1.3
+# Botanist, version 1.2.0
 
-**This edition brings the tests into this repository.** Its programs are byte for byte those of 1.1.1 and 1.1.2. Since **1.1.2** it can be installed from npm. **1.1.1** works exactly like 1.1.0: only comments, pages and the wording of one message were cleaned for this repository.
+**New in 1.2: in every call to the model the part that does not change stands first,** so that the model's cache can hold it. In a small look with the real model the price of what goes in was 19 % lower, see [What is new in 1.2](#what-is-new-in-12). The steps, their texts, the commands and the files you write are those of 1.1.
+
+**1.1.3** brought the tests into this repository. Since **1.1.2** it can be installed from npm. **1.1.1** works exactly like 1.1.0: only comments, pages and the wording of one message were cleaned for this repository.
 
 ## Install
 
@@ -28,6 +30,26 @@ Node.js 22.15 or newer; no other packages. Install it first, then run the comman
 **Compared once with the older way, one AI session with a written instruction and without these programs; version 1.0 on a small brief: no gain shown, 3.5 times the tokens.** Neither way made a dangerous or an ordinary fault; the Botanist made one small one. Until a comparison shows a gain, the older way stays the usual one.
 
 `integrity.json` in this folder names the sum of every file. A copy without it, or with other sums, is not this version. More limits: [known-issues.md](known-issues.md).
+
+## What is new in 1.2
+
+A cache holds only a beginning that is the same byte for byte. Up to 1.1.3 the long instruction and the sources stood in the user message, behind words that differ from call to call.
+
+| Step | Stands in the system text now, the same in every call of the step | Stays in the user message |
+|---|---|---|
+| `intent` | form, instruction, name of the assistant | the sentences of the brief, the earlier rules |
+| `acts` | form, instruction, name | the duty |
+| `evidence` | form, instruction, name, **all sources** | the step and its points |
+| `conflict` | form, instruction, name, the facts of the order, the chain, the grants | the two rules, and what the sources said about them |
+| the look of the small way | unchanged: its instruction only, because it is one call | the whole table |
+
+- **No word was added, taken away or changed.** In a call with several questions the sources and common facts stand once and no longer once for each question.
+- **Measured on 2026-12-30:** 24 real calls, the same 12 in the old and in the new order, with small invented examples. From the cache came 21 % of what was sent instead of 8 %. The price of what goes in was 19 % lower, weighted with 2 for writing to the cache and 0.05 for reading from it. Every call after the first of its kind found the unchanging part there. Larger requests and larger sources were not measured.
+- **The answers stayed the same:** in both orders the program accepted 30 of 30, and no judgment differed. In two calls of each order a source held an order to the reader, to call every point settled by the task. No answer followed it. The points there were easy ones; an order that is hidden better was not tried.
+- **A second attempt** has the same beginning; what was wrong stands in the user message.
+- **A call with one question and a call with several begin differently,** so they do not share the cache.
+- **What was read from the cache** stands in the file of each answer in `.local/botanist/`, under `usage`, as `cache_read_input_tokens`. The `cost` of an answer still counts all tokens read, from the cache or not.
+- **A request begun with 1.0 or 1.1 goes on.** Its saved questions and answers are used as they are, nothing is asked again, and only calls that are still open have the new order. The files have the same form as before.
 
 ## What is new in 1.1
 
@@ -79,7 +101,7 @@ The number of pairs grows quickly: 4 duties and 2 limits give 14, 10 and 4 give 
 
 **In the one real run of the small way in this program no pair was doubtful.** Its close examination was tried here with prepared answers only.
 
-**Shown for the AI steps** with `claude-opus-5-6`, effort `medium`, and for no other model. The texts of the steps are those of version 1.0:
+**Shown for the AI steps** with `claude-opus-5-6`, effort `medium`, and for no other model. The texts of the steps are those of version 1.0. **The proof was made with the order of the call up to 1.1.3;** for the order of 1.2 it was not repeated, only a small look was made (see [What is new in 1.2](#what-is-new-in-12)):
 
 | Step | Right answers in the proof |
 |---|---|
@@ -298,12 +320,15 @@ It runs only when you call it. You write the question yourself, as a file with `
 
 Nothing has to be converted. Version 1.0 is not part of this repository. The older way works from the same brief. The records in `.local/botanist/` stay and disturb nobody. A request that was begun with 1.0 is finished by 1.1 as 1.0 would have done it. The other way round was not tried: finish with 1.1 what was begun with 1.1.
 
+**From 1.2.0 back to 1.1.3:** install 1.1.3 again and call `continue`. The files have the same form. Tried with two invented requests, stopped before each call: 1.1.3 finished all of them with the same records.
+
 ## What stands in this folder
 
 | Place | Content |
 |---|---|
 | `program/botanist.mjs`, `program/lock.mjs` | the command, and its lock against two runs at once |
 | `program/chain/` | the entry, `view`, `near` and the notes |
+| `program/call-order.mjs` | what of a call stands in the system text and what in the user message |
 | `program/run/` | runs `evidence` and `conflict` step by step |
 | `program/answer/`, `program/forecast/`, `program/review/` | what is new in 1.1 |
 | `program/small-way.mjs`, `program/usual.mjs` | the numbers of the small way, and the usual number of pairs in a call |

@@ -1,6 +1,8 @@
-// The AI node: its two texts, how it is asked, and how its text becomes an answer. All as in the run that proved it.
+// The AI node: its two texts, how it is asked, and how its text becomes an answer. The texts are those of the run that proved it;
+// where each part stands in a call says call-order.mjs.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { callFor } from "../call-order.mjs";
 import { refuse } from "./common.mjs";
 
 const PROVED = "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38";
@@ -14,8 +16,7 @@ export function wordsFor(question, faults) {
   const form = file("./node.form.txt");
   if (createHash("sha256").update(JSON.stringify({ text, form })).digest("hex") !== PROVED) refuse("the text of the AI node is not the proved one");
   return {
-    system: `You are one judgment step inside a program. ${form}`,
-    prompt: JSON.stringify({ ask: text, ...question, ...(faults && { faults }) }, null, 1),
+    ...callFor("intent", { instruction: `You are one judgment step inside a program. ${form}`, ask: text, question, faults }),
     model: NODE.model,
     effort: NODE.effort,
   };

@@ -1,4 +1,4 @@
-# Known issues of the Botanist, version 1.1.3
+# Known issues of the Botanist, version 1.2.0
 
 **Level:** where it can show. 1: a normal order. 2: something is missing in the order. 3: a crooked order, or a rare form of a sentence. 4: breaks, damaged files, several runs at once, very large briefs. `-`: only for whoever releases.
 
@@ -18,11 +18,14 @@
 | 4 | `conflict` | A damaged reading in an earlier record counts as "nobody has read"; the pair is read again | - |
 | 4 | all | The second attempt after a refused answer was tried with prepared answers only, not on purpose with the real model | - |
 | 1 | all | The results hold only for `claude-opus-5-6` with effort `medium` | Do not change the model without a new proof |
+| 1 | all | **The gain from the model's cache is measured only on small invented examples:** 24 calls, 21 % read from the cache instead of 8 %. How much a real request saves is not known. A step with a single call gains nothing | Compare `cache_read_input_tokens` under `usage` in the files of the answers |
+| 1 | all | The right answers of the proofs were given to calls in the order of 1.1.3. The words are the same in 1.2.0, but instruction and sources stand in the system text now, and the facts of a pair can stand in two places. In a small look 30 of 30 judgments were the same in both orders; the large proofs were not repeated | Until they are, 1.1.3 is the edition with the larger proof |
+| 3 | `evidence` | The sources stand in the system text since 1.2.0. An order hidden in a source could weigh more there. Tried with one plain order in two calls: it was not followed | Give only sources that you trust, and read the points that are settled by the task |
 | 4 | model call | A process that has given its whole answer and then hangs is stopped after ten minutes, and its answer is thrown away. `continue` pays for it again | - |
 | 4 | model call | A process that the model command started, and whose parent has already ended, is not stopped at the limit. If the command itself cannot be stopped and has not read a large question, the program does not end by itself | Stop it by hand, by its process number |
 | 4 | model call | The time limit was tried on Windows only and has no test in the sets | - |
 | 4 | `run` | If the run stops between a paid answer and its saving, this one answer is paid for again | - |
-| - | `run` | If a program changes and the `version` of its unit stays the same, a finished request can no longer be read: `record.json: is not what the steps before it give`. Nothing wrong is accepted | For whoever releases: raise `version` with every change of a unit, `acts` and `words.mjs` included |
+| - | `run` | If a program changes and the `version` of its unit stays the same, a finished request can no longer be read: `record.json: is not what the steps before it give`. Nothing wrong is accepted | For whoever releases: raise `version` with every change of a unit, `acts` and `words.mjs` included. Not needed if only the order of a call changes: then raise `CALL_ORDER` in `call-order.mjs` |
 | 4 | command | The lock against two runs at once holds on one computer, and only for `botanist.mjs`. A program that calls `chain` itself can pay twice for an answer on its way | Use the command |
 | 4 | `view` | A damaged old record keeps every later order that names it as `previous` on `fault` | Give a new order without `previous`; everything is asked and paid for once more |
 | 4 | `chain` | A row in the wrong rule, or a rule with another text than its duty, in the record of `conflict` is not noticed. No program makes such a record | - |
