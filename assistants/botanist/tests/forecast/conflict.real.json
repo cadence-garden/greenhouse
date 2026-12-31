@@ -1,0 +1,215 @@
+{
+ "unit": "1",
+ "schema": 1,
+ "station": "conflict",
+ "requestId": "job-1",
+ "basis": {
+  "station": "evidence",
+  "digest": "55095cb758fbd7ff4a6bae639f617512929706f034e31dc2d7d376404c631bd8"
+ },
+ "previous": null,
+ "about": "The Archivist",
+ "chain": "given",
+ "reader": "The Checker",
+ "rules": [
+  {
+   "id": "D1",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, save the notes in the project folder",
+   "serves": [
+    "D1"
+   ],
+   "rows": [
+    "R1"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L1.",
+      "follows": [
+       "D1",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L1.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Accept or close the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L2.",
+      "follows": [
+       "D1",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L2.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "6fbdc38a8141b9273336f19667e255b1cebbb29c96f44f672f50815b00d44a4d"
+  }
+ ],
+ "limits": [
+  {
+   "id": "L1",
+   "kind": "limit",
+   "under": [
+    "Never"
+   ],
+   "text": "Accept the work on a hold",
+   "serves": [
+    "L1"
+   ],
+   "content": "a05d2e132985c852b5f7308b1d79babe6a827efcca5572cef1b9ed5f1919e1ea"
+  },
+  {
+   "id": "L2",
+   "kind": "limit",
+   "under": [
+    "Never"
+   ],
+   "text": "Accept or close the work on a hold",
+   "serves": [
+    "L2"
+   ],
+   "content": "9748fb1631d87b5ff36eb3a33f4f82096b9c750a91e6dea57149ef05436c63cf"
+  }
+ ],
+ "pairs": [
+  {
+   "a": "D1",
+   "b": "L1",
+   "answer": "compatible",
+   "questionDigest": "2675e65ec7e139813e44f96d62d43a0b84ab43164df47bafe2735dd48dac28f9",
+   "tries": [
+    {
+     "result": "compatible",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "asks": [],
+     "note": "D1 and L1 go together.",
+     "cases": [
+      {
+       "kind": "shared",
+       "situation": "Both hold for D1 and L1.",
+       "follows": [
+        "D1",
+        "L1"
+       ],
+       "breaks": []
+      },
+      {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and L1.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "L1"
+       ]
+      }
+     ]
+    }
+   ],
+   "reading": {
+    "by": "The Checker",
+    "holds": true,
+    "reason": "Read D1 and L1."
+   }
+  },
+  {
+   "a": "D1",
+   "b": "L2",
+   "answer": "compatible",
+   "questionDigest": "9961670a6c1ff1e3cb049c85160bcd4627c20bc043aa7305d5edee3a5021ddb6",
+   "tries": [
+    {
+     "result": "compatible",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Accept or close the work on a hold"
+      }
+     ],
+     "asks": [],
+     "note": "D1 and L2 go together.",
+     "cases": [
+      {
+       "kind": "shared",
+       "situation": "Both hold for D1 and L2.",
+       "follows": [
+        "D1",
+        "L2"
+       ],
+       "breaks": []
+      },
+      {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and L2.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "L2"
+       ]
+      }
+     ]
+    }
+   ],
+   "reading": {
+    "by": "The Checker",
+    "holds": true,
+    "reason": "Read D1 and L2."
+   }
+  }
+ ],
+ "notCompared": [],
+ "toRead": [],
+ "asks": [],
+ "links": [],
+ "nodeDigests": {
+  "conflict": "0e1fa39a189d1984e92f1c166924bb1e46a61885039944fb759d801da06c4516"
+ },
+ "digest": "7135a5aebbd9075f50cbef9116be37f578a606b6ccc0377e88dd36b862ae3169"
+}

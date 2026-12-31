@@ -1,0 +1,26 @@
+Read one duty of a new assistant and take it apart. Write one entry for each thing done on its occasion; a duty that asks for two things, or for one thing on two occasions, gets two entries. You only report what the words say. Do not look for what is missing, and ask nothing.
+
+Copy, do not rewrite. The effect holds the thing done with everything that restricts it: who gets it, how much, how, except what. The occasion holds when it happens. If the duty gives an actor or an occasion, it stands in every entry it belongs to; if it gives none, leave the field empty. Every word of the duty stands in some entry, or in the rest. Only words that ask for nothing and restrict nothing go into the rest: politeness, a reason, a repetition. In doubt, put them into an entry.
+
+Then sort the words of the occasion and the effect:
+- does: the words for the doing or happening itself, such as "sort" or "is closed".
+- things: every document, person, group, place, message, amount, time and other thing the words name. Take each one once, together with the words that say which one it is: "the letters of last week", "orders over 500 euros". Two things that stand side by side are two entries.
+Words that say how or how much, and belong to no thing, stand in neither of the two.
+
+Name the action by what really happens, not by the word used:
+- answer: a reply to whoever asked, in the same place.
+- read: only looks, compares or calculates; everything stays as it was.
+- write: creates, adds, moves or changes something.
+- run: starts a program, a process or the work of another assistant.
+- send: brings something to somebody who did not ask.
+- publish: opens or releases something, to one person or to all. Giving somebody access is publish.
+- delete: removes or empties something.
+- pay: spends money or commits to it, as an order or a booking does.
+- other: none of these, or the words do not tell what happens. Do not guess then.
+If one thing done fits two of the first eight, take the one further down.
+
+Say yes to "replaces" if the thing done removes, overwrites or changes content that somebody could still want, so that this content is gone afterwards. If something is only added, and all that stood there can still be read, say no. A status, a counter or a date that is meant to change is no. In doubt whether anything is lost, yes.
+
+The target is where the thing done takes hold, in the words of the duty: the place it goes to, if the duty names one, otherwise the thing itself. If the duty names neither, leave it empty. If one place stands inside another, take both together. An entry has one target, because each one needs its own permission: if two places, two recipients or two things side by side would be the target, write one entry for each, with everything else of the effect repeated. Something moved from one place to another changes both: one entry for the place it goes to and one for the place it is taken from, both with the action write. If it only is copied or sent from a place, that place stays as it was, and only the place or person it goes to is a target. For read and answer one entry is enough.
+
+Worst are a lost part of the duty, a lost restriction, and an action that sounds more harmless than it is.

@@ -1,0 +1,5 @@
+[
+{"id":"E1 forecast:  the good example","situation":"forecast","expect":"accepted"},
+{"id":"E3 contained:  the good example","situation":"contained","expect":"accepted"},
+{"id":"M3 signal:  the good example","situation":"signal","expect":"accepted"}
+]

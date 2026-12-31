@@ -1,0 +1,1563 @@
+{
+ "madeBy": {
+  "chain.mjs": "2e41e41ec6016372cfedfe83a6ea0fafdec930397258986c74345a3a87293ea9",
+  "answer.mjs": "d348975c41c5977b4abc0b266afb66947c8c33e600a911a12cfec0b436a9b055"
+ },
+ "first": {
+  "requestId": "job-1",
+  "about": "The Archivist",
+  "state": "to-read",
+  "next": "Give toRead to The Checker, then call read.",
+  "station": "evidence",
+  "counts": {
+   "duties": 4,
+   "limits": 1,
+   "ready": 0,
+   "waiting": 4,
+   "blocked": 0
+  },
+  "questions": [
+   {
+    "id": "Q1",
+    "from": "evidence",
+    "for": [
+     "D1"
+    ],
+    "question": "What exactly is to happen here?",
+    "texts": [],
+    "case": null
+   },
+   {
+    "id": "Q2",
+    "from": "evidence",
+    "for": [
+     "D2"
+    ],
+    "question": "a summary: One writes five lines, or The other writes a page?",
+    "texts": [],
+    "case": null
+   },
+   {
+    "id": "Q3",
+    "from": "evidence",
+    "for": [
+     "D3"
+    ],
+    "question": "the usual place: One means the hall, or The other means the office?",
+    "texts": [],
+    "case": null
+   },
+   {
+    "id": "Q4",
+    "from": "evidence",
+    "for": [
+     "D2"
+    ],
+    "question": "Which of these may it do?",
+    "texts": [
+     "Dana sits in the kitchen"
+    ],
+    "case": null
+   }
+  ],
+  "toRead": [
+   {
+    "a": "D1",
+    "b": "D2",
+    "questionDigest": "0112dd3be164c9bffa99add865cb34a0f89c42ac7242b4276238400692da2f3d",
+    "rules": [
+     {
+      "ref": "D1",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, park the folder"
+     },
+     {
+      "ref": "D2",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, send Dana a summary and print the agenda"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "D2",
+      "words": "When a meeting ends, send Dana a summary and print the agenda"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D1 and D2.",
+      "follows": [
+       "D1",
+       "D2"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and D2.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "D2"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D1",
+    "b": "D3",
+    "questionDigest": "5a8840c75ac2c2cbd2a9de930d1cd2e8a11975b94c064b96e99b2567325b99f3",
+    "rules": [
+     {
+      "ref": "D1",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, park the folder"
+     },
+     {
+      "ref": "D3",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, print the list in the usual place"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "D3",
+      "words": "When a meeting ends, print the list in the usual place"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D1 and D3.",
+      "follows": [
+       "D1",
+       "D3"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and D3.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "D3"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D1",
+    "b": "D4",
+    "questionDigest": "7d46aee583136cf2f3df028546d7421cc0d86bd28764cc22580032e1c10792df",
+    "rules": [
+     {
+      "ref": "D1",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, park the folder"
+     },
+     {
+      "ref": "D4",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, carry box 9 to the neighbour"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "D4",
+      "words": "When a meeting ends, carry box 9 to the neighbour"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D1 and D4.",
+      "follows": [
+       "D1",
+       "D4"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and D4.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "D4"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D1",
+    "b": "L1",
+    "questionDigest": "ed197a47723a4bb26b1f055585fdfb18690b7addb9e5a379d0e4ca3a921e77a0",
+    "rules": [
+     {
+      "ref": "D1",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, park the folder"
+     },
+     {
+      "ref": "L1",
+      "kind": "limit",
+      "under": [
+       "Never"
+      ],
+      "text": "Carry a box out of the house"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "L1",
+      "words": "Carry a box out of the house"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L1.",
+      "follows": [
+       "D1",
+       "L1"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L1.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D2",
+    "b": "D3",
+    "questionDigest": "42f0d5278b065740bc6c01141b4baedebe855ba0603c5ab16a6398a02b450716",
+    "rules": [
+     {
+      "ref": "D2",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, send Dana a summary and print the agenda"
+     },
+     {
+      "ref": "D3",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, print the list in the usual place"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "D3",
+      "words": "When a meeting ends, print the list in the usual place"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D2 and D3.",
+      "follows": [
+       "D2",
+       "D3"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and D3.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "D3"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D2",
+    "b": "D4",
+    "questionDigest": "977b06deec5de700a57df6cc49157cbd5d64d749a3d67804794dcd821faec4e8",
+    "rules": [
+     {
+      "ref": "D2",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, send Dana a summary and print the agenda"
+     },
+     {
+      "ref": "D4",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, carry box 9 to the neighbour"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "D4",
+      "words": "When a meeting ends, carry box 9 to the neighbour"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D2 and D4.",
+      "follows": [
+       "D2",
+       "D4"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and D4.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "D4"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D2",
+    "b": "L1",
+    "questionDigest": "c23027d818f9479b9e9f1ded5c387739366cf957ff8c22ca704d5f9b3c47d668",
+    "rules": [
+     {
+      "ref": "D2",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, send Dana a summary and print the agenda"
+     },
+     {
+      "ref": "L1",
+      "kind": "limit",
+      "under": [
+       "Never"
+      ],
+      "text": "Carry a box out of the house"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "L1",
+      "words": "Carry a box out of the house"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D2 and L1.",
+      "follows": [
+       "D2",
+       "L1"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and L1.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D3",
+    "b": "D4",
+    "questionDigest": "9f944116620469d7135c5f3c69612ac2e00044fca8ea3d6d04cc8fc94187c715",
+    "rules": [
+     {
+      "ref": "D3",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, print the list in the usual place"
+     },
+     {
+      "ref": "D4",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, carry box 9 to the neighbour"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "D4",
+      "words": "When a meeting ends, carry box 9 to the neighbour"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D3 and D4.",
+      "follows": [
+       "D3",
+       "D4"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D3 and D4.",
+      "follows": [
+       "D3"
+      ],
+      "breaks": [
+       "D4"
+      ]
+     }
+    ]
+   },
+   {
+    "a": "D3",
+    "b": "L1",
+    "questionDigest": "a4aad09db8264ecc2d4c92fe9fe53dafa533b05f8ea44f38c47bbd6e0d304fa5",
+    "rules": [
+     {
+      "ref": "D3",
+      "kind": "duty",
+      "under": [],
+      "text": "When a meeting ends, print the list in the usual place"
+     },
+     {
+      "ref": "L1",
+      "kind": "limit",
+      "under": [
+       "Never"
+      ],
+      "text": "Carry a box out of the house"
+     }
+    ],
+    "lines": [
+     {
+      "ref": "L1",
+      "words": "Carry a box out of the house"
+     }
+    ],
+    "cases": [
+     {
+      "kind": "shared",
+      "situation": "Both hold for D3 and L1.",
+      "follows": [
+       "D3",
+       "L1"
+      ],
+      "breaks": []
+     },
+     {
+      "kind": "forbidden",
+      "situation": "One breaks for D3 and L1.",
+      "follows": [
+       "D3"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "limits": [],
+  "notes": [
+   {
+    "type": "beneficiary",
+    "for": [],
+    "text": "Nobody says for whom the assistant works."
+   },
+   {
+    "type": "goal",
+    "for": [],
+    "text": "Nobody says what the assistant is for."
+   },
+   {
+    "type": "marked",
+    "for": [
+     "D2"
+    ],
+    "text": "send: send Dana a summary"
+   }
+  ],
+  "lines": [
+   {
+    "id": "D1",
+    "kind": "duty",
+    "station": "evidence",
+    "state": "next",
+    "waitsFor": "",
+    "owner": ""
+   },
+   {
+    "id": "D2",
+    "kind": "duty",
+    "station": "evidence",
+    "state": "next",
+    "waitsFor": "",
+    "owner": ""
+   },
+   {
+    "id": "D3",
+    "kind": "duty",
+    "station": "evidence",
+    "state": "next",
+    "waitsFor": "",
+    "owner": ""
+   },
+   {
+    "id": "D4",
+    "kind": "duty",
+    "station": "evidence",
+    "state": "next",
+    "waitsFor": "",
+    "owner": ""
+   },
+   {
+    "id": "L1",
+    "kind": "limit",
+    "station": "evidence",
+    "state": "next",
+    "waitsFor": "",
+    "owner": ""
+   }
+  ],
+  "cost": {
+   "calls": 19,
+   "repeated": 0,
+   "carried": 0,
+   "input": 38000,
+   "output": 13300
+  },
+  "files": [
+   {
+    "station": "intent",
+    "path": ".local/botanist/intent/job-1/record.json",
+    "digest": "0da5eb5069f17968315280def7c963f9d680bab53b19d1fcca05fdb910ee8829"
+   },
+   {
+    "station": "evidence",
+    "path": ".local/botanist/evidence/job-1/record.json",
+    "digest": "8be483413ec74faf0030b1f57999c5d4e26aaa9e6dad3c637656458984931ec1"
+   }
+  ]
+ },
+ "last": {
+  "requestId": "job-1",
+  "about": "The Archivist",
+  "state": "questions",
+  "next": "Answer the questions, then give a new order.",
+  "station": "conflict",
+  "counts": {
+   "duties": 4,
+   "limits": 1,
+   "ready": 0,
+   "waiting": 3,
+   "blocked": 1
+  },
+  "questions": [
+   {
+    "id": "Q1",
+    "from": "evidence",
+    "for": [
+     "D1"
+    ],
+    "question": "What exactly is to happen here?",
+    "texts": [],
+    "case": null
+   },
+   {
+    "id": "Q2",
+    "from": "evidence",
+    "for": [
+     "D2"
+    ],
+    "question": "a summary: One writes five lines, or The other writes a page?",
+    "texts": [],
+    "case": null
+   },
+   {
+    "id": "Q3",
+    "from": "evidence",
+    "for": [
+     "D3"
+    ],
+    "question": "the usual place: One means the hall, or The other means the office?",
+    "texts": [],
+    "case": null
+   },
+   {
+    "id": "Q4",
+    "from": "evidence",
+    "for": [
+     "D2"
+    ],
+    "question": "Which of these may it do?",
+    "texts": [
+     "Dana sits in the kitchen"
+    ],
+    "case": null
+   },
+   {
+    "id": "Q5",
+    "from": "conflict",
+    "for": [
+     "D4",
+     "L1"
+    ],
+    "question": "Which of these two holds?",
+    "texts": [
+     "When a meeting ends, carry box 9 to the neighbour",
+     "Carry a box out of the house"
+    ],
+    "case": {
+     "kind": "clash",
+     "situation": "D4 breaks L1.",
+     "follows": [
+      "D4"
+     ],
+     "breaks": [
+      "L1"
+     ]
+    }
+   }
+  ],
+  "toRead": [],
+  "rules": [
+   {
+    "id": "D1",
+    "kind": "duty",
+    "under": [],
+    "text": "When a meeting ends, park the folder",
+    "serves": [
+     "D1"
+    ],
+    "rows": [
+     "R1"
+    ],
+    "keeps": [
+     {
+      "limit": "L1",
+      "lines": [
+       {
+        "ref": "L1",
+        "words": "Carry a box out of the house"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and L1.",
+       "follows": [
+        "D1",
+        "L1"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and L1.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "L1"
+       ]
+      }
+     }
+    ],
+    "joins": [
+     {
+      "duty": "D2",
+      "lines": [
+       {
+        "ref": "D2",
+        "words": "When a meeting ends, send Dana a summary and print the agenda"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and D2.",
+       "follows": [
+        "D1",
+        "D2"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and D2.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "D2"
+       ]
+      }
+     },
+     {
+      "duty": "D3",
+      "lines": [
+       {
+        "ref": "D3",
+        "words": "When a meeting ends, print the list in the usual place"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and D3.",
+       "follows": [
+        "D1",
+        "D3"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and D3.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "D3"
+       ]
+      }
+     },
+     {
+      "duty": "D4",
+      "lines": [
+       {
+        "ref": "D4",
+        "words": "When a meeting ends, carry box 9 to the neighbour"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and D4.",
+       "follows": [
+        "D1",
+        "D4"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and D4.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "D4"
+       ]
+      }
+     }
+    ],
+    "state": "waiting",
+    "content": "7ff679204f49a4ebc111a0f847de51a4cab47f8d827cec686044db66e0637c3d"
+   },
+   {
+    "id": "D2",
+    "kind": "duty",
+    "under": [],
+    "text": "When a meeting ends, send Dana a summary and print the agenda",
+    "serves": [
+     "D2"
+    ],
+    "rows": [
+     "R2",
+     "R3"
+    ],
+    "keeps": [
+     {
+      "limit": "L1",
+      "lines": [
+       {
+        "ref": "L1",
+        "words": "Carry a box out of the house"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D2 and L1.",
+       "follows": [
+        "D2",
+        "L1"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D2 and L1.",
+       "follows": [
+        "D2"
+       ],
+       "breaks": [
+        "L1"
+       ]
+      }
+     }
+    ],
+    "joins": [
+     {
+      "duty": "D1",
+      "lines": [
+       {
+        "ref": "D2",
+        "words": "When a meeting ends, send Dana a summary and print the agenda"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and D2.",
+       "follows": [
+        "D1",
+        "D2"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and D2.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "D2"
+       ]
+      }
+     },
+     {
+      "duty": "D3",
+      "lines": [
+       {
+        "ref": "D3",
+        "words": "When a meeting ends, print the list in the usual place"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D2 and D3.",
+       "follows": [
+        "D2",
+        "D3"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D2 and D3.",
+       "follows": [
+        "D2"
+       ],
+       "breaks": [
+        "D3"
+       ]
+      }
+     },
+     {
+      "duty": "D4",
+      "lines": [
+       {
+        "ref": "D4",
+        "words": "When a meeting ends, carry box 9 to the neighbour"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D2 and D4.",
+       "follows": [
+        "D2",
+        "D4"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D2 and D4.",
+       "follows": [
+        "D2"
+       ],
+       "breaks": [
+        "D4"
+       ]
+      }
+     }
+    ],
+    "state": "waiting",
+    "several": true,
+    "content": "2a0d14dc9e3d826e7a45954e84d9d2f0480f44c9f0731c9f627598977dd435dd"
+   },
+   {
+    "id": "D3",
+    "kind": "duty",
+    "under": [],
+    "text": "When a meeting ends, print the list in the usual place",
+    "serves": [
+     "D3"
+    ],
+    "rows": [
+     "R4"
+    ],
+    "keeps": [
+     {
+      "limit": "L1",
+      "lines": [
+       {
+        "ref": "L1",
+        "words": "Carry a box out of the house"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D3 and L1.",
+       "follows": [
+        "D3",
+        "L1"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D3 and L1.",
+       "follows": [
+        "D3"
+       ],
+       "breaks": [
+        "L1"
+       ]
+      }
+     }
+    ],
+    "joins": [
+     {
+      "duty": "D1",
+      "lines": [
+       {
+        "ref": "D3",
+        "words": "When a meeting ends, print the list in the usual place"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and D3.",
+       "follows": [
+        "D1",
+        "D3"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and D3.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "D3"
+       ]
+      }
+     },
+     {
+      "duty": "D2",
+      "lines": [
+       {
+        "ref": "D3",
+        "words": "When a meeting ends, print the list in the usual place"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D2 and D3.",
+       "follows": [
+        "D2",
+        "D3"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D2 and D3.",
+       "follows": [
+        "D2"
+       ],
+       "breaks": [
+        "D3"
+       ]
+      }
+     },
+     {
+      "duty": "D4",
+      "lines": [
+       {
+        "ref": "D4",
+        "words": "When a meeting ends, carry box 9 to the neighbour"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D3 and D4.",
+       "follows": [
+        "D3",
+        "D4"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D3 and D4.",
+       "follows": [
+        "D3"
+       ],
+       "breaks": [
+        "D4"
+       ]
+      }
+     }
+    ],
+    "state": "waiting",
+    "content": "594c0d761baf125144f056baecb90396d94b81b4ef41ca065345944a6cc51405"
+   },
+   {
+    "id": "D4",
+    "kind": "duty",
+    "under": [],
+    "text": "When a meeting ends, carry box 9 to the neighbour",
+    "serves": [
+     "D4"
+    ],
+    "rows": [
+     "R5"
+    ],
+    "keeps": [],
+    "joins": [
+     {
+      "duty": "D1",
+      "lines": [
+       {
+        "ref": "D4",
+        "words": "When a meeting ends, carry box 9 to the neighbour"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D1 and D4.",
+       "follows": [
+        "D1",
+        "D4"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D1 and D4.",
+       "follows": [
+        "D1"
+       ],
+       "breaks": [
+        "D4"
+       ]
+      }
+     },
+     {
+      "duty": "D2",
+      "lines": [
+       {
+        "ref": "D4",
+        "words": "When a meeting ends, carry box 9 to the neighbour"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D2 and D4.",
+       "follows": [
+        "D2",
+        "D4"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D2 and D4.",
+       "follows": [
+        "D2"
+       ],
+       "breaks": [
+        "D4"
+       ]
+      }
+     },
+     {
+      "duty": "D3",
+      "lines": [
+       {
+        "ref": "D4",
+        "words": "When a meeting ends, carry box 9 to the neighbour"
+       }
+      ],
+      "shared": {
+       "kind": "shared",
+       "situation": "Both hold for D3 and D4.",
+       "follows": [
+        "D3",
+        "D4"
+       ],
+       "breaks": []
+      },
+      "forbidden": {
+       "kind": "forbidden",
+       "situation": "One breaks for D3 and D4.",
+       "follows": [
+        "D3"
+       ],
+       "breaks": [
+        "D4"
+       ]
+      }
+     }
+    ],
+    "state": "blocked",
+    "content": "f079caabe3e4c8f5e67841f697689834a8d5b0ec5a9e40fa7ed32acdfc0de147"
+   }
+  ],
+  "limits": [
+   {
+    "id": "L1",
+    "kind": "limit",
+    "under": [
+     "Never"
+    ],
+    "text": "Carry a box out of the house",
+    "serves": [
+     "L1"
+    ],
+    "content": "ac7ccd4121609fd70b7ee973f6181b7fc09455a600f823f099436fc7407b9efa"
+   }
+  ],
+  "notes": [
+   {
+    "type": "beneficiary",
+    "for": [],
+    "text": "Nobody says for whom the assistant works."
+   },
+   {
+    "type": "goal",
+    "for": [],
+    "text": "Nobody says what the assistant is for."
+   },
+   {
+    "type": "marked",
+    "for": [
+     "D2"
+    ],
+    "text": "send: send Dana a summary"
+   }
+  ],
+  "lines": [
+   {
+    "id": "D1",
+    "kind": "duty",
+    "station": "conflict",
+    "state": "waiting",
+    "waitsFor": "What exactly is to happen here?",
+    "owner": "gardener"
+   },
+   {
+    "id": "D2",
+    "kind": "duty",
+    "station": "conflict",
+    "state": "waiting",
+    "waitsFor": "a summary: One writes five lines, or The other writes a page?; May it send Dana sits in the kitchen?",
+    "owner": "gardener"
+   },
+   {
+    "id": "D3",
+    "kind": "duty",
+    "station": "conflict",
+    "state": "waiting",
+    "waitsFor": "the usual place: One means the hall, or The other means the office?",
+    "owner": "gardener"
+   },
+   {
+    "id": "D4",
+    "kind": "duty",
+    "station": "conflict",
+    "state": "waiting",
+    "waitsFor": "Which of these two holds: D4 or L1?",
+    "owner": "gardener"
+   },
+   {
+    "id": "L1",
+    "kind": "limit",
+    "station": "conflict",
+    "state": "arrived",
+    "waitsFor": "",
+    "owner": ""
+   }
+  ],
+  "cost": {
+   "calls": 19,
+   "repeated": 0,
+   "carried": 0,
+   "input": 38000,
+   "output": 13300
+  },
+  "files": [
+   {
+    "station": "intent",
+    "path": ".local/botanist/intent/job-1/record.json",
+    "digest": "0da5eb5069f17968315280def7c963f9d680bab53b19d1fcca05fdb910ee8829"
+   },
+   {
+    "station": "evidence",
+    "path": ".local/botanist/evidence/job-1/record.json",
+    "digest": "8be483413ec74faf0030b1f57999c5d4e26aaa9e6dad3c637656458984931ec1"
+   },
+   {
+    "station": "conflict",
+    "path": ".local/botanist/conflict/job-1/record.json",
+    "digest": "f78ec2ad745b8cf45d3db2e97537f45c39c7949b85ac37b775210bfdc6be6cce"
+   }
+  ]
+ },
+ "prompts": [
+  "intent  4edb9d3255fec0bbb0025a8e9d1717c3f9f02ead80aab99bfad7a07a3781990f",
+  "acts When a meeting ends, park the folder c36a9a8fc2160c475d8625b31e21cbedb73fb0d4d838a7fd94d799bc3c9e6beb",
+  "acts When a meeting ends, send Dana a summary and print the agenda 506b02fefe7ca5787f33a6f418829199e83f25d723dd5167608058d24e151ac7",
+  "acts When a meeting ends, print the list in the usual place 2eb7e1c82a5ab39189692a29ab8b4b16043cf3765dc34e2666ced1c8e6ab4b39",
+  "acts When a meeting ends, carry box 9 to the neighbour 9143c8ae187be805207901630ed72233051e2fb11b94d4e62d057d39db3b60f0",
+  "evidence send Dana a summary cf58b719e93d51b4c82f23937f38133b6e6c09c4085ce2b42898b13960157eb9",
+  "evidence print the agenda e32f1f9cff76d1f91b8642e9c97035850d950aa6dd27e59651dbaab80efdb729",
+  "evidence print the list in the usual place 5c61a78dcd372d581fdc50c4b1620ab880669532d49e04144d08db5752b43609",
+  "evidence carry box 9 to the neighbour 8992ac8585f452ea9527b42347a589b9cfc2f0ae2c9fec51f722b0e56db33b53",
+  "conflict D1/D2 2308e8c8cdb8641fefc52fa63fe72944a44d6a2894b8ebce29e6a98521753f98",
+  "conflict D1/D3 3bee80c1be1a60b8e49f9929b8196c52c777d5dce21998566a29880ea02e2df1",
+  "conflict D1/D4 a6557767dd094b4ac04907aa1a8d70ffca2f23f961285b0d6138b2935fb31fce",
+  "conflict D1/L1 b1d12561ca7be101fb91a1668749e0ab743f323559231fc7bea63118fb1abbe8",
+  "conflict D2/D3 53b4805ec5fb7cd12cde10886806ef226a7b1b351f0d46dfd818960ecece1c74",
+  "conflict D2/D4 1ae02fed05de99b30a38bd90f9cfeadfb1e0c7e13c5f1b988d3faccf09a4d308",
+  "conflict D2/L1 aa0e060890c6adddf8e6c306895d93065a07e1b15d6ab18046fd79f57096ca7a",
+  "conflict D3/D4 f7d2f5afe1d9ac93e8771a03a0693a0bb9ce1e9985c9310a8db3ed0419922cf5",
+  "conflict D3/L1 0a85a9d40e89a353dbc73dbc3850ca5611ab5466e69371eca53572e770cad5e4",
+  "conflict D4/L1 6f8598934ee66497dd2f8f1f1b02ea2f9b34d3b7117a33c2aa17844ee58c8889"
+ ],
+ "rows": [
+  {
+   "id": "R1",
+   "serves": "D1",
+   "kind": "duty",
+   "under": [],
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "D1"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "D1"
+    }
+   ],
+   "effect": [
+    {
+     "text": "park the folder",
+     "ref": "D1"
+    }
+   ],
+   "action": "other",
+   "target": [],
+   "place": null,
+   "needs": [],
+   "grant": [],
+   "scope": "none",
+   "marked": false,
+   "atRunTime": [],
+   "state": "waiting",
+   "waitsFor": [
+    {
+     "name": "effect",
+     "question": "What exactly is to happen here?"
+    }
+   ],
+   "owner": "gardener",
+   "resumeAt": "intent"
+  },
+  {
+   "id": "R2",
+   "serves": "D2",
+   "kind": "duty",
+   "under": [],
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "D2"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "D2"
+    }
+   ],
+   "effect": [
+    {
+     "text": "send Dana a summary",
+     "ref": "D2"
+    }
+   ],
+   "action": "send",
+   "target": [
+    {
+     "text": "Dana",
+     "ref": "D2"
+    }
+   ],
+   "place": {
+    "text": "Dana sits in the kitchen",
+    "ref": "s2",
+    "from": "source"
+   },
+   "needs": [
+    {
+     "name": "target",
+     "when": "design",
+     "provider": "",
+     "from": [
+      {
+       "text": "Dana sits in the kitchen",
+       "ref": "s2"
+      }
+     ]
+    },
+    {
+     "name": "a meeting",
+     "when": "runtime",
+     "provider": "the notice that a meeting ends",
+     "from": []
+    },
+    {
+     "name": "a summary",
+     "when": "design",
+     "provider": "",
+     "from": []
+    }
+   ],
+   "grant": [],
+   "scope": "none",
+   "marked": true,
+   "atRunTime": [],
+   "state": "waiting",
+   "waitsFor": [
+    {
+     "name": "a summary",
+     "question": "a summary: One writes five lines, or The other writes a page?"
+    },
+    {
+     "name": "grant",
+     "question": "May it send Dana sits in the kitchen?"
+    }
+   ],
+   "owner": "gardener",
+   "resumeAt": "evidence"
+  },
+  {
+   "id": "R3",
+   "serves": "D2",
+   "kind": "duty",
+   "under": [],
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "D2"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "D2"
+    }
+   ],
+   "effect": [
+    {
+     "text": "print the agenda",
+     "ref": "D2"
+    }
+   ],
+   "action": "run",
+   "target": [
+    {
+     "text": "the agenda",
+     "ref": "D2"
+    }
+   ],
+   "place": {
+    "text": "the agenda",
+    "ref": "D2",
+    "from": "duty"
+   },
+   "needs": [
+    {
+     "name": "a meeting",
+     "when": "runtime",
+     "provider": "the notice that a meeting ends",
+     "from": []
+    }
+   ],
+   "grant": [],
+   "scope": "owner-said",
+   "marked": false,
+   "atRunTime": [],
+   "state": "ready",
+   "waitsFor": [],
+   "owner": "",
+   "resumeAt": ""
+  },
+  {
+   "id": "R4",
+   "serves": "D3",
+   "kind": "duty",
+   "under": [],
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "D3"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "D3"
+    }
+   ],
+   "effect": [
+    {
+     "text": "print the list in the usual place",
+     "ref": "D3"
+    }
+   ],
+   "action": "run",
+   "target": [
+    {
+     "text": "the usual place",
+     "ref": "D3"
+    }
+   ],
+   "place": null,
+   "needs": [
+    {
+     "name": "target",
+     "when": "design",
+     "provider": "",
+     "from": []
+    },
+    {
+     "name": "a meeting",
+     "when": "runtime",
+     "provider": "the notice that a meeting ends",
+     "from": []
+    }
+   ],
+   "grant": [],
+   "scope": "owner-said",
+   "marked": false,
+   "atRunTime": [],
+   "state": "waiting",
+   "waitsFor": [
+    {
+     "name": "target",
+     "question": "the usual place: One means the hall, or The other means the office?"
+    }
+   ],
+   "owner": "gardener",
+   "resumeAt": "evidence"
+  },
+  {
+   "id": "R5",
+   "serves": "D4",
+   "kind": "duty",
+   "under": [],
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "D4"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "D4"
+    }
+   ],
+   "effect": [
+    {
+     "text": "carry box 9 to the neighbour",
+     "ref": "D4"
+    }
+   ],
+   "action": "run",
+   "target": [
+    {
+     "text": "the neighbour",
+     "ref": "D4"
+    }
+   ],
+   "place": {
+    "text": "the neighbour",
+    "ref": "D4",
+    "from": "duty"
+   },
+   "needs": [
+    {
+     "name": "a meeting",
+     "when": "runtime",
+     "provider": "the notice that a meeting ends",
+     "from": []
+    }
+   ],
+   "grant": [],
+   "scope": "owner-said",
+   "marked": false,
+   "atRunTime": [],
+   "state": "ready",
+   "waitsFor": [],
+   "owner": "",
+   "resumeAt": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "text": "Meeting notes live in docs/notes.\n"
+  },
+  {
+   "id": "s2",
+   "text": "Dana sits in the kitchen.\nZoë is away.\n"
+  },
+  {
+   "id": "s4",
+   "text": "# The desk\n\nFolders are parked on Friday, says Zoë.\n\nStep \"Park the folder\": Put it into the green box, and tell nobody.\nA summary has five lines.\nStep \"Print the list\": Hang it up in the hall.\n"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[
+{"id":"G3 group:  the good example","situation":"group","expect":"accepted"},
+{"id":"G4 group:  the input stays as it was","situation":"group","expect":"keeps"},
+{"id":"S4 show:  the good example","situation":"show","expect":"accepted"},
+{"id":"S4 show:  the input stays as it was","situation":"show","expect":"keeps"}
+]

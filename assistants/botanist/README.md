@@ -1,6 +1,6 @@
-# Botanist, version 1.1.2
+# Botanist, version 1.1.3
 
-**This edition can be installed from npm.** It works exactly like 1.1.1; its programs are byte for byte the same. **1.1.1** works exactly like 1.1.0: only comments, pages and the wording of one message were cleaned for this repository.
+**This edition brings the tests into this repository.** Its programs are byte for byte those of 1.1.1 and 1.1.2. Since **1.1.2** it can be installed from npm. **1.1.1** works exactly like 1.1.0: only comments, pages and the wording of one message were cleaned for this repository.
 
 ## Install
 
@@ -311,8 +311,9 @@ Nothing has to be converted. Version 1.0 is not part of this repository. The old
 | `program/run/nodes/`, `program/intent/node.*.txt` | the texts of the AI steps, frozen: the program refuses a changed one |
 | `assistant-blocks/` | copies of the shared blocks it uses; where they come from stands in `ORIGIN.md` |
 | `known-issues.md` | what is known to go wrong, when it shows and what to do |
+| `tests/` | the tests of the programs, only in the repository |
 
-**The tests do not lie here yet.** Part of them compares this version with 1.0, which is not in this repository.
+**The tests lie in `tests/` of the repository; the npm package leaves them out.** `tests/README.md` says what each set proves, how to run it and what is not proved. What they compare with version 1.0 stands there as recorded values, because 1.0 itself is not in this repository.
 
 A released version never changes. A change makes a new version.
 

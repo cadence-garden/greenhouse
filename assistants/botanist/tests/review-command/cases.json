@@ -1,0 +1,4 @@
+[
+{"id":"C1 review:  the good example","situation":"review","expect":"accepted"},
+{"id":"C4 review: file missing","situation":"review","drop":["file"],"expect":"refused"}
+]

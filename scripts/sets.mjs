@@ -23,17 +23,40 @@ export const SETS = {
   "case-author/sum": "sum.mjs",
   "case-author/command": "author.mjs",
   "case-author/no-adapter": "author.mjs",
+  "botanist/chain": "program/chain/index.mjs",
+  "botanist/not-ordered": "program/chain/index.mjs",
+  "botanist/not-ordered-signs": "program/chain/index.mjs",
+  "botanist/forecast": "program/chain/index.mjs",
+  "botanist/near": "program/chain/near.mjs",
+  "botanist/run": "program/run/index.mjs",
+  "botanist/per-call": "program/run/index.mjs",
+  "botanist/small-way": "program",
+  "botanist/answer": "program/answer/index.mjs",
+  "botanist/command": "program/botanist.mjs",
+  "botanist/review-command": "program/botanist.mjs",
+  "botanist/review-show": "program/review/index.mjs",
+  "botanist/readme": "README.md",
+  "botanist/intent-execute": "program/intent/index.mjs",
+  "botanist/intent-state": "program/intent/state.mjs",
 };
 export const folderOf = (set) => { const [assistant, name] = set.split("/"); return path.join(home, assistant, "tests", name); };
 export const filesOf = (set) => fs.readdirSync(folderOf(set)).filter((file) => file.endsWith(".test.mjs")).sort();
 
 // Each part is one machine. The two files of "proof" take longer than all other sets together, so each has a part of its own
 const PROOF = "test-author/proof";
+// The sets of the Botanist, in parts of about the same length
+const BOTANIST = [
+  ["chain", "chain"],
+  ["run and intent", "run", "intent-execute", "intent-state"],
+  ["answer, small way and command", "answer", "small-way", "command"],
+  ["calls, forecast and the rest", "per-call", "forecast", "not-ordered", "not-ordered-signs", "near", "readme", "review-command", "review-show"],
+];
 const of = (assistant) => Object.keys(SETS).filter((set) => set.startsWith(`${assistant}/`) && set !== PROOF);
 export const PARTS = [
   ...filesOf(PROOF).map((file) => ({ assistant: "test-author", part: `test-author, proof, ${file.split(".")[0]}`, sets: [`${PROOF}:${file}`] })),
   { assistant: "test-author", part: "test-author, all other sets", sets: of("test-author") },
   { assistant: "case-author", part: "case-author, all sets", sets: of("case-author") },
+  ...BOTANIST.map(([what, ...sets]) => ({ assistant: "botanist", part: `botanist, ${what}`, sets: sets.map((set) => `botanist/${set}`) })),
 ];
 
 // Everything below tests/ whose name looks like a test, wherever it lies and whatever its ending: <assistant>/<set>:<file>

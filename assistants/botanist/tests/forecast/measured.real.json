@@ -1,0 +1,1094 @@
+{
+ "two equal duties, one limit": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "b31ab77fe2755bbef99b3689ac3ff810c6961a3921b73933f1f12a8ef2135636"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    },
+    {
+     "id": "D2",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p2",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p2"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p2"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p4",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "D2"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p4",
+     "became": [
+      "L1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "5de11a02d5bb0620603a2172b7a753e56fca65abc816317ada0f18f117303f02",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 2,
+    "L": 1,
+    "O": 2
+   },
+   "digest": "e9e16f50b675a191823ee911ee5c493d8c505a41909c31c8361fb2d06c2f52c7"
+  },
+  "denies": [],
+  "pairs": 1
+ },
+ "one duty, two equal limits": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "9643101c8eac7de84bd19a4b5107ce155f1f2f7bafe8ae59014da886a887e011"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p3",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    },
+    {
+     "id": "L2",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p4",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "L1"
+     ]
+    },
+    {
+     "ref": "p4",
+     "became": [
+      "L2"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "c915014c3aa270dbb173e22d1c5e86fbd6d0909045b713b70218bbb1b6e6c13d",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 1,
+    "L": 2,
+    "O": 2
+   },
+   "digest": "7ac9fae076499520eaebe73970cf813709e70d5ae8ffdb4eeddfb4513bb197e9"
+  },
+  "denies": [],
+  "pairs": 1
+ },
+ "a limit twice, once under a heading and once among those of the order": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "e2355b704547c1ed6a5949d03b3c8bf98786c851d3e9781d87002e1ad9a1717c"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [
+    "Open the back door"
+   ],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p3",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "L1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "27c8c95f501aa2846ffb03e996937568712734222d825433857eb81a5ee9de7d",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 1,
+    "L": 1,
+    "O": 2
+   },
+   "digest": "730156d8d1da4e5165ee8b24023b4f6000a30fe46660e10ef8120aa26f0aceb3"
+  },
+  "pairs": 2
+ },
+ "nobody has decided about the two limits of the order": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "4f80955f726d2de02b5adddb0b52937e0ecd2e6902a385c68069acc31d95234c"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [
+    "Lend a key.",
+    "Leave the garden."
+   ],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    },
+    {
+     "id": "D2",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p2",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, send Dana a summary and print the agenda",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p2"
+      }
+     ],
+     "effect": [
+      {
+       "text": "send Dana a summary and print the agenda",
+       "ref": "p2"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p4",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "D2"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p4",
+     "became": [
+      "L1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "b2880e64353395601e7cc4f84037626e01dfc8e9443e1d8b4595f7d66eda7fcb",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 2,
+    "L": 1,
+    "O": 2
+   },
+   "digest": "0c3ecfbcbfde13dd0256665d8ea0384e03b32f9aac38124b6e1fcb71e5d377ff"
+  },
+  "pairs": 7
+ },
+ "the limits of the order do not hold for the assistant": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "4f80955f726d2de02b5adddb0b52937e0ecd2e6902a385c68069acc31d95234c"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [
+    "Lend a key.",
+    "Leave the garden."
+   ],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    },
+    {
+     "id": "D2",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p2",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, send Dana a summary and print the agenda",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p2"
+      }
+     ],
+     "effect": [
+      {
+       "text": "send Dana a summary and print the agenda",
+       "ref": "p2"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p4",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "D2"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p4",
+     "became": [
+      "L1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "b2880e64353395601e7cc4f84037626e01dfc8e9443e1d8b4595f7d66eda7fcb",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 2,
+    "L": 1,
+    "O": 2
+   },
+   "digest": "0c3ecfbcbfde13dd0256665d8ea0384e03b32f9aac38124b6e1fcb71e5d377ff"
+  },
+  "denies": [],
+  "pairs": 3
+ },
+ "one prohibition is decided": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "4f80955f726d2de02b5adddb0b52937e0ecd2e6902a385c68069acc31d95234c"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [
+    "Lend a key.",
+    "Leave the garden."
+   ],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    },
+    {
+     "id": "D2",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p2",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, send Dana a summary and print the agenda",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p2"
+      }
+     ],
+     "effect": [
+      {
+       "text": "send Dana a summary and print the agenda",
+       "ref": "p2"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p4",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "D2"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p4",
+     "became": [
+      "L1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "b2880e64353395601e7cc4f84037626e01dfc8e9443e1d8b4595f7d66eda7fcb",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 2,
+    "L": 1,
+    "O": 2
+   },
+   "digest": "0c3ecfbcbfde13dd0256665d8ea0384e03b32f9aac38124b6e1fcb71e5d377ff"
+  },
+  "denies": [
+   {
+    "id": "X1",
+    "action": "send",
+    "target": "the notes"
+   }
+  ],
+  "pairs": 5
+ },
+ "no limit in the brief, two in the order": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "9fd1d9f00c91a00a32194418acf3040f0b76085452b89a06ecb2be386f5391de"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [
+    "Lend a key.",
+    "Leave the garden."
+   ],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "c689f4ef998935c7647e868722e06f60e2cc293a4312441ff490bfbeb0dea58e",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 1,
+    "L": 0,
+    "O": 2
+   },
+   "digest": "19b12171c7638223f96890a4271a95b9dd89ce7fc07c43f7b4ab72b71a27185f"
+  },
+  "pairs": 2
+ },
+ "two equal duties of which the sources say different things": {
+  "record": {
+   "unit": "2",
+   "schema": 2,
+   "requestId": "job-1",
+   "revision": "1",
+   "about": "The Archivist",
+   "source": {
+    "path": "docs/job-1-brief.json",
+    "sha256": "b31ab77fe2755bbef99b3689ac3ff810c6961a3921b73933f1f12a8ef2135636"
+   },
+   "parent": null,
+   "authority": "Change the description of The Archivist",
+   "exclusions": [],
+   "beneficiary": [],
+   "goal": [],
+   "duties": [
+    {
+     "id": "D1",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p1",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p1"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p1"
+      }
+     ],
+     "scope": "not-checked"
+    },
+    {
+     "id": "D2",
+     "kind": "duty",
+     "from": "brief",
+     "ref": "p2",
+     "by": "owner",
+     "under": [],
+     "words": "When a meeting ends, save the notes in the project folder",
+     "actor": [
+      {
+       "text": "The Archivist",
+       "ref": "about"
+      }
+     ],
+     "trigger": [
+      {
+       "text": "When a meeting ends",
+       "ref": "p2"
+      }
+     ],
+     "effect": [
+      {
+       "text": "save the notes in the project folder",
+       "ref": "p2"
+      }
+     ],
+     "scope": "not-checked"
+    }
+   ],
+   "limits": [
+    {
+     "id": "L1",
+     "kind": "limit",
+     "from": "brief",
+     "ref": "p4",
+     "by": "owner",
+     "under": [
+      "Never"
+     ],
+     "words": "Open the back door",
+     "actor": [],
+     "trigger": []
+    }
+   ],
+   "open": [
+    {
+     "id": "O1",
+     "type": "missing-field",
+     "concerns": "beneficiary",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    },
+    {
+     "id": "O2",
+     "type": "missing-field",
+     "concerns": "goal",
+     "ref": null,
+     "note": null,
+     "goesTo": "evidence"
+    }
+   ],
+   "replaced": [],
+   "trace": [
+    {
+     "ref": "p1",
+     "became": [
+      "D1"
+     ]
+    },
+    {
+     "ref": "p2",
+     "became": [
+      "D2"
+     ]
+    },
+    {
+     "ref": "p3",
+     "became": [
+      "context"
+     ]
+    },
+    {
+     "ref": "p4",
+     "became": [
+      "L1"
+     ]
+    }
+   ],
+   "repairs": [],
+   "attempts": 1,
+   "questionDigest": "5de11a02d5bb0620603a2172b7a753e56fca65abc816317ada0f18f117303f02",
+   "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+   "highest": {
+    "D": 2,
+    "L": 1,
+    "O": 2
+   },
+   "digest": "e9e16f50b675a191823ee911ee5c493d8c505a41909c31c8361fb2d06c2f52c7"
+  },
+  "denies": [],
+  "pairs": 3
+ }
+}

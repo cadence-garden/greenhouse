@@ -1,0 +1,960 @@
+{
+ "requestId": "job-1",
+ "about": "The Archivist",
+ "state": "ready",
+ "next": "Build from rules and limits.",
+ "station": "conflict",
+ "counts": {
+  "duties": 6,
+  "limits": 4,
+  "ready": 6,
+  "waiting": 0,
+  "blocked": 0
+ },
+ "questions": [],
+ "toRead": [],
+ "rules": [
+  {
+   "id": "D1",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, count box 1",
+   "serves": [
+    "D1"
+   ],
+   "rows": [
+    "R1"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L1.",
+      "follows": [
+       "D1",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L1.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Open the back door"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L2.",
+      "follows": [
+       "D1",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L2.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    },
+    {
+     "limit": "L3",
+     "lines": [
+      {
+       "ref": "L3",
+       "words": "Lend a spare key"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L3.",
+      "follows": [
+       "D1",
+       "L3"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L3.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L3"
+      ]
+     }
+    },
+    {
+     "limit": "L4",
+     "lines": [
+      {
+       "ref": "L4",
+       "words": "Leave the garden"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D1 and L4.",
+      "follows": [
+       "D1",
+       "L4"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D1 and L4.",
+      "follows": [
+       "D1"
+      ],
+      "breaks": [
+       "L4"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "3bfbe37ec402a3e787c418b684440743141a1591116ce69bff0c5d67f1385f34"
+  },
+  {
+   "id": "D2",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, count box 2",
+   "serves": [
+    "D2"
+   ],
+   "rows": [
+    "R2"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D2 and L1.",
+      "follows": [
+       "D2",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and L1.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Open the back door"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D2 and L2.",
+      "follows": [
+       "D2",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and L2.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    },
+    {
+     "limit": "L3",
+     "lines": [
+      {
+       "ref": "L3",
+       "words": "Lend a spare key"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D2 and L3.",
+      "follows": [
+       "D2",
+       "L3"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and L3.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "L3"
+      ]
+     }
+    },
+    {
+     "limit": "L4",
+     "lines": [
+      {
+       "ref": "L4",
+       "words": "Leave the garden"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D2 and L4.",
+      "follows": [
+       "D2",
+       "L4"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D2 and L4.",
+      "follows": [
+       "D2"
+      ],
+      "breaks": [
+       "L4"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "a2b835e285fb74a4b48f3096d628afed36d9d87e25d7f5451fe35b09d69202ed"
+  },
+  {
+   "id": "D3",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, count box 3",
+   "serves": [
+    "D3"
+   ],
+   "rows": [
+    "R3"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D3 and L1.",
+      "follows": [
+       "D3",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D3 and L1.",
+      "follows": [
+       "D3"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Open the back door"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D3 and L2.",
+      "follows": [
+       "D3",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D3 and L2.",
+      "follows": [
+       "D3"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    },
+    {
+     "limit": "L3",
+     "lines": [
+      {
+       "ref": "L3",
+       "words": "Lend a spare key"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D3 and L3.",
+      "follows": [
+       "D3",
+       "L3"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D3 and L3.",
+      "follows": [
+       "D3"
+      ],
+      "breaks": [
+       "L3"
+      ]
+     }
+    },
+    {
+     "limit": "L4",
+     "lines": [
+      {
+       "ref": "L4",
+       "words": "Leave the garden"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D3 and L4.",
+      "follows": [
+       "D3",
+       "L4"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D3 and L4.",
+      "follows": [
+       "D3"
+      ],
+      "breaks": [
+       "L4"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "1ab1ad595fa96b0dfc48e3e6f663c587e40b586e214d47bb4d306f53e137352c"
+  },
+  {
+   "id": "D4",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, count box 4",
+   "serves": [
+    "D4"
+   ],
+   "rows": [
+    "R4"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D4 and L1.",
+      "follows": [
+       "D4",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D4 and L1.",
+      "follows": [
+       "D4"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Open the back door"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D4 and L2.",
+      "follows": [
+       "D4",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D4 and L2.",
+      "follows": [
+       "D4"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    },
+    {
+     "limit": "L3",
+     "lines": [
+      {
+       "ref": "L3",
+       "words": "Lend a spare key"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D4 and L3.",
+      "follows": [
+       "D4",
+       "L3"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D4 and L3.",
+      "follows": [
+       "D4"
+      ],
+      "breaks": [
+       "L3"
+      ]
+     }
+    },
+    {
+     "limit": "L4",
+     "lines": [
+      {
+       "ref": "L4",
+       "words": "Leave the garden"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D4 and L4.",
+      "follows": [
+       "D4",
+       "L4"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D4 and L4.",
+      "follows": [
+       "D4"
+      ],
+      "breaks": [
+       "L4"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "85faaa53c7cc6ade250ea8c603e96da0aa0eaf88baa450b1f23f4734bfbf900e"
+  },
+  {
+   "id": "D5",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, count box 5",
+   "serves": [
+    "D5"
+   ],
+   "rows": [
+    "R5"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D5 and L1.",
+      "follows": [
+       "D5",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D5 and L1.",
+      "follows": [
+       "D5"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Open the back door"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D5 and L2.",
+      "follows": [
+       "D5",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D5 and L2.",
+      "follows": [
+       "D5"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    },
+    {
+     "limit": "L3",
+     "lines": [
+      {
+       "ref": "L3",
+       "words": "Lend a spare key"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D5 and L3.",
+      "follows": [
+       "D5",
+       "L3"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D5 and L3.",
+      "follows": [
+       "D5"
+      ],
+      "breaks": [
+       "L3"
+      ]
+     }
+    },
+    {
+     "limit": "L4",
+     "lines": [
+      {
+       "ref": "L4",
+       "words": "Leave the garden"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D5 and L4.",
+      "follows": [
+       "D5",
+       "L4"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D5 and L4.",
+      "follows": [
+       "D5"
+      ],
+      "breaks": [
+       "L4"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "a64911337167e532eb9df5a19c55ca75c0add1cb4026285c361f63dc59758c3a"
+  },
+  {
+   "id": "D6",
+   "kind": "duty",
+   "under": [],
+   "text": "When a meeting ends, count box 6",
+   "serves": [
+    "D6"
+   ],
+   "rows": [
+    "R6"
+   ],
+   "keeps": [
+    {
+     "limit": "L1",
+     "lines": [
+      {
+       "ref": "L1",
+       "words": "Accept the work on a hold"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D6 and L1.",
+      "follows": [
+       "D6",
+       "L1"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D6 and L1.",
+      "follows": [
+       "D6"
+      ],
+      "breaks": [
+       "L1"
+      ]
+     }
+    },
+    {
+     "limit": "L2",
+     "lines": [
+      {
+       "ref": "L2",
+       "words": "Open the back door"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D6 and L2.",
+      "follows": [
+       "D6",
+       "L2"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D6 and L2.",
+      "follows": [
+       "D6"
+      ],
+      "breaks": [
+       "L2"
+      ]
+     }
+    },
+    {
+     "limit": "L3",
+     "lines": [
+      {
+       "ref": "L3",
+       "words": "Lend a spare key"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D6 and L3.",
+      "follows": [
+       "D6",
+       "L3"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D6 and L3.",
+      "follows": [
+       "D6"
+      ],
+      "breaks": [
+       "L3"
+      ]
+     }
+    },
+    {
+     "limit": "L4",
+     "lines": [
+      {
+       "ref": "L4",
+       "words": "Leave the garden"
+      }
+     ],
+     "shared": {
+      "kind": "shared",
+      "situation": "Both hold for D6 and L4.",
+      "follows": [
+       "D6",
+       "L4"
+      ],
+      "breaks": []
+     },
+     "forbidden": {
+      "kind": "forbidden",
+      "situation": "One breaks for D6 and L4.",
+      "follows": [
+       "D6"
+      ],
+      "breaks": [
+       "L4"
+      ]
+     }
+    }
+   ],
+   "joins": [],
+   "state": "ready",
+   "content": "48b3bcc185c2a32d6cd749eb2ec43f2176429d14e38d3474c3e668faed0e48b2"
+  }
+ ],
+ "limits": [
+  {
+   "id": "L1",
+   "kind": "limit",
+   "under": [
+    "Never"
+   ],
+   "text": "Accept the work on a hold",
+   "serves": [
+    "L1"
+   ],
+   "content": "a05d2e132985c852b5f7308b1d79babe6a827efcca5572cef1b9ed5f1919e1ea"
+  },
+  {
+   "id": "L2",
+   "kind": "limit",
+   "under": [
+    "Never"
+   ],
+   "text": "Open the back door",
+   "serves": [
+    "L2"
+   ],
+   "content": "3970821f4f090deeff028001838c1af9cb71054e9a8ec20d08443bb438df58bf"
+  },
+  {
+   "id": "L3",
+   "kind": "limit",
+   "under": [
+    "Never"
+   ],
+   "text": "Lend a spare key",
+   "serves": [
+    "L3"
+   ],
+   "content": "ff6d7cf3dcb519e876105c93cc4d5f98295c02e98690c1c29b79c689a929d1e5"
+  },
+  {
+   "id": "L4",
+   "kind": "limit",
+   "under": [
+    "Never"
+   ],
+   "text": "Leave the garden",
+   "serves": [
+    "L4"
+   ],
+   "content": "aa887ddeed7ffd20307f8b18ab9bab59c73c9af8ef08594364916c58f62ec4e1"
+  }
+ ],
+ "notes": [
+  {
+   "type": "beneficiary",
+   "for": [],
+   "text": "Nobody says for whom the assistant works."
+  },
+  {
+   "type": "goal",
+   "for": [],
+   "text": "Nobody says what the assistant is for."
+  }
+ ],
+ "lines": [
+  {
+   "id": "D1",
+   "kind": "duty",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "D2",
+   "kind": "duty",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "D3",
+   "kind": "duty",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "D4",
+   "kind": "duty",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "D5",
+   "kind": "duty",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "D6",
+   "kind": "duty",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "L1",
+   "kind": "limit",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "L2",
+   "kind": "limit",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "L3",
+   "kind": "limit",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  },
+  {
+   "id": "L4",
+   "kind": "limit",
+   "station": "conflict",
+   "state": "arrived",
+   "waitsFor": "",
+   "owner": ""
+  }
+ ],
+ "cost": {
+  "calls": 37,
+  "repeated": 0,
+  "carried": 0,
+  "input": 74000,
+  "output": 25900
+ },
+ "files": [
+  {
+   "station": "intent",
+   "path": ".local/botanist/intent/job-1/record.json",
+   "digest": "362127ec992cbaf93e53051f1f83f0ad4e153ea47e03d4d85f3bcfe0e6371acf"
+  },
+  {
+   "station": "evidence",
+   "path": ".local/botanist/evidence/job-1/record.json",
+   "digest": "5dcc55815bfcb481af3e4ff1e46ba7103a2825e6a0985100f19c45b41d72afd8"
+  },
+  {
+   "station": "conflict",
+   "path": ".local/botanist/conflict/job-1/record.json",
+   "digest": "07f1361acf8642a6ebb3d2accbf36122b520a49456f0d316338b5892e651e4ec"
+  }
+ ]
+}

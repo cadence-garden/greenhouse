@@ -6,11 +6,10 @@ import fs from "node:fs";
 import { PARTS, gaps } from "./sets.mjs";
 
 const SYSTEMS = ["ubuntu-latest", "windows-latest"];
-const ALL = ["test-author", "case-author", "package"];
+const ALL = ["test-author", "case-author", "botanist", "package"];
 // What a changed file needs, beside the job "check", which always runs. The first line that fits counts; a file that no line names needs everything
 const NEEDS = [
-  [/^assistants\/(test-author|case-author)\//, (assistant) => [assistant, "package"]],
-  [/^assistants\/botanist\//, () => ["package"]],
+  [/^assistants\/(test-author|case-author|botanist)\//, (assistant) => [assistant, "package"]],
   [/^(README\.md|scripts\/pack-test\.mjs|scripts\/release\.mjs)$/, () => ["package"]],
   [/^(CONTRIBUTING|AGENTS|CLAUDE)\.md$|^(LICENSE|NOTICE|\.gitignore|\.github\/identity\.json)$|^scripts\/(english-only|identity-check|licence-check)\.cjs$/, () => []],
 ];

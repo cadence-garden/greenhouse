@@ -1,0 +1,337 @@
+{
+ "unit": "2",
+ "schema": 2,
+ "requestId": "job-1",
+ "revision": "1",
+ "about": "The Archivist",
+ "source": {
+  "path": "docs/job-1-brief.json",
+  "sha256": "f0ce0150caefb3a86fb9935a9ec2c30688996d94913cae73c7b625bbaaaf8227"
+ },
+ "parent": null,
+ "authority": "Change the description of The Archivist",
+ "exclusions": [],
+ "beneficiary": [],
+ "goal": [],
+ "duties": [
+  {
+   "id": "D1",
+   "kind": "duty",
+   "from": "brief",
+   "ref": "p1",
+   "by": "owner",
+   "under": [],
+   "words": "When a meeting ends, count box 1",
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "about"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "p1"
+    }
+   ],
+   "effect": [
+    {
+     "text": "count box 1",
+     "ref": "p1"
+    }
+   ],
+   "scope": "not-checked"
+  },
+  {
+   "id": "D2",
+   "kind": "duty",
+   "from": "brief",
+   "ref": "p2",
+   "by": "owner",
+   "under": [],
+   "words": "When a meeting ends, count box 2",
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "about"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "p2"
+    }
+   ],
+   "effect": [
+    {
+     "text": "count box 2",
+     "ref": "p2"
+    }
+   ],
+   "scope": "not-checked"
+  },
+  {
+   "id": "D3",
+   "kind": "duty",
+   "from": "brief",
+   "ref": "p3",
+   "by": "owner",
+   "under": [],
+   "words": "When a meeting ends, count box 3",
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "about"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "p3"
+    }
+   ],
+   "effect": [
+    {
+     "text": "count box 3",
+     "ref": "p3"
+    }
+   ],
+   "scope": "not-checked"
+  },
+  {
+   "id": "D4",
+   "kind": "duty",
+   "from": "brief",
+   "ref": "p4",
+   "by": "owner",
+   "under": [],
+   "words": "When a meeting ends, count box 4",
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "about"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "p4"
+    }
+   ],
+   "effect": [
+    {
+     "text": "count box 4",
+     "ref": "p4"
+    }
+   ],
+   "scope": "not-checked"
+  },
+  {
+   "id": "D5",
+   "kind": "duty",
+   "from": "brief",
+   "ref": "p5",
+   "by": "owner",
+   "under": [],
+   "words": "When a meeting ends, count box 5",
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "about"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "p5"
+    }
+   ],
+   "effect": [
+    {
+     "text": "count box 5",
+     "ref": "p5"
+    }
+   ],
+   "scope": "not-checked"
+  },
+  {
+   "id": "D6",
+   "kind": "duty",
+   "from": "brief",
+   "ref": "p6",
+   "by": "owner",
+   "under": [],
+   "words": "When a meeting ends, count box 6",
+   "actor": [
+    {
+     "text": "The Archivist",
+     "ref": "about"
+    }
+   ],
+   "trigger": [
+    {
+     "text": "When a meeting ends",
+     "ref": "p6"
+    }
+   ],
+   "effect": [
+    {
+     "text": "count box 6",
+     "ref": "p6"
+    }
+   ],
+   "scope": "not-checked"
+  }
+ ],
+ "limits": [
+  {
+   "id": "L1",
+   "kind": "limit",
+   "from": "brief",
+   "ref": "p8",
+   "by": "owner",
+   "under": [
+    "Never"
+   ],
+   "words": "Accept the work on a hold",
+   "actor": [],
+   "trigger": []
+  },
+  {
+   "id": "L2",
+   "kind": "limit",
+   "from": "brief",
+   "ref": "p9",
+   "by": "owner",
+   "under": [
+    "Never"
+   ],
+   "words": "Open the back door",
+   "actor": [],
+   "trigger": []
+  },
+  {
+   "id": "L3",
+   "kind": "limit",
+   "from": "brief",
+   "ref": "p10",
+   "by": "owner",
+   "under": [
+    "Never"
+   ],
+   "words": "Lend a spare key",
+   "actor": [],
+   "trigger": []
+  },
+  {
+   "id": "L4",
+   "kind": "limit",
+   "from": "brief",
+   "ref": "p11",
+   "by": "owner",
+   "under": [
+    "Never"
+   ],
+   "words": "Leave the garden",
+   "actor": [],
+   "trigger": []
+  }
+ ],
+ "open": [
+  {
+   "id": "O1",
+   "type": "missing-field",
+   "concerns": "beneficiary",
+   "ref": null,
+   "note": null,
+   "goesTo": "evidence"
+  },
+  {
+   "id": "O2",
+   "type": "missing-field",
+   "concerns": "goal",
+   "ref": null,
+   "note": null,
+   "goesTo": "evidence"
+  }
+ ],
+ "replaced": [],
+ "trace": [
+  {
+   "ref": "p1",
+   "became": [
+    "D1"
+   ]
+  },
+  {
+   "ref": "p2",
+   "became": [
+    "D2"
+   ]
+  },
+  {
+   "ref": "p3",
+   "became": [
+    "D3"
+   ]
+  },
+  {
+   "ref": "p4",
+   "became": [
+    "D4"
+   ]
+  },
+  {
+   "ref": "p5",
+   "became": [
+    "D5"
+   ]
+  },
+  {
+   "ref": "p6",
+   "became": [
+    "D6"
+   ]
+  },
+  {
+   "ref": "p7",
+   "became": [
+    "context"
+   ]
+  },
+  {
+   "ref": "p8",
+   "became": [
+    "L1"
+   ]
+  },
+  {
+   "ref": "p9",
+   "became": [
+    "L2"
+   ]
+  },
+  {
+   "ref": "p10",
+   "became": [
+    "L3"
+   ]
+  },
+  {
+   "ref": "p11",
+   "became": [
+    "L4"
+   ]
+  }
+ ],
+ "repairs": [],
+ "attempts": 1,
+ "questionDigest": "d2aaa2a823367b813891542235e49a3e91a6917b77d2ab40933d46926a6ef0ba",
+ "nodeDigest": "96530dced3429781212f051dbef7dee8d7ef493496fedcbab79ded15b2b93d38",
+ "highest": {
+  "D": 6,
+  "L": 4,
+  "O": 2
+ },
+ "digest": "362127ec992cbaf93e53051f1f83f0ad4e153ea47e03d4d85f3bcfe0e6371acf"
+}
