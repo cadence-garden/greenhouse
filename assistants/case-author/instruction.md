@@ -160,7 +160,7 @@ A list in the closed folder. Ten complete cases that were really run: [example/c
 | `asked` | place id | `null` | the author; it changes nothing in the state |
 | `withdrawn` | `<kind>:<about>` | `null` | the one who takes it back |
 
-**The sums.** If a hook of Assistant Base refuses `sum.mjs`, the owner of the project has not yet approved the SHA-256 of `units/run.mjs` of this edition; the README names it, and an approval for an older edition does not fit. Only the owner may give it. Report it and wait; never approve it yourself and never calculate the sum another way.
+**The sums.** If a hook of Assistant Base refuses `sum.mjs`, there is no valid approval by the owner of the project for the SHA-256 of `units/run.mjs`; the README names the sum, and an approval for another sum does not fit. Only the owner may give it. Report it and wait; never approve it yourself and never calculate the sum another way.
 
 ```
 node sum.mjs text "<the reason, word for word>"
